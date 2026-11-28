@@ -1,0 +1,129 @@
+name: Import verified Forge archive
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish release publicly after verification (otherwise leave as draft)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: forge-archive-import
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      ARCHIVE: MUSITU_FOUNDRY_FORGE_WHOLE_PRODUCT_CONTINUATION_HANDOFF_20260913_2027_AUTHORITATIVE.zip
+      EXPECTED_SHA: 7bdf9c81f91b486b56aeee060c5117bb82499e23ffc023ecb14b7df77535721b
+      EXPECTED_BYTES: "530518936"
+      TAG: forge-handoff-20260913-2027
+    steps:
+      - name: Install Google authentication library
+        run: python -m pip install --disable-pip-version-check google-auth requests
+      - name: Download exact archive parts from private Drive and verify
+        env:
+          DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.FORGE_DRIVE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_FOLDER_ID: ${{ secrets.FORGE_DRIVE_FOLDER_ID }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+          folder = os.environ["DRIVE_FOLDER_ID"]
+          credential = os.environ["DRIVE_SERVICE_ACCOUNT_JSON"]
+          if not folder or not credential:
+              raise SystemExit("Missing private Drive credentials or folder ID.")
+          if not all(c.isalnum() or c in "-_" for c in folder):
+              raise SystemExit("Invalid folder ID.")
+          auth = service_account.Credentials.from_service_account_info(
+              json.loads(credential), scopes=["https://www.googleapis.com/auth/drive.readonly"])
+          session = AuthorizedSession(auth)
+          base = "https://www.googleapis.com/drive/v3/files"
+          name = os.environ["ARCHIVE"]
+          manifest_name = "MUSITU_FOUNDRY_FORGE_WHOLE_HANDOFF_TRANSPORT_MANIFEST_20260913_2027.json"
+          names = [manifest_name, name+"_SHA256.txt"] + [name+".part%02d"%i for i in range(16)]
+          ids = {}
+          for filename in names:
+              response = session.get(base, params={"q": "'"+folder+"' in parents and trashed = false and name = '"+filename+"'", "fields":"nextPageToken,files(id,name,size)", "pageSize":100, "supportsAllDrives":"true", "includeItemsFromAllDrives":"true"}, timeout=60)
+              response.raise_for_status()
+              matches = response.json()
+              if len(matches["files"]) != 1 or matches.get("nextPageToken"):
+                  raise SystemExit("Missing or ambiguous source: "+filename)
+              ids[filename] = matches["files"][0]["id"]
+          def small(filename):
+              r = session.get(base+"/"+ids[filename],params={"alt":"media","supportsAllDrives":"true"},timeout=60)
+              r.raise_for_status()
+              if len(r.content)>65536: raise SystemExit("Unexpected authority size")
+              return r.content
+          manifest = json.loads(small(manifest_name))
+          expected = os.environ["EXPECTED_SHA"]
+          total = int(os.environ["EXPECTED_BYTES"])
+          if manifest["archive"] != {"filename":name,"sha256":expected,"size_bytes":total}:
+              raise SystemExit("Archive authority mismatch")
+          if small(name+"_SHA256.txt").decode().split() != [expected,name]:
+              raise SystemExit("Sibling checksum mismatch")
+          parts = manifest["parts"]
+          if manifest["part_count"] != 16 or len(parts) != 16:
+              raise SystemExit("Incorrect part count")
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          archive = root/name
+          overall = hashlib.sha256()
+          with archive.open("wb") as out:
+              for index, part in enumerate(parts):
+                  filename = name+".part%02d"%index
+                  if part["index"] != index or part["filename"] != filename:
+                      raise SystemExit("Part identity mismatch")
+                  digest = hashlib.sha256()
+                  size = 0
+                  with session.get(base+"/"+ids[filename],params={"alt":"media","supportsAllDrives":"true"},stream=True,timeout=(30,180)) as r:
+                      r.raise_for_status()
+                      for chunk in r.iter_content(1024*1024):
+                          size += len(chunk)
+                          if size > part["size_bytes"]: raise SystemExit("Oversized part")
+                          digest.update(chunk)
+                          overall.update(chunk)
+                          out.write(chunk)
+                  if size != part["size_bytes"] or digest.hexdigest()!=part["sha256"]:
+                      raise SystemExit("Part checksum mismatch")
+                  print("Verified part", index, flush=True)
+          if archive.stat().st_size != total or overall.hexdigest()!=expected:
+              raise SystemExit("Final archive mismatch")
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip() is not None: raise SystemExit("ZIP CRC check failed")
+          print("Verified original ZIP size, SHA-256, and CRC.")
+          PY
+      - name: Upload as draft release and verify GitHub asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/$ARCHIVE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Forge authoritative handoff 2026-09-13" --notes "Verified archive. SHA-256: $EXPECTED_SHA. Historical handoff, not a production release."
+          gh release upload "$TAG" "$file"
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/release-assets.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          assets = json.loads((Path(os.environ["RUNNER_TEMP"])/"release-assets.json").read_text())["assets"]
+          matches = [a for a in assets if a["name"] == os.environ["ARCHIVE"]]
+          if len(matches)!=1 or matches[0]["size"]!=int(os.environ["EXPECTED_BYTES"]):
+              raise SystemExit("GitHub asset size or name mismatch")
+          if matches[0].get("digest") != "sha256:"+os.environ["EXPECTED_SHA"]:
+              raise SystemExit("GitHub asset digest unavailable or mismatched; leave draft.")
+          print("GitHub asset size and SHA-256 verified.")
+          PY
+          if [ "$PUBLISH" = "true" ]; then
+            gh release edit "$TAG" --draft=false
+          fi
+          gh release view "$TAG" --json url,isDraft
