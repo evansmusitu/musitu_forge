@@ -1,5 +1,8 @@
 name: Import verified Forge archive
 on:
+  push:
+    branches: [main]
+    paths: ['.github/forge-import-request']
   workflow_dispatch:
     inputs:
       publish:
@@ -29,7 +32,6 @@ jobs:
         env:
           WIF_PROVIDER: projects/229685602836/locations/global/workloadIdentityPools/forge-github/providers/github-actions
           DRIVE_SERVICE_ACCOUNT: forge-archive-reader@forge-archive-transfer.iam.gserviceaccount.com
-          DRIVE_FOLDER_NAME: CURRENT_20260913_2027_AUTHORITATIVE
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -52,22 +54,13 @@ jobs:
               scopes=["https://www.googleapis.com/auth/drive.readonly"])
           session = AuthorizedSession(auth)
           base = "https://www.googleapis.com/drive/v3/files"
-          folder_name = os.environ["DRIVE_FOLDER_NAME"]
-          found = session.get(base, params={"q":"trashed = false and mimeType = 'application/vnd.google-apps.folder' and name = '"+folder_name+"'","fields":"nextPageToken,files(id,name)","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"},timeout=60)
-          found.raise_for_status()
-          matches = found.json()
-          if len(matches["files"]) != 1 or matches.get("nextPageToken"):
-              raise SystemExit("Missing or ambiguous private Forge folder")
-          folder = matches["files"][0]["id"]
-          if not all(c.isalnum() or c in "-_" for c in folder):
-              raise SystemExit("Invalid folder ID")
           print("Authenticated with keyless read-only Drive access.")
           name = os.environ["ARCHIVE"]
           manifest_name = "MUSITU_FOUNDRY_FORGE_WHOLE_HANDOFF_TRANSPORT_MANIFEST_20260913_2027.json"
           names = [manifest_name, name+"_SHA256.txt"] + [name+".part%02d"%i for i in range(16)]
           ids = {}
           for filename in names:
-              response = session.get(base, params={"q": "'"+folder+"' in parents and trashed = false and name = '"+filename+"'", "fields":"nextPageToken,files(id,name,size)", "pageSize":100, "supportsAllDrives":"true", "includeItemsFromAllDrives":"true"}, timeout=60)
+              response = session.get(base, params={"q": "trashed = false and name = '"+filename+"'", "fields":"nextPageToken,files(id,name,size)", "pageSize":100, "supportsAllDrives":"true", "includeItemsFromAllDrives":"true"}, timeout=60)
               response.raise_for_status()
               matches = response.json()
               if len(matches["files"]) != 1 or matches.get("nextPageToken"):
@@ -119,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         run: |
           set -euo pipefail
           file="$RUNNER_TEMP/$ARCHIVE"
