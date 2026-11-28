@@ -8,6 +8,7 @@ on:
         default: false
 permissions:
   contents: write
+  id-token: write
 concurrency:
   group: forge-archive-import
   cancel-in-progress: false
@@ -26,24 +27,41 @@ jobs:
         run: python -m pip install --disable-pip-version-check google-auth requests
       - name: Download exact archive parts from private Drive and verify
         env:
-          DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.FORGE_DRIVE_SERVICE_ACCOUNT_JSON }}
-          DRIVE_FOLDER_ID: ${{ secrets.FORGE_DRIVE_FOLDER_ID }}
+          WIF_PROVIDER: projects/229685602836/locations/global/workloadIdentityPools/forge-github/providers/github-actions
+          DRIVE_SERVICE_ACCOUNT: forge-archive-reader@forge-archive-transfer.iam.gserviceaccount.com
+          DRIVE_FOLDER_NAME: CURRENT_20260913_2027_AUTHORITATIVE
         run: |
           set -euo pipefail
           python - <<'PY'
           import hashlib, json, os, pathlib, zipfile
-          from google.oauth2 import service_account
+          from urllib.parse import urlencode
+          from google.auth import identity_pool
           from google.auth.transport.requests import AuthorizedSession
-          folder = os.environ["DRIVE_FOLDER_ID"]
-          credential = os.environ["DRIVE_SERVICE_ACCOUNT_JSON"]
-          if not folder or not credential:
-              raise SystemExit("Missing private Drive credentials or folder ID.")
-          if not all(c.isalnum() or c in "-_" for c in folder):
-              raise SystemExit("Invalid folder ID.")
-          auth = service_account.Credentials.from_service_account_info(
-              json.loads(credential), scopes=["https://www.googleapis.com/auth/drive.readonly"])
+          provider = os.environ["WIF_PROVIDER"]
+          account = os.environ["DRIVE_SERVICE_ACCOUNT"]
+          oidc_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          oidc_token = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+          separator = "&" if "?" in oidc_url else "?"
+          oidc_url += separator + urlencode({"audience": "https://iam.googleapis.com/" + provider})
+          auth = identity_pool.Credentials(
+              audience="//iam.googleapis.com/" + provider,
+              subject_token_type="urn:ietf:params:oauth:token-type:jwt",
+              token_url="https://sts.googleapis.com/v1/token",
+              service_account_impersonation_url="https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/"+account+":generateAccessToken",
+              credential_source={"url":oidc_url,"headers":{"Authorization":"Bearer "+oidc_token},"format":{"type":"json","subject_token_field_name":"value"}},
+              scopes=["https://www.googleapis.com/auth/drive.readonly"])
           session = AuthorizedSession(auth)
           base = "https://www.googleapis.com/drive/v3/files"
+          folder_name = os.environ["DRIVE_FOLDER_NAME"]
+          found = session.get(base, params={"q":"trashed = false and mimeType = 'application/vnd.google-apps.folder' and name = '"+folder_name+"'","fields":"nextPageToken,files(id,name)","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"},timeout=60)
+          found.raise_for_status()
+          matches = found.json()
+          if len(matches["files"]) != 1 or matches.get("nextPageToken"):
+              raise SystemExit("Missing or ambiguous private Forge folder")
+          folder = matches["files"][0]["id"]
+          if not all(c.isalnum() or c in "-_" for c in folder):
+              raise SystemExit("Invalid folder ID")
+          print("Authenticated with keyless read-only Drive access.")
           name = os.environ["ARCHIVE"]
           manifest_name = "MUSITU_FOUNDRY_FORGE_WHOLE_HANDOFF_TRANSPORT_MANIFEST_20260913_2027.json"
           names = [manifest_name, name+"_SHA256.txt"] + [name+".part%02d"%i for i in range(16)]
@@ -111,16 +129,20 @@ jobs:
           fi
           gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Forge authoritative handoff 2026-09-13" --notes "Verified archive. SHA-256: $EXPECTED_SHA. Historical handoff, not a production release."
           gh release upload "$TAG" "$file"
-          gh release view "$TAG" --json assets > "$RUNNER_TEMP/release-assets.json"
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > "$RUNNER_TEMP/release-pages.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
-          assets = json.loads((Path(os.environ["RUNNER_TEMP"])/"release-assets.json").read_text())["assets"]
+          pages = json.loads((Path(os.environ["RUNNER_TEMP"])/"release-pages.json").read_text())
+          releases = [release for page in pages for release in page if release["tag_name"] == os.environ["TAG"]]
+          if len(releases) != 1 or not releases[0]["draft"]:
+              raise SystemExit("Expected exactly one draft release")
+          assets = releases[0]["assets"]
           matches = [a for a in assets if a["name"] == os.environ["ARCHIVE"]]
           if len(matches)!=1 or matches[0]["size"]!=int(os.environ["EXPECTED_BYTES"]):
               raise SystemExit("GitHub asset size or name mismatch")
-          if matches[0].get("digest") != "sha256:"+os.environ["EXPECTED_SHA"]:
-              raise SystemExit("GitHub asset digest unavailable or mismatched; leave draft.")
+          if matches[0].get("state") != "uploaded" or matches[0].get("digest") != "sha256:"+os.environ["EXPECTED_SHA"]:
+              raise SystemExit("GitHub asset state or digest unavailable or mismatched; leave draft.")
           print("GitHub asset size and SHA-256 verified.")
           PY
           if [ "$PUBLISH" = "true" ]; then
