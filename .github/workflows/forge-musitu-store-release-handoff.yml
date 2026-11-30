@@ -1,0 +1,80 @@
+name: MUSITU FORGE → MUSITU Store Release Handoff
+
+on:
+  workflow_dispatch:
+    inputs:
+      client_run_id:
+        description: GitHub Actions run containing the verified client build artifact
+        required: true
+        type: string
+      artifact_name:
+        description: Exact verified client build artifact name
+        required: true
+        type: string
+      target:
+        description: android | ios | web-pwa | windows | macos | linux
+        required: true
+        type: string
+      version:
+        description: Release version presented to MUSITU Store
+        required: true
+        type: string
+      source_commit:
+        description: Exact FOUNDRY + FORGE source commit represented by the build
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  store-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact verified client artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.client_run_id }}
+          ARTIFACT: ${{ inputs.artifact_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/store-release
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir /tmp/store-release
+          test -n "$(find /tmp/store-release -type f -print -quit)"
+      - name: Build unsigned MUSITU Store admission authority
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          RUN_ID: ${{ inputs.client_run_id }}
+          ARTIFACT: ${{ inputs.artifact_name }}
+        run: |
+          set -euo pipefail
+          case "$TARGET" in android|ios|web-pwa|windows|macos|linux) ;; *) echo 'invalid target' >&2; exit 1;; esac
+          test "$SOURCE_COMMIT" = "$(git rev-parse HEAD)" || { echo 'source commit mismatch' >&2; exit 1; }
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          root=pathlib.Path('/tmp/store-release'); files=[]
+          for p in sorted(x for x in root.rglob('*') if x.is_file()):
+              b=p.read_bytes(); files.append({'path':str(p.relative_to(root)),'size_bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+          canonical=json.dumps(files,sort_keys=True,separators=(',',':')).encode()
+          request={'schema':'musitu.store.release_admission_request.v1','product_id':'musitu-foundry-forge','product_name':'MUSITU FOUNDRY + FORGE','version':os.environ['VERSION'],'target':os.environ['TARGET'],'source_commit':os.environ['SOURCE_COMMIT'],'build_run_id':os.environ['RUN_ID'],'build_artifact_name':os.environ['ARTIFACT'],'artifact_files':files,'artifact_set_sha256':hashlib.sha256(canonical).hexdigest(),'protocol_digest':'c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de','forge_service_origin':'https://forge.mftintelligence.com','release_signing_authority':'MUSITU_STORE','signing_action':'MUSITU_STORE_CONTROLLED_SIGNING_REQUIRED','store_catalog_signature_algorithm':'ECDSA_P256_SHA256_DER_BASE64','store_catalog_public_key_sha256':'4cf17f70dbab900237d8b82b4e989978c667e6ec841de6df79469aa6c5ebd5c0','private_signing_material_included':False,'production_authorized':False,'superiority_certified':False}
+          pathlib.Path('/tmp/MUSITU_STORE_ADMISSION_REQUEST.json').write_text(json.dumps(request,indent=2,sort_keys=True)+'\n')
+          PY
+          sha256sum /tmp/MUSITU_STORE_ADMISSION_REQUEST.json >/tmp/MUSITU_STORE_ADMISSION_REQUEST_SHA256.txt
+      - name: Assert repository contains no release private-key material
+        run: |
+          set -euo pipefail
+          if git grep -I -n -E -- 'BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY' ':!**/*.md' ':!**/*test*' ':!**/*evidence*'; then echo 'release private-key material detected' >&2; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musitu-forge-store-admission-${{ inputs.target }}-${{ inputs.version }}
+          path: |
+            /tmp/store-release
+            /tmp/MUSITU_STORE_ADMISSION_REQUEST.json
+            /tmp/MUSITU_STORE_ADMISSION_REQUEST_SHA256.txt
+          retention-days: 30
+          if-no-files-found: error

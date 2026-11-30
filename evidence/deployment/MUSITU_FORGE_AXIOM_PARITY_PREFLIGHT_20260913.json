@@ -1,0 +1,89 @@
+{
+  "schema": "musitu.foundry_forge.axiom_parity_deployment_preflight.v1",
+  "recorded_at": "2026-09-13T07:10:25Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "deployment_branch": "deploy/forge-axiom-cloudflare-modal-musitu-store-20260913",
+  "base_application_authority": "f0e805ae298b4720f9263dc15d10f4864b385669",
+  "deployment_head_before_record": "3384fbcc029ac2e2107690ac94e1c0ce3aeba125",
+  "axiom_pattern": {
+    "github_role": "private source, CI/CD, evidence and encrypted runtime transport; not always-on runtime",
+    "cloudflare_role": "public edge, D1 request/rate state, protocol gate, security headers and custom domain",
+    "modal_role": "private proxy-authenticated compute/runtime",
+    "release_signing_authority": "MUSITU_STORE",
+    "canonical_forge_origin": "https://forge.mftintelligence.com"
+  },
+  "private_edge_source": {
+    "path": "deploy/axiom_parity/cloudflare/worker.mjs",
+    "git_blob_sha1": "918ec9ba828e367022c231f80344abf50a6210a1"
+  },
+  "public_exact_byte_preflight": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-axiom-parity-preflight-20260913",
+    "commit": "c0c2ca3d79ea948950eebf8756e69a4630bbe047",
+    "workflow_run_id": 34744537321,
+    "workflow_job_id": 103689891129,
+    "worker_git_blob_sha1": "918ec9ba828e367022c231f80344abf50a6210a1",
+    "exact_blob_match": true,
+    "tests_run": 7,
+    "tests_passed": 7,
+    "result": "PASS",
+    "verified_behaviors": [
+      "unsupported method closes with 405",
+      "non-v1 route closes with 404",
+      "protocol mismatch closes before private runtime",
+      "missing private runtime configuration closes with 503",
+      "caller Modal credentials are stripped and private edge credentials injected",
+      "D1 principal rate gate returns 429 after configured limit",
+      "private runtime failure normalizes to 503"
+    ]
+  },
+  "implemented_deployment_contracts": {
+    "cloudflare_edge_workflow": ".github/workflows/forge-cloudflare-edge-deploy.yml",
+    "modal_private_workflow": ".github/workflows/forge-modal-private-deploy.yml",
+    "musitu_store_release_handoff": ".github/workflows/forge-musitu-store-release-handoff.yml",
+    "d1_schema": "deploy/axiom_parity/cloudflare/schema.sql",
+    "runtime_transport_contract": "deploy_payload/forge_runtime/README.md"
+  },
+  "runtime_transport_boundary": {
+    "qualified_runtime_payload_present": false,
+    "runtime_payload_may_be_reconstructed_from_chat_memory": false,
+    "encrypted_transport_required": true,
+    "part_hash_verification_required": true,
+    "ciphertext_hmac_required": true,
+    "decrypted_archive_sha256_required": true,
+    "inner_runtime_manifest_required": true,
+    "private_signing_material_included": false
+  },
+  "musitu_store_boundary": {
+    "application_release_signing_provider": "MUSITU_STORE",
+    "catalog_signature_algorithm": "ECDSA_P256_SHA256_DER_BASE64",
+    "catalog_public_key_sha256": "4cf17f70dbab900237d8b82b4e989978c667e6ec841de6df79469aa6c5ebd5c0",
+    "application_private_signing_keys_in_foundry_repository": false,
+    "backend_assignment_and_receipt_integrity_keys_are_runtime_authority_not_publisher_signing": true
+  },
+  "private_actions_observation": {
+    "contract_run_id": 34744426226,
+    "job_id": 103689579882,
+    "result": "FAILURE_BEFORE_EXECUTABLE_STEPS",
+    "deployment_source_failure_claimed": false
+  },
+  "truth_boundary": {
+    "axiom_parity_deployment_plane_implemented": true,
+    "cloudflare_edge_exact_byte_preflight_passed": true,
+    "qualified_runtime_payload_present": false,
+    "modal_private_runtime_deployed": false,
+    "cloudflare_live_edge_deployed": false,
+    "dns_route_verified": false,
+    "https_service_reachability_verified": false,
+    "musitu_store_release_handoff_implemented": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}
