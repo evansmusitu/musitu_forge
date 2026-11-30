@@ -1,0 +1,28 @@
+name: Verify repository-only Forge handoff
+on:
+  push:
+    branches: [main]
+    paths: ['.github/forge-repo-only-verify-request']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify draft release and all source snapshots using repository access alone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m py_compile handoff/bootstrap.py
+          python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+          rm -rf "$RUNNER_TEMP/forge-restored"
+          echo "Repository-only restoration proof completed. No production operations performed."
