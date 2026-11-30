@@ -1,0 +1,7 @@
+{
+  "name": "musitu-forge-edge-worker-tests",
+  "private": true,
+  "description": "Local node:test regression suite for ../worker.mjs. No dependencies. main lets `node --test <this folder>` run every *.test.mjs file on Node 22.",
+  "type": "module",
+  "main": "index.mjs"
+}
