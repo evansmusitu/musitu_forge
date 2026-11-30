@@ -1,0 +1,70 @@
+name: Preserve pinned Forge qualification artifacts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/forge-qualification-mirror-request']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: forge-qualification-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: forge-handoff-20260913-2027
+      RELEASE_ID: '461677399'
+    steps:
+      - name: Copy public origin qualification artifacts into existing draft only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import subprocess, hashlib, json, pathlib, os
+          def gh_json(endpoint): return json.loads(subprocess.check_output(['gh','api',endpoint]))
+          def release():
+              r=gh_json('repos/'+os.environ['GH_REPO']+'/releases/'+os.environ['RELEASE_ID'])
+              assert r['draft'] and r['tag_name']==os.environ['TAG'], 'Refuse modification of non-draft or unexpected release'
+              assert any(a['id']==805137230 and a['size']==530518936 and a.get('digest')=='sha256:7bdf9c81f91b486b56aeee060c5117bb82499e23ffc023ecb14b7df77535721b' and a['state']=='uploaded' for a in r['assets']), 'Original authority mismatch'
+              return r
+          artifacts=[
+            (10291615207,'foundry-forge-exact-target-runtime-ubuntu2404-cpython31213-v4.zip',245345137,'eee641137c70a4b1a1fef35338a997299d7350b50e0092480e411c0da8de87dc'),
+            (10291620619,'foundry-forge-glibc239-manylinux-compatibility-closure.zip',60685,'34523a7149e9ad352306d867d0cba79bbbdc0f5224e08736973dba248cbf078d'),
+            (10279850017,'foundry-forge-public-dependency-qualification.zip',88462564,'7c7ef782d0a40b166bd966145bedb04a9e34aa4ad338a19d341ead3b3e07259f')
+          ]
+          failures=[]
+          for artifact,name,size,digest in artifacts:
+              current=release()
+              found=[a for a in current['assets'] if a['name']==name]
+              if found:
+                  assert len(found)==1 and found[0]['size']==size and found[0].get('digest')=='sha256:'+digest and found[0]['state']=='uploaded', 'Existing asset mismatch: '+name
+                  print('Already verified:',name,flush=True)
+                  continue
+              p=pathlib.Path(name)
+              with p.open('wb') as f:
+                  code=subprocess.run(['gh','api','repos/evansmusitu/aurora.com/actions/artifacts/'+str(artifact)+'/zip'],stdout=f).returncode
+              if code: 
+                  failures.append((name,'cross-repository download failed'))
+                  p.unlink(missing_ok=True)
+                  continue
+              with p.open('rb') as f: observed=hashlib.file_digest(f,'sha256').hexdigest()
+              if p.stat().st_size!=size or observed!=digest:
+                  failures.append((name,'origin integrity mismatch'))
+                  p.unlink(missing_ok=True)
+                  continue
+              subprocess.run(['gh','release','upload',os.environ['TAG'],str(p),'--repo',os.environ['GH_REPO']],check=True)
+              r=release()
+              found=[a for a in r['assets'] if a['name']==name]
+              assert len(found)==1 and found[0]['size']==size and found[0].get('digest')=='sha256:'+digest and found[0]['state']=='uploaded'
+              p.unlink()
+              print('VERIFIED release asset:',name,flush=True)
+          if failures: raise SystemExit('Unresolved artifacts: '+repr(failures))
+          print('All three public qualification artifacts verified in draft.')
+          PY
