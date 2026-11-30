@@ -1,0 +1,87 @@
+{
+  "schema": "musitu.forge.repo_only_handoff.v1",
+  "date": "2026-11-30",
+  "repository": "evansmusitu/musitu_forge",
+  "release_id": 461677399,
+  "tag": "forge-handoff-20260913-2027",
+  "release_must_remain_draft": true,
+  "assets": [
+    {
+      "id": 805137230,
+      "name": "MUSITU_FOUNDRY_FORGE_WHOLE_PRODUCT_CONTINUATION_HANDOFF_20260913_2027_AUTHORITATIVE.zip",
+      "size_bytes": 530518936,
+      "sha256": "7bdf9c81f91b486b56aeee060c5117bb82499e23ffc023ecb14b7df77535721b",
+      "role": "immutable whole-product authority and embedded D10/V9 lineage"
+    },
+    {
+      "id": 811822237,
+      "name": "forge-exact-source-20261130.tar.gz",
+      "size_bytes": 683278,
+      "sha256": "123731414fb9dfc145b9512cf704caee2ca0c38984ddddfeb71567d7901fbd68",
+      "role": "six exact private source-tree snapshots and source export manifest; not Git history"
+    },
+    {
+      "id": 811799408,
+      "name": "foundry-forge-exact-target-runtime-ubuntu2404-cpython31213-v4.zip",
+      "size_bytes": 245345137,
+      "sha256": "eee641137c70a4b1a1fef35338a997299d7350b50e0092480e411c0da8de87dc",
+      "role": "exact qualified Linux target runtime"
+    },
+    {
+      "id": 811799957,
+      "name": "foundry-forge-glibc239-manylinux-compatibility-closure.zip",
+      "size_bytes": 60685,
+      "sha256": "34523a7149e9ad352306d867d0cba79bbbdc0f5224e08736973dba248cbf078d",
+      "role": "compatibility closure"
+    },
+    {
+      "id": 811800213,
+      "name": "foundry-forge-public-dependency-qualification.zip",
+      "size_bytes": 88462564,
+      "sha256": "7c7ef782d0a40b166bd966145bedb04a9e34aa4ad338a19d341ead3b3e07259f",
+      "role": "qualified dependency bytes"
+    }
+  ],
+  "source_snapshots": {
+    "application-v46": "9967e7b64641aa92d5b48cb195f89db97438d2bd",
+    "deployment": "e1b32de3e5e4bd4c4498fc671093953cefb8d417",
+    "main-frozen": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery-d12": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4-frozen": "767e4045710b42ad5514decf69137f22ba92524f",
+    "studio-v07": "3050d7bd33bf268c9f85942854f5c1f33edce296"
+  },
+  "application_ref_original": "f0e805ae298b4720f9263dc15d10f4864b385669",
+  "application_relation": "ahead 4, behind 0, evidence files only at audit",
+  "credentialed_deployment_reference": {
+    "repository": "evansmusitu/mft-axiom-build",
+    "commit": "ea7070ad6fb3a7ea5e05e700016562d17cdc7581",
+    "note": "public source reference only; external credentials and signing authority are not transferred"
+  },
+  "qualification_recipe_origins": [
+    {
+      "path": "handoff/qualification/original-flutter-export.yml",
+      "origin_repo": "evansmusitu/aurora.com",
+      "commit": "8a325bba8b581e349fa78d78c681dfe11ec2c931",
+      "blob_sha1": "796070d60b0725a108194bd1630462e4ca9e6899"
+    },
+    {
+      "path": "handoff/qualification/foundry_forge_private_client_dependency_pubspec.yaml",
+      "origin_repo": "evansmusitu/aurora.com",
+      "commit": "8a325bba8b581e349fa78d78c681dfe11ec2c931",
+      "blob_sha1": "5872429fdfe14a3fc5430e75dd5bf550c62b6c5e"
+    },
+    {
+      "path": "handoff/qualification/original-ffmpeg-closure.yml",
+      "origin_repo": "evansmusitu/aurora.com",
+      "commit": "0467b2f36232827d51ca9b439a81edbe4347836c",
+      "blob_sha1": "96c8ebf51c316f18d30b88f775508385b2a1cbef"
+    }
+  ],
+  "unavailable_original_artifacts": [
+    "Flutter 3.47.2 / Dart 3.13.2 original exported SDK transport parts 00–04 and metadata ZIP",
+    "original private-client dependency cache v2",
+    "original complete video review runtime artifact exports"
+  ],
+  "recovery_policy": "Recover exact pinned bytes from approved sources where available, otherwise rebuild exact upstream versions and revisions using preserved recipe, freeze newly obtained locks and hashes, qualify anew; never claim byte-identical recovery without digest match.",
+  "external_authority_note": "No live deployment, payment, signing, field participant credentials, or production authorization delegated by possession of this handoff. Private credentials must never be committed or exported. Draft and source snapshots are not production releases."
+}
