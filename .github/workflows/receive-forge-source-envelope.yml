@@ -1,0 +1,84 @@
+name: Private Forge source envelope receiver
+on:
+  push:
+    branches: [main]
+    paths: ['.github/forge-source-envelope-request']
+permissions:
+  contents: write
+concurrency:
+  group: forge-private-source-envelope
+  cancel-in-progress: false
+jobs:
+  receive:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TRANSPORT_BRANCH: handoff/encrypted-source-transport-20261130
+      RELEASE_ID: '461677399'
+      TAG: forge-handoff-20260913-2027
+      EXPECTED_SHA: 123731414fb9dfc145b9512cf704caee2ca0c38984ddddfeb71567d7901fbd68
+      EXPECTED_BYTES: '683278'
+      BUNDLE: forge-exact-source-20261130.tar.gz
+    steps:
+      - name: Receive authenticated encrypted source and attach only to draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d "$RUNNER_TEMP/forge-envelope.XXXXXX")"
+          trap 'rm -rf "$dir"' EXIT
+          cd "$dir"
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" > release.json
+          python - <<'PY'
+          import json
+          r=json.load(open('release.json'))
+          assert r['draft'] and r['tag_name']=='forge-handoff-20260913-2027'
+          assert any(a['id']==805137230 and a['size']==530518936 and a['digest']=='sha256:7bdf9c81f91b486b56aeee060c5117bb82499e23ffc023ecb14b7df77535721b' and a['state']=='uploaded' for a in r['assets'])
+          assert not any(a['name']=='forge-exact-source-20261130.tar.gz' for a in r['assets'])
+          PY
+          openssl req -x509 -newkey rsa:3072 -nodes -days 1 -subj "/CN=Forge private source envelope run $GITHUB_RUN_ID" -keyout receiver.key -out receiver.cert.pem >/dev/null 2>&1
+          sha256sum receiver.cert.pem | cut -d' ' -f1 > cert.sha256
+          gh api --method PUT "repos/$GH_REPO/contents/handoff-transport/receiver.cert.pem" -f branch="$TRANSPORT_BRANCH" -f message="Publish ephemeral public encryption certificate for private Forge source transfer" -f content="$(base64 -w0 receiver.cert.pem)" --jq '.commit.sha' > cert.commit
+          echo "Receiver public certificate ready; no private key has left the runner."
+          for attempt in $(seq 1 90); do
+            if gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/handoff-transport/SEALED_MANIFEST.json?ref=$TRANSPORT_BRANCH" > sealed.json 2>/dev/null; then
+              break
+            fi
+            sleep 10
+          done
+          test -s sealed.json
+          python - <<'PY'
+          import json,os,base64,hashlib,pathlib,subprocess
+          m=json.load(open('sealed.json'))
+          assert m['cert_sha256']==pathlib.Path('cert.sha256').read_text().strip(), 'Certificate fingerprint mismatch'
+          assert m['source_sha256']==os.environ['EXPECTED_SHA'] and m['source_size_bytes']==int(os.environ['EXPECTED_BYTES'])
+          parts=m['parts']; assert 1<=len(parts)<=8
+          with open('sealed.cms','wb') as out:
+              for i,row in enumerate(parts):
+                  name=f'sealed-{i:03d}.b64'
+                  assert row['name']==name
+                  endpoint='repos/'+os.environ['GH_REPO']+'/contents/handoff-transport/'+name+'?ref='+os.environ['TRANSPORT_BRANCH']
+                  b64=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',endpoint]).strip()
+                  data=base64.b64decode(b64,validate=True)
+                  assert len(data)==row['size_bytes']<=192000 and hashlib.sha256(data).hexdigest()==row['sha256']
+                  out.write(data)
+          raw=pathlib.Path('sealed.cms').read_bytes()
+          assert len(raw)==m['sealed_size_bytes']<=1000000 and hashlib.sha256(raw).hexdigest()==m['sealed_sha256']
+          PY
+          openssl cms -decrypt -binary -inform DER -in sealed.cms -recip receiver.cert.pem -inkey receiver.key -out "$BUNDLE"
+          test "$(wc -c < "$BUNDLE")" = "$EXPECTED_BYTES"
+          echo "$EXPECTED_SHA  $BUNDLE" | sha256sum -c -
+          rm -f receiver.key
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" --jq '.draft' | grep -qx true
+          gh release upload "$TAG" "$BUNDLE" --repo "$GH_REPO"
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" > final.json
+          python - <<'PY'
+          import json,os
+          r=json.load(open('final.json')); assert r['draft']
+          a=[a for a in r['assets'] if a['name']==os.environ['BUNDLE']]
+          assert len(a)==1 and a[0]['size']==int(os.environ['EXPECTED_BYTES']) and a[0]['digest']=='sha256:'+os.environ['EXPECTED_SHA'] and a[0]['state']=='uploaded'
+          print('PASS: exact private source bundle attached to draft; public ciphertext only; ephemeral private key deleted.')
+          PY
