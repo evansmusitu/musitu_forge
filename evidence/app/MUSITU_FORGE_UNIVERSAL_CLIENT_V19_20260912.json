@@ -1,0 +1,154 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v19_http_error_desynchronization_frontier.v1",
+  "recorded_at": "2026-09-12T17:34:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "7ae407b75f1d2ea3aeb200394c40b76ffcf08404",
+  "source_tree_before_evidence_record": "5da47339f2f7b31e3122870d7539f9ac7050b1fd",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 185,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "1c65910345a2dbbc0825a4c038217f1e13381318",
+      "sha256": "0f23f482ec74a81662fcfd271415db5f4b8dfcb9f72a17cece9d7ae74e729fab",
+      "exact_local_blob_match_before_execution": true
+    },
+    "error_connection_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_error_connection_policy.py",
+      "git_blob_sha1": "fbf8033c5622d5108c4fb92f51e383e20fd95dd6",
+      "sha256": "f177b99d91122d5347abad0634faed893cdace973ed85e70c42d0dcb0f60e979",
+      "exact_local_blob_match_before_execution": true
+    },
+    "resource_bound_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_server_resource_bounds.py",
+      "git_blob_sha1": "72c0d8d45decb45d243cf7e590d126cf591b7618",
+      "exact_local_blob_match_before_execution": true
+    },
+    "session_authority": {
+      "path": "apps/musitu_forge_custody_server/session_authority.py",
+      "git_blob_sha1": "8a634a5f64701d45d101797435a90696522b3626",
+      "exact_local_blob_match_before_execution": true
+    },
+    "session_regression": {
+      "path": "apps/musitu_forge_custody_server/test_session_revocation.py",
+      "git_blob_sha1": "421c4522cc8e3ea7b46c33e86b901cf1a60a0a6b",
+      "exact_local_blob_match_before_execution": true
+    },
+    "v3_cors_handler": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "587d5b1af7f960d9ce17f97d7cf93d71bdf97482",
+      "exact_local_blob_match_before_execution": true
+    },
+    "v3_cors_regression": {
+      "path": "apps/musitu_forge_custody_server/test_v3_health_contract.py",
+      "git_blob_sha1": "1b21f96cd6d0c54a9fd693438eb2c50d3d7233af",
+      "exact_local_blob_match_before_execution": true
+    }
+  },
+  "http_error_connection_policy": {
+    "http_version": "HTTP/1.1",
+    "all_api_error_responses_force_connection_close": true,
+    "connection_close_header_explicit_on_errors": true,
+    "reason": "authenticated or protocol-gated routes can reject before consuming a declared request body; closing prevents unread bytes from being parsed as a subsequent request",
+    "successful_health_response_forces_close": false,
+    "successful_persistent_connection_policy_preserved": true
+  },
+  "local_exact_backend_execution": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "combined_tests_run": 11,
+    "combined_tests_passed": 11,
+    "result": "PASS",
+    "exact_files_executed": [
+      "apps/musitu_forge_custody_server/http_api.py",
+      "apps/musitu_forge_custody_server/test_http_error_connection_policy.py",
+      "apps/musitu_forge_custody_server/test_http_server_resource_bounds.py",
+      "apps/musitu_forge_custody_server/session_authority.py",
+      "apps/musitu_forge_custody_server/test_session_revocation.py"
+    ],
+    "wrong_protocol_error_has_connection_close": true,
+    "hostile_unread_body_contains_fake_health_request": true,
+    "additional_pipelined_health_request_sent": true,
+    "observed_http_response_count": 1,
+    "observed_only_status": "401 Unauthorized",
+    "injected_or_pipelined_200_ok_observed": false,
+    "successful_health_200_preserved": true,
+    "bounded_worker_and_socket_timeout_regression_still_passed": true,
+    "activation_single_use_concurrency_regression_still_passed": true,
+    "session_revocation_regressions_still_passed": true
+  },
+  "v3_cors_compatibility_reexecution": {
+    "tests_run": 7,
+    "tests_passed": 7,
+    "result": "PASS",
+    "base_http_api_git_blob_sha1": "1c65910345a2dbbc0825a4c038217f1e13381318",
+    "fault_http_api_git_blob_sha1": "587d5b1af7f960d9ce17f97d7cf93d71bdf97482",
+    "test_v3_health_contract_git_blob_sha1": "1b21f96cd6d0c54a9fd693438eb2c50d3d7233af",
+    "strict_allowed_origins_preserved": true,
+    "wildcard_cors_absent": true,
+    "allowed_preflight_preserved": true,
+    "untrusted_origin_header_method_rejections_preserved": true
+  },
+  "v18_bootstrap_boundary_preserved": {
+    "server_main_bounded_transport_source_implemented": true,
+    "server_bootstrap_policy_tests_authored": 4,
+    "server_bootstrap_policy_tests_executed_locally": false
+  },
+  "private_client_ci": {
+    "latest_observed_run_id": 34707676240,
+    "head_sha": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+    "conclusion": "failure",
+    "job_steps_observed": null,
+    "newer_backend_only_commits_did_not_produce_private_flutter_execution_evidence": true,
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_http_error_desynchronization_regression_passed": true,
+    "local_bounded_http_resource_regression_passed": true,
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "local_v3_cors_compatibility_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": false,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The 11/11 backend PASS and 7/7 CORS PASS used exact committed source/test blobs in a local CPython 3.13.5 harness; this is not target CPython 3.12.13 product qualification.",
+    "Closing connections on API errors prevents unread attacker-controlled request bytes from being reused as another HTTP/1.1 request while preserving successful persistent-connection behavior.",
+    "No Flutter compilation, deployment, domain provisioning, production authorization, real field evidence, external expert/evaluation evidence, commercial sealing or superiority claim is upgraded."
+  ]
+}

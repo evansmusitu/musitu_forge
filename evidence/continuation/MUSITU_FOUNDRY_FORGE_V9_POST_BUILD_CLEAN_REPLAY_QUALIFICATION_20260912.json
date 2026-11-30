@@ -1,0 +1,102 @@
+{
+  "admitted_runtime": {
+    "glibc239_closure_artifact_sha256": "34523a7149e9ad352306d867d0cba79bbbdc0f5224e08736973dba248cbf078d",
+    "hidden_host_dependency_substitution": false,
+    "reconstructed_from_clean_replay_vendor_cache_only": true,
+    "runtime_artifact_sha256": "eee641137c70a4b1a1fef35338a997299d7350b50e0092480e411c0da8de87dc",
+    "runtime_internal_tgz_sha256": "5d3695da0862fb67f10bf03829f621f158c9f7c25b7f1a6015a83cc057bcdb50",
+    "runtime_rootfs_file_count": 9143,
+    "runtime_rootfs_manifest_sha256": "1a2af84d4242bce23ec44606d0adf928a1d3990c9d236a453988c7ea5f99a4fa"
+  },
+  "clean_replay": {
+    "apply_log_sha256": "3de5e9f35731ccbe1b3154e72e42aede43ccddc128a923737a09bbff5088b134",
+    "target_tree_entry_count": 5277,
+    "target_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_verification": true
+  },
+  "date": "2026-09-12",
+  "dependency_admission_verification": {
+    "admitted_python_wheel_count": 5,
+    "glibc239_compatibility_components_checked": 4,
+    "log_sha256": "00dc2267881a414c63febc6def59a9c292b769386ab4a9ab0ba12a23e24b2d67",
+    "status": "PASS"
+  },
+  "earned_state": {
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "target_cpython312_fully_qualified": true
+  },
+  "exact_target": {
+    "glibc": "2.39",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.12.13",
+    "system": "Linux"
+  },
+  "focused_regression": {
+    "log_sha256": "87401c5dca9e7f8ee89be7926d85fafaac0104f62595d8c1df0d26fde0f6bfd4",
+    "module_count": 16,
+    "skipped": 2,
+    "status": "PASS",
+    "tests": 179
+  },
+  "immutable_historical_d10": {
+    "expected_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "non_authoritative_execution_harness_attempts": [
+    {
+      "product_defect": false,
+      "reason": "PYTHONPATH omitted product root; core modules were intentionally not importable",
+      "status": "FAIL"
+    },
+    {
+      "product_defect": false,
+      "reason": "runtime root lacked writable /tmp directory so tempfile fell back inside immutable release; created empty /tmp mode 1777 without adding host dependency bytes",
+      "status": "FAIL"
+    }
+  ],
+  "parent_product_authority": "V8",
+  "qualification_scope": "V9 deterministic descendant target-runtime/dependency-byte qualification only; production, commercial sealing, field, external expert, D12 identity and superiority remain separate gates",
+  "real_ocr": {
+    "observed_text": "MUSITU 123",
+    "pipeline": "PDFium -> Pillow PNG -> Tesseract CLI",
+    "pypdfium2": "5.13.0",
+    "qualification_json_sha256": "ff57cd51035ab16355140fd00b287685f9a8f2543a59c38bffb4c5830bd4ea70",
+    "status": "PASS",
+    "tesseract": "5.5.3",
+    "tesseract_binary_sha256": "6ad0afbf020337487c0d103421e430f5e22ed8eefc0eb7420af002a850d1a1e8"
+  },
+  "schema": "musitu.foundry_forge.v9_post_build_clean_replay_qualification.v1",
+  "status": "PASS",
+  "truth_boundary": {
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": true
+  },
+  "v8_mutated": false,
+  "v9_overlay": {
+    "build_a_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "build_b_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "byte_identical": true,
+    "bytes": 367874486,
+    "changed_file_count": 365,
+    "deletion_count": 42,
+    "manifest_sha256": "81cd4c3c5eeb51a9eb153f17293b3885dbb681c5c9733498dca253ba4e59f2a8",
+    "obsolete_empty_distribution_directories_explicitly_deleted": [
+      "vendor/python/cryptography-46.0.0.dist-info",
+      "vendor/python/cffi-1.17.1.dist-info",
+      "vendor/python/pycparser-2.23.dist-info"
+    ],
+    "target_tree_entry_count": 5277,
+    "target_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1"
+  }
+}

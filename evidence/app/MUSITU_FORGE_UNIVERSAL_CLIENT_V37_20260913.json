@@ -1,0 +1,139 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v37_http_query_encoding_policy_frontier.v1",
+  "recorded_at": "2026-09-13T00:00:33.729737Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V36",
+    "record_commit": "7f50bee4bb617bd459866da6401e6d30c4def00f",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V36_20260913.json",
+    "evidence_git_blob_sha1": "ca9e8dcd0874c5be9e8ff306c595ea6bf68a3ec0"
+  },
+  "source": {
+    "commit": "7536b6e5448c1de357ef6ed8301d1bfccf4e324b",
+    "tree": "53c8b87003e292b111afbb4533adf39542ea4ea3",
+    "parent": "7f50bee4bb617bd459866da6401e6d30c4def00f",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 230,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_pre_fix": {
+    "surface": "ForgeMobileAuthorityHandler._parse_query on the exact V36 source",
+    "v36_parser": "urllib.parse.parse_qs(query_string, keep_blank_values=True)",
+    "python": "3.13.5",
+    "observed_parse_qs_behavior": {
+      "technician_id=tech%ZZ1": "tech%ZZ1",
+      "technician_id=tech%FF1": "tech\\ufffd1",
+      "assignment_id=%C3%28": "\\ufffd(",
+      "assignment_id=%": "%"
+    },
+    "gap": "malformed percent escapes, invalid UTF-8 percent bytes and raw non-ASCII query material were not rejected canonically before authorization/business logic"
+  },
+  "implemented_control": {
+    "raw_query_ascii_required": true,
+    "percent_escape_triplets_required": true,
+    "percent_hex_digits_required": true,
+    "parse_qs_encoding": "utf-8",
+    "parse_qs_errors": "strict",
+    "query_field_count_bound_preserved": 16,
+    "errors": {
+      "raw_non_ascii": "query_ascii_required",
+      "malformed_percent": "query_percent_encoding_invalid",
+      "invalid_utf8": "query_utf8_invalid"
+    },
+    "valid_percent_encoded_utf8_preserved": true,
+    "canonical_documented_query_behavior_preserved": true
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "04aa85d7cda8328320d6faf3e9abbb6f61c3cb9d",
+      "sha256": "3c930ca2e6dd169b4fea761649d94f499a33db46677814552c7b4f016c0709ea",
+      "bytes": 28408,
+      "exact_v36_reconstruction_before_edit_git_blob": "cacdcc981a458745f39b9741161bf14a1afd3837",
+      "exact_v36_reconstruction_before_edit_sha256": "c54d626450c81117fb706ff4022e7b72f031ace09e34e08aefae4bae4c219799",
+      "exact_connected_github_blob_match_after_commit": true
+    },
+    "query_encoding_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_query_encoding_policy.py",
+      "git_blob_sha1": "055d8d6ef8c03f1f99f5c43a862ed127fc3de15b",
+      "sha256": "a2f427b4ab1c9b9f4c2aacb90a63099a7d1af82f7decd289ed12674f8441626e",
+      "bytes": 4371,
+      "exact_connected_github_blob_match_after_commit": true
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "postcommit_tests_run": 5,
+    "postcommit_tests_passed": 5,
+    "result": "PASS",
+    "verified": {
+      "malformed_percent_rejected_before_authentication": true,
+      "invalid_utf8_percent_bytes_rejected_before_authentication": true,
+      "raw_non_ascii_query_rejected_before_authentication": true,
+      "canonical_query_behavior_preserved": true,
+      "valid_percent_encoded_utf8_decoding_preserved": true
+    }
+  },
+  "scope_boundary": {
+    "http_query_encoding_policy_earned": true,
+    "v36_focused_20_test_parser_json_regression_inherited": true,
+    "v36_focused_20_test_parser_json_regression_rerun_after_v37": false,
+    "v34_full_current_75_test_backend_regression_inherited": true,
+    "v34_full_current_75_test_backend_regression_rerun_after_v37": false,
+    "full_current_backend_regression_after_v37_claimed": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "repository_hygiene_incident": {
+    "unintended_temporary_refs_created": true,
+    "refs": [
+      "tmp-do-not-use",
+      "tmp-do-not-use-2"
+    ],
+    "created_from": "7f50bee4bb617bd459866da6401e6d30c4def00f",
+    "working_branch_affected": false,
+    "protected_refs_affected": false,
+    "cleanup_status": "PENDING_CONNECTOR_CAPABILITY",
+    "reason": "available GitHub connector exposes branch creation/update but no branch/ref deletion action"
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V37 closes only strict canonical query encoding/UTF-8 handling before GET-route authentication and business logic.",
+    "The exact V36 source was reconstructed locally and verified byte-for-byte by Git blob and SHA-256 before the edit.",
+    "The exact committed V37 source and regression blobs were verified against connected GitHub and the focused suite passed 5/5 post-commit.",
+    "V36 20/20 and V34 75/75 are inherited evidence only and were not rerun after V37; no full-current backend total is claimed here.",
+    "Two unintended temporary refs were created during connector staging and cannot be deleted with the currently exposed connector actions; they are disclosed rather than hidden.",
+    "This does not constitute target CPython 3.12.13 full-product qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

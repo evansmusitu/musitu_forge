@@ -1,0 +1,24 @@
+{
+  "artifact_name": "MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip",
+  "artifact_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+  "artifact_size_bytes": 367874486,
+  "authority_scope": "release.publisher",
+  "bindings": {
+    "third_party_notices": "31647633de717aefda9918f04a54d4c92736a1134c4e2f055fe6b73c5f379b9c",
+    "v9_clean_replay_qualification": "aebd1a8ec54ce4ce1c00350b1c0eacd111d611624d39f4bada9b47a4bea01a5a",
+    "v9_current_continuation_authority": "32db781612023193dd17cbd273962d0a93c4b4aa21489d1a702a172fa80ebb36",
+    "v9_dependency_lock": "c4c07a0b90efe3c71220f51fd8ea10ed3e89b2468f859f89e138795d6631f07b",
+    "v9_runtime_provenance": "9eff55a767e4adc730cc56b7c2e59580336689bd241e694979d5286e14a63ab6",
+    "v9_sbom": "76ad6c9706376400f48b8cc8fba7e85627ab1f876d96e45512ac33901f0a3676",
+    "v9_vendor_cache_manifest": "225ce32b259f9360ad0302982fe1df785a911cca1586d648fdceb215418fa9d1"
+  },
+  "release_id": "MUSITU_FOUNDRY_FORGE_D10_COMMERCIAL_HARDENING_V9_OVERLAY_2026-09-12",
+  "schema": "mft.foundry.release_signing_request.v1",
+  "signature_algorithm": "Ed25519",
+  "signing_payload_sha256": "7dc20150a23d0daa1b02a625694a5630ac904b5e7ca5d7fbb74fb4cf2a9e8b83",
+  "truth_boundary": {
+    "candidate_self_signature_counts_as_authority": false,
+    "private_key_must_remain_external": true,
+    "trusted_public_key_must_be_supplied_outside_candidate": true
+  }
+}

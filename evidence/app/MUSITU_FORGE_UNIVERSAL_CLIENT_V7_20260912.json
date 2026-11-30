@@ -1,0 +1,106 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v7_frontier.v1",
+  "recorded_at": "2026-09-12T13:59:32Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "supersedes_current_app_authority": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V6_20260912.json",
+  "source_commit_before_authority_record": "65dca79798b514da09aed672be13ea693ca07f27",
+  "source_tree_before_authority_record": "f5699159bea81a0d569e89a2ec572275eaa51f0d",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 92,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "authority_revocation_frontier": {
+    "evidence_record": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V6_20260912.json",
+    "focused_execution_regression": "PASS",
+    "claim_boundary": "APPLICATION_BACKEND_REGRESSION_ONLY_NOT_PRIVATE_FLUTTER_COMPILE"
+  },
+  "transport_recovery_source_commits": [
+    "f2a3ee681393673904f425657bc716a27aef647c",
+    "e37cd94a28ca0e2ae628815cc55c5e0ad18c7e2e",
+    "71ab91e10c9eaaffc4aed105c32a3cbc0d96ae88",
+    "f13023fc380f3851b0f40aaf47f9d4d28a4da0d6",
+    "65dca79798b514da09aed672be13ea693ca07f27"
+  ],
+  "bound_source_blobs": {
+    "apps/musitu_forge_client/lib/storage/encrypted_evidence_store.dart": "5d7032b168dab20867ac0723f4e91375320a50ec",
+    "apps/musitu_forge_client/lib/network/custody_sync_engine.dart": "2a649c950a4129d870ec3a363a23a2dafe853156",
+    "apps/musitu_forge_client/test/encrypted_evidence_store_test.dart": "e387b2c5f92306b8f830aa011421a2fb92e8b600",
+    "apps/musitu_forge_client/test/custody_sync_failure_policy_test.dart": "4f1a7ba7245e7e0e2d7957af0b9652d0e26be245"
+  },
+  "implemented_transport_recovery_state": {
+    "recoverable_bearer_session_expiry_preserves_retryable_queue_state": true,
+    "recoverable_unknown_bearer_session_preserves_retryable_queue_state": true,
+    "recoverable_invalid_bearer_token_preserves_retryable_queue_state": true,
+    "expired_remote_upload_session_resets_only_remote_session_binding": true,
+    "expired_remote_upload_session_resets_chunk_cursor_to_zero": true,
+    "expired_remote_upload_session_preserves_encrypted_local_media": true,
+    "expired_remote_upload_session_preserves_manifest_binding": true,
+    "authority_revocation_errors_remain_non_retryable": true,
+    "assignment_binding_errors_remain_non_retryable": true,
+    "malformed_or_unknown_401_remains_non_retryable": true,
+    "http_408_425_429_and_5xx_retryability_preserved": true
+  },
+  "test_source_state": {
+    "encrypted_store_reset_regression_authored": true,
+    "custody_failure_policy_regression_authored": true,
+    "private_flutter_test_execution_observed": false,
+    "private_flutter_compile_observed": false
+  },
+  "private_client_ci": {
+    "latest_relevant_run_id": 34697905316,
+    "head_sha": "65dca79798b514da09aed672be13ea693ca07f27",
+    "conclusion": "failure",
+    "jobs": [
+      "apple",
+      "windows-desktop",
+      "linux-desktop",
+      "web-android-analysis"
+    ],
+    "inspected_job": "web-android-analysis",
+    "inspected_job_step_count": 0,
+    "observed_runner_state": "failure_before_executable_steps",
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "claim_boundary": {
+    "transport_recovery_source_implemented": true,
+    "transport_recovery_tests_authored": true,
+    "transport_recovery_private_compile_qualified": false,
+    "transport_recovery_private_test_qualified": false
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "authority_revocation_application_layer_implemented": true,
+    "authority_revocation_focused_regression_passed_locally": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}

@@ -1,0 +1,239 @@
+name: Qualify Foundry dependency stack
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify-linux-cpython312:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Install exact CPython 3.12.13
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12.13'
+          architecture: x64
+
+      - name: Verify exact Python dependency bytes and runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf qualification
+          mkdir -p qualification/wheels
+
+          python - <<'PY'
+          import platform, sys
+          assert sys.version_info[:3] == (3, 12, 13), sys.version
+          assert platform.system() == 'Linux', platform.system()
+          assert platform.machine() == 'x86_64', platform.machine()
+          libc, version = platform.libc_ver()
+          assert libc == 'glibc', (libc, version)
+          assert tuple(int(x) for x in version.split('.')[:2]) >= (2, 34), version
+          print('python=' + platform.python_version())
+          print('machine=' + platform.machine())
+          print('glibc=' + version)
+          PY
+
+          python -m pip download --only-binary=:all: --no-deps -d qualification/wheels \
+            'cryptography==50.0.1' \
+            'pypdf==6.18.0' \
+            'pypdfium2==5.13.0' \
+            'cffi==2.1.1' \
+            'pycparser==3.0'
+
+          crypto='qualification/wheels/cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl'
+          pypdf='qualification/wheels/pypdf-6.18.0-py3-none-any.whl'
+          pdfium='qualification/wheels/pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl'
+          cffi='qualification/wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl'
+          pycparser='qualification/wheels/pycparser-3.0-py3-none-any.whl'
+
+          echo '51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a  '"$crypto" | sha256sum -c -
+          echo '05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b  '"$pypdf" | sha256sum -c -
+          echo '81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8  '"$pdfium" | sha256sum -c -
+          echo 'c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf  '"$cffi" | sha256sum -c -
+          echo 'b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992  '"$pycparser" | sha256sum -c -
+          sha256sum qualification/wheels/* | sort > qualification/PYTHON_WHEEL_SHA256.txt
+
+          python -m pip install --disable-pip-version-check --no-index --no-deps \
+            "$pycparser" "$cffi" "$crypto" "$pypdf" "$pdfium"
+
+          python - <<'PY'
+          import importlib.metadata, json, platform
+          import cryptography, pypdf, pypdfium2 as pdfium
+          from cryptography.hazmat.backends.openssl.backend import backend
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          from pypdf import PdfWriter
+
+          expected = {
+              'cryptography': '50.0.1',
+              'pypdf': '6.18.0',
+              'pypdfium2': '5.13.0',
+              'cffi': '2.1.1',
+              'pycparser': '3.0',
+          }
+          assert cryptography.__version__ == expected['cryptography']
+          assert pypdf.__version__ == expected['pypdf']
+          for name in ('pypdfium2', 'cffi', 'pycparser'):
+              assert importlib.metadata.version(name) == expected[name]
+
+          key = Ed25519PrivateKey.generate()
+          msg = b'MUSITU_FOUNDRY_FORGE_CP31213_QUALIFICATION'
+          sig = key.sign(msg)
+          key.public_key().verify(sig, msg)
+
+          openssl = backend.openssl_version_text()
+          assert openssl.startswith('OpenSSL 4.0.2 '), openssl
+
+          writer = PdfWriter()
+          writer.add_blank_page(width=72, height=72)
+          with open('qualification/pypdf-smoke.pdf', 'wb') as f:
+              writer.write(f)
+          doc = pdfium.PdfDocument('qualification/pypdf-smoke.pdf')
+          assert len(doc) == 1
+          assert tuple(float(x) for x in doc[0].get_size()) == (72.0, 72.0)
+
+          out = {
+              'runtime_versions': expected,
+              'embedded_openssl': openssl,
+              'ed25519_sign_verify': 'PASS',
+              'pypdf_write_pypdfium2_read': 'PASS',
+              'python': platform.python_version(),
+          }
+          open('qualification/PYTHON_RUNTIME_SMOKE.json','w').write(json.dumps(out, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(out, sort_keys=True))
+          PY
+
+      - name: Build and verify exact Tesseract 5.5.3 runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake libtool pkg-config make g++ ca-certificates curl git \
+            libleptonica-dev libpng-dev libjpeg-dev libtiff-dev zlib1g-dev \
+            libwebp-dev libopenjp2-7-dev libcairo2-dev libpango1.0-dev \
+            libicu-dev libarchive-dev libcurl4-openssl-dev librsvg2-bin fonts-dejavu-core
+
+          git init qualification/tesseract-src
+          git -C qualification/tesseract-src remote add origin https://github.com/tesseract-ocr/tesseract.git
+          git -C qualification/tesseract-src fetch --depth 1 origin refs/tags/5.5.3:refs/tags/5.5.3
+          tag_object=$(git -C qualification/tesseract-src rev-parse 'refs/tags/5.5.3^{tag}')
+          commit=$(git -C qualification/tesseract-src rev-parse 'refs/tags/5.5.3^{commit}')
+          test "$tag_object" = '6951ffe10ce031374bcd04fe400811da1e7e04ad'
+          test "$commit" = 'db0ec62f81b0737fbbe184d8fea40af5738f8eef'
+          git -C qualification/tesseract-src checkout --detach "$commit"
+
+          pushd qualification/tesseract-src
+          ./autogen.sh
+          ./configure --prefix="$GITHUB_WORKSPACE/qualification/tesseract-5.5.3"
+          make -j2
+          make install
+          popd
+
+          export PATH="$GITHUB_WORKSPACE/qualification/tesseract-5.5.3/bin:$PATH"
+          tesseract --version | tee qualification/TESSERACT_VERSION.txt
+          head -n1 qualification/TESSERACT_VERSION.txt | grep -Fx 'tesseract 5.5.3'
+
+          mkdir -p qualification/tessdata
+          tessdata_commit='87416418657359cb625c412a48b6e1d6d41c29bd'
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${tessdata_commit}/eng.traineddata" \
+            -o qualification/tessdata/eng.traineddata
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${tessdata_commit}/osd.traineddata" \
+            -o qualification/tessdata/osd.traineddata
+
+          echo '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  qualification/tessdata/eng.traineddata' | sha256sum -c -
+          echo '9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff  qualification/tessdata/osd.traineddata' | sha256sum -c -
+
+          cat > qualification/ocr-smoke.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" width="900" height="220">
+            <rect width="100%" height="100%" fill="white"/>
+            <text x="40" y="145" font-family="DejaVu Sans" font-size="88" fill="black">MUSITU 123</text>
+          </svg>
+          SVG
+          rsvg-convert qualification/ocr-smoke.svg -o qualification/ocr-smoke.png
+          TESSDATA_PREFIX="$GITHUB_WORKSPACE/qualification/tessdata" \
+            tesseract qualification/ocr-smoke.png stdout -l eng --psm 7 \
+            2>qualification/TESSERACT_OCR_STDERR.txt | tee qualification/TESSERACT_OCR_OUTPUT.txt
+          grep -Eiq 'MUSITU[[:space:]]+123' qualification/TESSERACT_OCR_OUTPUT.txt
+
+          binary_sha=$(sha256sum qualification/tesseract-5.5.3/bin/tesseract | awk '{print $1}')
+          printf '%s\n' "$binary_sha" > qualification/TESSERACT_BINARY_SHA256.txt
+
+      - name: Emit bounded qualification receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, importlib.metadata, json, pathlib, platform
+          root = pathlib.Path('qualification')
+          def sha(path):
+              h = hashlib.sha256()
+              with open(path, 'rb') as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(chunk)
+              return h.hexdigest()
+          wheels = {
+              p.name: {'bytes': p.stat().st_size, 'sha256': sha(p)}
+              for p in sorted((root / 'wheels').iterdir())
+          }
+          receipt = {
+              'schema': 'musitu.foundry_forge.private_dependency_qualification.v2',
+              'scope': 'dependency stack qualification only; product-tree replay and production authorization are separate gates',
+              'target': {
+                  'python': platform.python_version(),
+                  'system': platform.system(),
+                  'machine': platform.machine(),
+                  'libc': platform.libc_ver(),
+              },
+              'python_wheels': wheels,
+              'tesseract': {
+                  'version': '5.5.3',
+                  'source_tag_object_sha': '6951ffe10ce031374bcd04fe400811da1e7e04ad',
+                  'source_commit_sha': 'db0ec62f81b0737fbbe184d8fea40af5738f8eef',
+                  'binary_sha256': (root / 'TESSERACT_BINARY_SHA256.txt').read_text().strip(),
+                  'tessdata_fast_commit': '87416418657359cb625c412a48b6e1d6d41c29bd',
+                  'eng_sha256': '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2',
+                  'osd_sha256': '9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff',
+                  'ocr_smoke': (root / 'TESSERACT_OCR_OUTPUT.txt').read_text(errors='replace').strip(),
+              },
+              'earned': {
+                  'public_dependency_stack_qualified': True,
+                  'exact_cpython_3_12_13_environment': True,
+                  'exact_python_wheel_hashes': True,
+                  'python_dependency_runtime_smoke': True,
+                  'tesseract_5_5_3_runtime_smoke': True,
+              },
+              'truth_boundary': {
+                  'target_cpython312_fully_qualified': False,
+                  'qualified_dependency_bytes_complete': False,
+                  'production_authorized': False,
+                  'commercial_candidate_sealed': False,
+                  'd12_identity_resolved': False,
+                  'superiority_certified': False,
+              },
+          }
+          path = root / 'PRIVATE_DEPENDENCY_QUALIFICATION.json'
+          path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          print(path.read_text())
+          PY
+
+      - name: Persist exact dependency bytes and receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: musitu-foundry-forge-private-dependency-qualification
+          path: |
+            qualification/wheels/*.whl
+            qualification/tessdata/*.traineddata
+            qualification/tesseract-5.5.3/bin/tesseract
+            qualification/PYTHON_RUNTIME_SMOKE.json
+            qualification/TESSERACT_VERSION.txt
+            qualification/TESSERACT_BINARY_SHA256.txt
+            qualification/TESSERACT_OCR_OUTPUT.txt
+            qualification/PRIVATE_DEPENDENCY_QUALIFICATION.json
+          if-no-files-found: error
+          retention-days: 90

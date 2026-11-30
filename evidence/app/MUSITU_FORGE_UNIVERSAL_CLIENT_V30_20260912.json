@@ -1,0 +1,110 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v30_current_backend_regression_replay.v1",
+  "recorded_at": "2026-09-12T21:37:22.552688Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V29",
+    "record_commit": "d9295ec6273f5a639a27e15760df5a71131a9c16",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V29_20260912.json",
+    "evidence_git_blob_sha1": "5c14ad8ea15950726c684d5fd7cd7c4fa7f8a9ff"
+  },
+  "source": {
+    "commit": "d9295ec6273f5a639a27e15760df5a71131a9c16",
+    "tree": "ac4935893be5f2480ca9924cf7ecb234d31ab676",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 211,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_blob_binding": {
+    "files_verified": 15,
+    "bindings": [
+      {"path":"apps/musitu_forge_custody_server/http_api.py","blob":"c02fd81f31381a7be71722dc2b9b48bbbb0b2070","sha256":"2d13cc19d6c5f78eeaeb76ed449dba2a6e6af37c9eb11ea53afac53f5e71e20c","bytes":22270},
+      {"path":"apps/musitu_forge_custody_server/fault_http_api.py","blob":"e868948694bb03712450f3d04a2d1f21f4a20d04","sha256":"f984910e44e881dbf1c6d89cd35a82bedb78bc719eedcec4dd73cceb97414189","bytes":7244},
+      {"path":"apps/musitu_forge_custody_server/session_authority.py","blob":"8a634a5f64701d45d101797435a90696522b3626","sha256":"121de44bf11c57a14f4fdc0f37eae5a6e53e25a0fe7160c4e39068c224747a88","bytes":13975},
+      {"path":"apps/musitu_forge_custody_server/test_session_revocation.py","blob":"421c4522cc8e3ea7b46c33e86b901cf1a60a0a6b","sha256":"8f99b5962ed64c6bb2b48be96645cfdce82008818a05df4e860bac3575c94bc4","bytes":9523},
+      {"path":"apps/musitu_forge_custody_server/test_http_server_resource_bounds.py","blob":"72c0d8d45decb45d243cf7e590d126cf591b7618","sha256":"66ba8eb7551c0c32e2bbe5d15a3dcb0ce8cdbae1d6627a0ad45aa6078f912902","bytes":6108},
+      {"path":"apps/musitu_forge_custody_server/test_http_error_connection_policy.py","blob":"fbf8033c5622d5108c4fb92f51e383e20fd95dd6","sha256":"f177b99d91122d5347abad0634faed893cdace973ed85e70c42d0dcb0f60e979","bytes":4181},
+      {"path":"apps/musitu_forge_custody_server/test_v3_health_contract.py","blob":"1b21f96cd6d0c54a9fd693438eb2c50d3d7233af","sha256":"1104fc652eb68fc93690f85b720924ce7b519c249ebaff3a3c62514eea9bbe5a","bytes":8329},
+      {"path":"apps/musitu_forge_custody_server/test_http_request_framing.py","blob":"b335c2b2765e50acf27872205fd3eb8aaaaaa50b","sha256":"5d2a9bb0cec83564081c5cb3b57c342c35e82854f4fb4ef7d35fc1462e5e5ffc","bytes":8894},
+      {"path":"apps/musitu_forge_custody_server/test_http_security_header_cardinality.py","blob":"802fa2ab82a6691edb061db79635be3a67625564","sha256":"db71441aff70736e2ab904790ca406c23a2849d53aed81841735677dc3b567e9","bytes":6295},
+      {"path":"apps/musitu_forge_custody_server/test_http_query_cardinality.py","blob":"174312c29e32049f14e7ea0a366941780d5742aa","sha256":"91f9db191e6238076648bfdf6f3af6f7daa98586295545b4d5a98cb495b2016a","bytes":5655},
+      {"path":"apps/musitu_forge_custody_server/test_http_authority_form.py","blob":"7957bea46f0223b8b36871de6b0a12b6660bf449","sha256":"f2db058ca004dbb6ffa20bd87768cb2150ef2f179d629fce2300d7f0f30b371a","bytes":4610},
+      {"path":"apps/musitu_forge_custody_server/test_http_target_canonicalization.py","blob":"00c4e0099382e87c3f8c60758e54c384f1bdf7fd","sha256":"cf40a963844415d94ebd2bf42fa737cdd89f95f0c2081a5e284fa997143295ca","bytes":4367},
+      {"path":"apps/musitu_forge_custody_server/test_http_expectation_policy.py","blob":"269b0c85046e3a1f2cee6bdbc60e24aff1e1f886","sha256":"92bbc3f147e34b21afb28383883d557813d56a264c8655abb4bfb7f727ca8cfb","bytes":3311},
+      {"path":"apps/musitu_forge_custody_server/test_http_query_resource_bounds.py","blob":"12c9eb68a88428511016fac69d9bb5e0be976c9c","sha256":"374ac334588f29226e9e0f9009111e3ecf3dae807b66336629f7476ce35bb0bd","bytes":3260},
+      {"path":"apps/musitu_forge_custody_server/test_fault_http_json_duplicate_keys.py","blob":"e780ee46728a692752665714965197a233e18007","sha256":"00c3b6c25df60b8c3905690cf7a02e117d5022d7e8c77a3a5aae53e6a460e21d","bytes":6747}
+    ]
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "temporary_filesystem": "/dev/shm",
+    "tests_run": 56,
+    "tests_passed": 56,
+    "result": "PASS",
+    "suite_components": {
+      "v23_backend_baseline": 40,
+      "v25_target_canonicalization_increment": 4,
+      "v26_expectation_policy_increment": 3,
+      "v27_query_resource_bounds_increment": 3,
+      "v28_v29_canonical_json_policy_increment": 6
+    }
+  },
+  "environment_note": {
+    "initial_overlay_filesystem_run": "INCONCLUSIVE_ENVIRONMENT_FAILURE",
+    "initial_failure": "container overlay filesystem returned OSError errno 5 on os.fsync for session-authority temporary state",
+    "independent_probe": "fsync failed on /tmp and /mnt/data but passed on /dev/shm",
+    "source_or_test_bytes_changed_for_rerun": false,
+    "rerun_policy": "TMPDIR=/dev/shm only"
+  },
+  "scope_boundary": {
+    "full_v23_40_test_backend_suite_replayed_after_v29": true,
+    "current_v25_through_v29_http_json_security_regressions_replayed_together": true,
+    "current_backend_regression_tests_run": 56,
+    "current_backend_regression_tests_passed": 56,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "base_handler_json_duplicate_key_policy_earned": false,
+    "base_handler_json_numeric_policy_earned": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V30 is an evidence-only replay record; it changes no product source and no protected reference.",
+    "The exact current V29 backend source and regression blobs were bound to connected-GitHub blob SHAs before execution.",
+    "The 56/56 PASS closes the explicit V29 broader-backend replay gap and includes all V23 baseline tests plus V25-V29 HTTP/JSON security increments.",
+    "The first consolidated attempt is not counted as a product failure because an independent filesystem probe reproduced the same fsync EIO outside product code; the unchanged suite then passed on /dev/shm.",
+    "This does not upgrade CPython 3.12.13 qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

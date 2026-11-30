@@ -1,0 +1,109 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v13_domain_bound_build_frontier.v1",
+  "recorded_at": "2026-09-12T16:03:09Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "3a476548a0e298bb635e7816d86ce2b842735f6b",
+  "source_tree_before_evidence_record": "66c70e17fbfb0298ac893bb7ca7426719752add9",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 151,
+    "behind_by": 0
+  },
+  "canonical_domain": {
+    "domain": "mftintelligence.com",
+    "https_origin": "https://mftintelligence.com",
+    "selected": true,
+    "deployment_verified": false,
+    "runtime_define": "FORGE_API_BASE_URL"
+  },
+  "domain_build_contract": {
+    "document_path": "apps/musitu_forge_client/docs/MFTINTELLIGENCE_DOMAIN_BUILD_CONTRACT_V1.md",
+    "document_commit": "48e5cd085bfe44d8209a7b6bdab4ec135d0014d7",
+    "helper_path": "apps/musitu_forge_client/tool/build_mftintelligence_client.py",
+    "helper_commit": "3a476548a0e298bb635e7816d86ce2b842735f6b",
+    "canonical_base_url_hard_pinned_by_helper": true,
+    "required_public_authority_inputs": [
+      "FORGE_ASSIGNMENT_KEY_ID",
+      "FORGE_ASSIGNMENT_PUBLIC_KEY_B64",
+      "FORGE_RECEIPT_KEY_ID",
+      "FORGE_RECEIPT_PUBLIC_KEY_B64"
+    ],
+    "ed25519_public_key_length_enforced_bytes": 32,
+    "production_private_signing_material_accepted_by_helper": false,
+    "supported_targets": [
+      "web",
+      "android-debug",
+      "linux-debug",
+      "windows-debug",
+      "macos-debug",
+      "ios-simulator"
+    ]
+  },
+  "local_helper_contract_regression": {
+    "result": "PASS",
+    "environment": {
+      "python": "3.13.5",
+      "os": "Linux",
+      "architecture": "x86_64"
+    },
+    "checks": {
+      "python_syntax_parse": "PASS",
+      "canonical_dart_define_exact": "--dart-define=FORGE_API_BASE_URL=https://mftintelligence.com",
+      "missing_public_authority_variable_fails_closed": "PASS",
+      "malformed_base64_public_key_fails_closed": "PASS",
+      "valid_32_byte_ed25519_public_key_shape_accepted": "PASS",
+      "public_authority_dart_defines_emitted": "PASS"
+    },
+    "flutter_invoked": false,
+    "artifact_built": false,
+    "claim_boundary": "HELPER_CONTRACT_ONLY"
+  },
+  "inherited_v12_playback_frontier": {
+    "public_source_free_six_platform_playback_api_surface_qualified": true,
+    "public_qualification_run_id": 34702871510,
+    "public_qualification_commit": "4f63dfe54c625d0f54fc64cad65dcbca7e2529fd",
+    "client_full_clip_privacy_playback_implemented": true,
+    "private_client_compile_qualified": false
+  },
+  "private_client_ci": {
+    "latest_run_id": 34704018569,
+    "head_sha": "3a476548a0e298bb635e7816d86ce2b842735f6b",
+    "conclusion": "failure",
+    "all_four_jobs_steps_null": true,
+    "failure_classification": "pre-runner-assignment infrastructure failure",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "domain_bound_flutter_build_executed": false
+  },
+  "truth_boundary": {
+    "canonical_product_domain_selected": true,
+    "domain_bound_build_contract_implemented": true,
+    "domain_bound_build_helper_locally_contract_tested": true,
+    "domain_bound_flutter_artifact_built": false,
+    "domain_deployment_verified": false,
+    "public_dependency_stack_qualified": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "public_source_free_playback_api_surface_qualified": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The build helper makes the selected mftintelligence.com origin reproducible without hard-coding or fabricating signing authority.",
+    "The local regression exercises helper parsing and fail-closed public-key validation only; Flutter was not available or invoked for this regression.",
+    "A domain-bound build does not imply the domain is deployed, the public keys are connected to production signers, or the product is production authorized.",
+    "No production private key, publisher identity, partner/technician enrollment, expert credential, field evidence, external evaluation receipt, commercial seal, D12 identity or superiority claim was created."
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v35_json_float_overflow_frontier.v1",
+  "recorded_at": "2026-09-12T22:56:02Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V34",
+    "record_commit": "8e11b1c5457a9221a850c6b8774ad8e1a9245463",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V34_20260913.json",
+    "evidence_git_blob_sha1": "57803741bece00fbf352ada10e0c6ae9002bc08e"
+  },
+  "source": {
+    "commit": "4c4903d26ca62b598121cae925bd62e7fc89c9e1",
+    "tree": "35a9696c9554d23d5b6b361f4acf351418d6cb1a",
+    "parent": "8e11b1c5457a9221a850c6b8774ad8e1a9245463",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 221,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "concurrent_descendant_preserved_before_record": {
+    "commit": "e8f39e04544a5ed6002fbb68a5ad8122000430ba",
+    "tree": "5f3b27bc2443812d69be848e8d4e63f08fb2e48e",
+    "message": "Add parser error policy regression",
+    "relation_to_v35_source": "ahead_by_1_behind_by_0",
+    "source_modified": false,
+    "new_test_counted_in_v35_execution": false
+  },
+  "confirmed_pre_fix": {
+    "surface": "JSON float parsing in both ForgeMobileAuthorityHandler and FaultAwareForgeMobileAuthorityHandler",
+    "literal_nonfinite_constants_already_rejected": true,
+    "standard_json_exponent_example": "1e400",
+    "cpython_result_before_fix": "positive_infinity_float",
+    "negative_example": "-1e400",
+    "negative_result_before_fix": "negative_infinity_float",
+    "policy_bypass": "finite-syntax JSON exponent overflow bypassed parse_constant and produced a non-finite Python float"
+  },
+  "implemented_control": {
+    "parse_float_hook": "_strict_json_float",
+    "behavior": "parse with float(value), reject positive or negative infinity as request_json_nonfinite_number",
+    "base_handler_enabled": true,
+    "fault_handler_enabled": true,
+    "finite_exponents_preserved": true,
+    "error_status": 400,
+    "error_code": "request_json_nonfinite_number"
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "9f374c6c14a7ad0a85b99cf595f58e74e45efb46",
+      "sha256": "4b3db151eac3d6706edbeae6b72db626286dd43d62bc7dbf578279bf0dd3292a",
+      "bytes": 26541,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    },
+    "fault_http_api": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "80dc1d87ffa009aaf04b5980d82ed15799a21859",
+      "sha256": "bc38e0e9098133eaae19fa79ce8b818ad5e1ec203a699b402ffa7eade2d3dd57",
+      "bytes": 7505,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    },
+    "new_overflow_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_json_float_overflow.py",
+      "git_blob_sha1": "90b7db41ed296fd66cac9af4c5aeb08574d26402",
+      "sha256": "e608e8517d6e5886b85bef2587a8c0f5307e1cf8d356f72fd1b0d4887b70d86b",
+      "bytes": 4930
+    },
+    "existing_base_json_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_json_policy.py",
+      "git_blob_sha1": "3c78d682dd9f03dd6b2154a528aaf130a10f09d1"
+    },
+    "existing_fault_json_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_fault_http_json_duplicate_keys.py",
+      "git_blob_sha1": "e780ee46728a692752665714965197a233e18007"
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "postcommit_focused_tests_run": 14,
+    "postcommit_focused_tests_passed": 14,
+    "result": "PASS",
+    "module_counts": {
+      "test_http_json_policy": 5,
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_http_json_float_overflow": 3
+    },
+    "verified_behaviors": {
+      "base_handler_positive_overflow_rejected_before_activation": true,
+      "base_handler_negative_overflow_rejected_before_activation": true,
+      "fault_handler_overflow_rejected_before_submission": true,
+      "finite_exponent_json_preserved": true,
+      "duplicate_key_policy_preserved": true,
+      "literal_nonfinite_constant_policy_preserved": true,
+      "integer_parser_limit_normalization_preserved": true
+    }
+  },
+  "scope_boundary": {
+    "json_float_overflow_policy_earned": true,
+    "v34_full_current_75_test_backend_regression_inherited": true,
+    "v34_full_current_75_test_backend_regression_rerun_after_v35": false,
+    "full_current_backend_regression_after_v35_claimed": false,
+    "concurrent_parser_error_policy_test_executed_in_v35": false,
+    "server_bootstrap_policy_tests_executed_locally_in_prior_frontier": true,
+    "local_bootstrap_transport_policy_regression_passed_in_prior_frontier": true,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V35 closes only the confirmed JSON finite-syntax exponent overflow path that could decode to a non-finite Python float.",
+    "Literal NaN/Infinity handling, duplicate-key rejection, and integer parser-limit normalization were existing controls and were preserved.",
+    "The exact V35 committed source and the two existing JSON-policy suites plus the new overflow suite passed 14/14 post-commit.",
+    "V34's broader 75/75 backend regression is inherited evidence and was not rerun after V35, so no full-current backend total is claimed here.",
+    "A concurrent clean descendant added a parser-error regression after V35 source; it was preserved but not counted in V35 execution.",
+    "This does not constitute target CPython 3.12.13 full-product qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

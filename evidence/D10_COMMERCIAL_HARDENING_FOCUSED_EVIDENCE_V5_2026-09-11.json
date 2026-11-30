@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "artifact": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "candidate": {
+    "form": "deterministic overlay plus textual patch; not a production release",
+    "overlay": {
+      "bytes": 72484,
+      "deleted_paths": 4,
+      "filename": "MFT_D10_COMMERCIAL_HARDENING_V5_OVERLAY_2026-09-11.zip",
+      "payload_files": 27,
+      "sha256": "1bfef00e83d64544d4bee1bbda3d4127abd5586f1f6ce2c8ed3c467ebd337846",
+      "two_builds_byte_identical": true,
+      "zip_crc_passed": true
+    },
+    "patch": {
+      "bytes": 214117,
+      "filename": "MFT_D10_COMMERCIAL_HARDENING_V5.patch",
+      "sha256": "33d1d88edfaae01c7c26bcc5aefabada95f32f82e77a0d34e25dc7cef1ca0a87"
+    }
+  },
+  "clean_overlay_replay": {
+    "errors": 0,
+    "failed": 0,
+    "log_sha256": "3d7fabdf1ddf2382ca65e8cf0640628355bfc569ca9c2b20e6fbc46f2d390b62",
+    "manifest_verified_before_payload_execution": true,
+    "passed": 131,
+    "post_application_hash_verification": true,
+    "tests_run": 131
+  },
+  "dependency_targets": {
+    "cryptography_50_0_1": {"bytes_acquired": false, "qualified": false, "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239"},
+    "pypdf_6_18_0": {"bytes_acquired": false, "qualified": false, "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b"},
+    "pypdfium2_5_13_0": {"bytes_acquired": false, "qualified": false, "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8"},
+    "tesseract_5_5_3": {"bytes_acquired": false, "qualified": false, "upstream_commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef"}
+  },
+  "executed_date_utc": "2026-09-11",
+  "focused_regression": {
+    "errors": 0,
+    "failed": 0,
+    "log_sha256": "a9ec9d874db8942045e0b50c96d7de8285d5609290cb1cda0623768569ba4083",
+    "modules": ["foundry_release_signature", "foundry_trust_ledger", "foundry_external_certification", "foundry_control_room", "forge_production_hardening", "foundry_sequential_research", "forge_manual_knowledge", "forge_manual_pdf", "forge_manual_corpus", "forge_manual_ocr"],
+    "passed": 131,
+    "tests_run": 131
+  },
+  "manual_ocr": {
+    "confidence_gated": true,
+    "diagram_semantics_implemented": false,
+    "explicit_page_bounding": true,
+    "image_hash_bound": true,
+    "implemented": true,
+    "low_confidence_not_indexable": true,
+    "native_development_probe": {
+      "classification": "DEVELOPMENT_FUNCTIONAL_EVIDENCE_NOT_PRODUCTION_QUALIFICATION",
+      "evidence_sha256": "c5ffeb636dbb52dce4497354d7d593d7728e6812f153782b075e425084c67946",
+      "mean_confidence": 95.6798,
+      "ocr_engine_version": "5.5.0",
+      "ocr_extraction_sha256": "1f8c59688583c862f8b05842e0ef387c828d9bd4085e2b7612fe8469bbabddf5",
+      "renderer_version": "5.8.0",
+      "runtime_qualified": false,
+      "source_pdf_sha256": "74e310761941bfdca80fe3f4c880a2eedefac870f57dc82721265e85c4d4914d",
+      "status": "OCR_EXTRACTED",
+      "text_sha256": "4273b4196f6093e4e93643047d07508c20f57c8b722e3712d3dc1fbe8a655c3c"
+    },
+    "production_ocr_target": {
+      "binary_bytes_acquired": false,
+      "name": "tesseract",
+      "runtime_qualified": false,
+      "upstream_commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+      "upstream_tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+      "upstream_tag_signature_verified": true,
+      "version": "5.5.3"
+    },
+    "production_renderer_target": {
+      "bytes_acquired": false,
+      "license_boundary": "Apache-2.0 OR BSD-3-Clause plus PDFium dependency licenses; notices not yet closed",
+      "name": "pypdfium2",
+      "runtime_qualified": false,
+      "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+      "version": "5.13.0",
+      "wheel": "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    "pymupdf_default_rejected_for_proprietary_candidate": true,
+    "pymupdf_reason": "AGPL or separate commercial license; no MUSITU commercial license evidence present",
+    "runtime_version_gated": true,
+    "source_hash_bound": true
+  },
+  "schema": "musitu.foundry_forge.d10_commercial_hardening_evidence.v5",
+  "truth_boundary": {
+    "d12_identity_resolved": false,
+    "external_musitu_publisher_signature_completed": false,
+    "field_evidence_complete": false,
+    "main_branch_touched": false,
+    "production_authorized": false,
+    "real_manufacturer_manual_corpus_present": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": false
+  }
+}

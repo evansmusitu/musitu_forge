@@ -1,0 +1,54 @@
+{
+  "schema": "musitu.foundry_forge.product_domain_authority_v3.v1",
+  "recorded_at": "2026-09-12T16:53:20Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "branch": "app/universal-forge-client-20260912",
+  "domain_family": "mftintelligence.com",
+  "canonical_forge_service_origin": "https://forge.mftintelligence.com",
+  "canonical_health_url": "https://forge.mftintelligence.com/v1/health",
+  "supersedes": "evidence/app/MUSITU_FORGE_PRODUCT_DOMAIN_V2_20260912.json",
+  "historical_records_rewritten": false,
+  "live_cloudflare_topology_audit": {
+    "repository": "evansmusitu/mft-axiom-build",
+    "isolated_audit_branch": "foundry-forge-domain-audit-20260912",
+    "audit_commit": "e07072e2fce8eba3354d14d1829aa6252e77cd9a",
+    "workflow": ".github/workflows/foundry-forge-cloudflare-topology-audit.yml",
+    "run_id": 34706522839,
+    "job_id": 103587449013,
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "observed_at": "2026-09-12T16:52:08Z",
+    "write_performed": false,
+    "zone": {
+      "name": "mftintelligence.com",
+      "status": "active",
+      "id": "5b56528f03948ff5917a5e0cd9f7109e",
+      "account_id": "93f395f5121954671f92fffa453d6b61"
+    },
+    "forge_host": "forge.mftintelligence.com",
+    "worker_custom_domain_count": 0,
+    "worker_custom_domains": [],
+    "dns_record_count": 0,
+    "dns_records": [],
+    "forge_route_present": false,
+    "artifact_id": 10300804673,
+    "artifact_zip_sha256": "1e7854224e8e434940ffe1f4a96dd567725e9845848a1eae2b8454d3f6ca0a29"
+  },
+  "shared_infrastructure_integrity": {
+    "axiom_main_expected_sha": "d6a846f6bbe0bccac1758713eb4de167caf07113",
+    "axiom_main_restored_after_transient_audit_setup_error": true,
+    "audit_changes_confined_to_isolated_branch": true,
+    "cloudflare_write_operations_performed": false
+  },
+  "current_domain_truth": {
+    "domain_family_zone_verified_active": true,
+    "forge_dns_topology_audited_current": true,
+    "forge_worker_custom_domain_present": false,
+    "forge_dns_record_present": false,
+    "forge_route_provisioned": false,
+    "https_service_reachability_verified": false,
+    "backend_deployed": false,
+    "production_authorized": false
+  },
+  "claim_boundary": "The canonical Cloudflare zone/account is live and verified, and the FORGE hostname is verified absent from both Worker custom domains and DNS at the observation time. This is current topology evidence, not a deployment. No DNS, Worker-domain, backend, signing-authority or production-authorization write was performed."
+}

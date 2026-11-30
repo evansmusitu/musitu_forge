@@ -1,0 +1,141 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v18_bounded_transport_resource_frontier.v1",
+  "recorded_at": "2026-09-12T17:28:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "b6196fe393228425eaf1ce865a0a9bb818b2e52a",
+  "source_tree_before_evidence_record": "3f5f5b331a3bc56ceef4cab5af66269d2fb063f3",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 182,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "8ef8a8d895d4df98742a1c02ea310343f5c0f338",
+      "exact_local_blob_match_before_execution": true
+    },
+    "resource_bound_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_server_resource_bounds.py",
+      "git_blob_sha1": "72c0d8d45decb45d243cf7e590d126cf591b7618",
+      "exact_local_blob_match_before_execution": true
+    },
+    "session_authority": {
+      "path": "apps/musitu_forge_custody_server/session_authority.py",
+      "git_blob_sha1": "8a634a5f64701d45d101797435a90696522b3626",
+      "exact_local_blob_match_before_execution": true
+    },
+    "session_regression": {
+      "path": "apps/musitu_forge_custody_server/test_session_revocation.py",
+      "git_blob_sha1": "421c4522cc8e3ea7b46c33e86b901cf1a60a0a6b",
+      "exact_local_blob_match_before_execution": true
+    },
+    "server_bootstrap": {
+      "path": "apps/musitu_forge_custody_server/server_main.py",
+      "git_blob_sha1": "b633b9b2d7d853395479385446f07af49ccfc459",
+      "integration_sections_re_read_from_committed_source": true
+    },
+    "bootstrap_policy_regression_source": {
+      "path": "apps/musitu_forge_custody_server/test_server_transport_policy.py",
+      "git_blob_sha1": "be660aaaedc83942fb2f327c2c4fcac3ad310bb0"
+    }
+  },
+  "bounded_server_policy": {
+    "default_max_request_workers": 32,
+    "max_request_workers_bounds": [1, 256],
+    "default_request_queue_size": 64,
+    "request_queue_size_bounds": [1, 1024],
+    "default_socket_timeout_seconds": 30,
+    "socket_timeout_seconds_bounds": [1, 300],
+    "worker_slot_acquired_before_thread_creation": true,
+    "accepted_socket_timeout_applied_before_handler_processing": true,
+    "tls_minimum_version": "TLSv1.2",
+    "tls_handshake_on_connect": false,
+    "non_loopback_bind_still_requires_tls": true,
+    "tls_private_key_permission_gate_preserved": true,
+    "environment_controls": [
+      "FORGE_MAX_REQUEST_WORKERS",
+      "FORGE_REQUEST_QUEUE_SIZE",
+      "FORGE_SOCKET_TIMEOUT_SECONDS"
+    ]
+  },
+  "local_exact_core_execution": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "tests_run": 8,
+    "tests_passed": 8,
+    "result": "PASS",
+    "exact_files_executed": [
+      "apps/musitu_forge_custody_server/http_api.py",
+      "apps/musitu_forge_custody_server/test_http_server_resource_bounds.py",
+      "apps/musitu_forge_custody_server/session_authority.py",
+      "apps/musitu_forge_custody_server/test_session_revocation.py"
+    ],
+    "configured_worker_cap_observed": 2,
+    "maximum_active_handlers_observed": 2,
+    "four_clients_completed_under_two_worker_cap": true,
+    "configured_socket_timeout_observed": 1.25,
+    "invalid_server_resource_configuration_rejected": true,
+    "activation_single_use_concurrency_regression_still_passed": true,
+    "session_revocation_regressions_still_passed": true
+  },
+  "bootstrap_integration_execution_boundary": {
+    "server_main_committed_source_re_read": true,
+    "resource_kwargs_forwarding_present": true,
+    "deferred_tls_handshake_present": true,
+    "bootstrap_policy_tests_authored": 4,
+    "bootstrap_policy_tests_executed_locally": false,
+    "reason": "exact full server_main.py was not materialized into the local focused harness"
+  },
+  "private_client_ci": {
+    "latest_observed_run_id": 34707676240,
+    "head_sha": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+    "conclusion": "failure",
+    "job_steps_observed": null,
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_bounded_http_resource_regression_passed": true,
+    "server_bootstrap_bounded_transport_source_implemented": true,
+    "server_bootstrap_policy_tests_executed_locally": false,
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The exact 8/8 PASS proves bounded HTTP worker/socket mechanics and preserves the V17 activation/session security suite under local CPython 3.13.5.",
+    "Bootstrap source now forwards strictly bounded environment controls and defers TLS handshake until accepted sockets receive their timeout, but its focused four-test bootstrap policy source is not credited as executed locally.",
+    "No deployment, production authorization, target CPython 3.12.13 qualification, real field evidence, external expert/evaluation evidence, commercial sealing or superiority claim is upgraded."
+  ]
+}

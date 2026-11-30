@@ -1,0 +1,155 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v16_device_session_revocation_frontier.v1",
+  "recorded_at": "2026-09-12T17:15:29Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+  "source_tree_before_evidence_record": "ee9d752f856641767cd1984ee9aa5a362a8e0ccf",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 174,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "session_authority": {
+      "path": "apps/musitu_forge_custody_server/session_authority.py",
+      "git_blob_sha1": "8e14def38f76d5ad1b22a9cb5f4d904af1ec0840",
+      "exact_local_blob_match_before_execution": true
+    },
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "2b1010b0504d63cd7c37261601a3c8e93a79551d",
+      "exact_local_blob_match_before_execution": true
+    },
+    "backend_regression": {
+      "path": "apps/musitu_forge_custody_server/test_session_revocation.py",
+      "git_blob_sha1": "6b27d64ffeabe50f91408deb377367e811f96657",
+      "exact_local_blob_match_before_execution": true
+    },
+    "client_activation": {
+      "path": "apps/musitu_forge_client/lib/network/device_activation.dart",
+      "git_blob_sha1": "53c270a2a660bc7d64ed2b2ba91948e2ac180b76"
+    },
+    "client_v3_shell": {
+      "path": "apps/musitu_forge_client/lib/runtime_app_v3.dart",
+      "git_blob_sha1": "7dd9366a568fcb73d85de20c346284274d12c5c7"
+    },
+    "client_regression_source": {
+      "path": "apps/musitu_forge_client/test/device_session_revocation_test.dart",
+      "git_blob_sha1": "d8da8e972cc524814d03c2186e16a0286dc4e451"
+    },
+    "security_contract": {
+      "path": "apps/musitu_forge_client/docs/DEVICE_SESSION_REVOCATION_CONTRACT_V1.md",
+      "git_blob_sha1": "8d613148148dfaf9d39ea7b79035a4b9321e0d8a"
+    }
+  },
+  "local_backend_execution": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "target_files_executed": [
+      "apps/musitu_forge_custody_server/session_authority.py",
+      "apps/musitu_forge_custody_server/http_api.py",
+      "apps/musitu_forge_custody_server/test_session_revocation.py"
+    ],
+    "unrelated_import_interfaces_stubbed_only_for_local_loading": true,
+    "tested_revocation_paths_used_exact_committed_target_bytes": true,
+    "tests_run": 4,
+    "tests_passed": 4,
+    "result": "PASS",
+    "append_only_revocation_marker_verified": true,
+    "session_record_preserved_byte_for_byte": true,
+    "revocation_marker_mode_0600_verified": true,
+    "raw_bearer_absent_from_session_and_revocation_records": true,
+    "revoked_bearer_normal_auth_rejected": true,
+    "revoked_bearer_authority_status_identity_rejected": true,
+    "second_session_same_technician_remains_valid": true,
+    "repeat_revocation_idempotent": true,
+    "device_self_revoke_after_technician_revocation_verified": true,
+    "tampered_revocation_marker_binding_rejected": true,
+    "http_revoke_protocol_mismatch_rejected": true,
+    "http_revoke_success_status": 204,
+    "http_revoke_repeat_status": 204
+  },
+  "client_revocation_source": {
+    "remote_first_for_still_valid_bearer": true,
+    "local_api_session_cleared_only_after_http_204": true,
+    "transient_remote_failure_retains_bearer_for_retry": true,
+    "already_expired_local_bearer_clears_without_network_call": true,
+    "selected_assignment_and_current_authority_ui_state_cleared_after_confirmed_revoke": true,
+    "encrypted_evidence_store_deleted": false,
+    "queue_encryption_key_deleted": false,
+    "flutter_tests_authored": 3,
+    "flutter_tests_executed": false,
+    "flutter_or_dart_runtime_present_in_local_execution_container": false
+  },
+  "current_domain_topology": {
+    "audit_repository": "evansmusitu/mft-axiom-build",
+    "audit_branch": "foundry-forge-domain-audit-20260912",
+    "audit_run_id": 34706522839,
+    "audit_job_id": 103587449013,
+    "audit_result": "SUCCESS",
+    "cloudflare_zone_active": true,
+    "forge_host": "forge.mftintelligence.com",
+    "worker_custom_domain_count": 0,
+    "dns_record_count": 0,
+    "forge_route_present": false,
+    "write_performed": false,
+    "backend_deployed": false
+  },
+  "private_client_ci": {
+    "latest_observed_run_id": 34707676240,
+    "head_sha": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+    "conclusion": "failure",
+    "jobs_created": [
+      "apple",
+      "linux-desktop",
+      "windows-desktop",
+      "web-android-analysis"
+    ],
+    "job_steps_observed": null,
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_device_session_revocation_backend_regression_passed": true,
+    "client_device_session_revocation_source_implemented": true,
+    "client_device_session_revocation_tests_authored": true,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The 4/4 PASS is a local exact-source backend regression for device-session revocation mechanics only.",
+    "The Flutter revocation flow and its three tests are source-authored but have not executed because no Flutter/Dart runtime is available locally and private Actions still fail before runner steps begin.",
+    "Revocation of one bearer does not revoke a technician globally and does not delete encrypted local field evidence.",
+    "The current Cloudflare audit proves forge.mftintelligence.com is not provisioned; no deployment claim is made."
+  ]
+}

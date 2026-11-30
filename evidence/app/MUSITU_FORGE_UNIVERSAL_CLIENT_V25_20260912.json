@@ -1,0 +1,128 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v25_http_target_canonicalization_frontier.v1",
+  "recorded_at": "2026-09-12T20:37:36Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V24",
+    "record_commit": "7f9dd0b8ddbf35ea491436f9c93fd3f02a5382ad",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V24_20260912.json",
+    "evidence_git_blob_sha1": "a53f6720a98f48ac9cef446cd604c929d79a9f0a"
+  },
+  "source_commit_before_evidence_record": "39dfa764f6c12d72b561c8bf0015ddccbe323365",
+  "source_tree_before_evidence_record": "474bdbc5671264adaed58bfc0f3ef01ed90d7e07",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 202,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "ac162bc60f005632280aa2e59f234851fb37a169",
+      "sha256": "f71b6373aec8c3d6672a97fa5d21c2d829fe3b342e23258b24a8730a29473c7c",
+      "bytes": 20972,
+      "exact_local_blob_match_before_execution": true
+    },
+    "target_canonicalization_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_target_canonicalization.py",
+      "git_blob_sha1": "00c4e0099382e87c3f8c60758e54c384f1bdf7fd",
+      "sha256": "cf40a963844415d94ebd2bf42fa737cdd89f95f0c2081a5e284fa997143295ca",
+      "bytes": 4367,
+      "exact_local_blob_match_before_execution": true
+    },
+    "existing_authority_form_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_authority_form.py",
+      "git_blob_sha1": "7957bea46f0223b8b36871de6b0a12b6660bf449"
+    }
+  },
+  "confirmed_pre_fix_behavior": {
+    "fragment_target_health_alias_observed": true,
+    "fragment_probe": "GET /v1/health#fragment HTTP/1.1",
+    "fragment_probe_pre_fix_status": 200,
+    "internal_empty_segment_upload_alias_observed": true,
+    "internal_empty_segment_probe": "GET /v1/custody//uploads/u1 HTTP/1.1",
+    "internal_empty_segment_probe_pre_fix_status": 200
+  },
+  "closure": {
+    "literal_request_target_fragments_rejected": true,
+    "fragment_error": "request_target_fragment_invalid",
+    "internal_empty_path_segments_rejected": true,
+    "trailing_empty_path_segments_rejected": true,
+    "noncanonical_path_error": "request_path_noncanonical",
+    "canonical_upload_route_preserved": true
+  },
+  "local_exact_focused_execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "architecture": "x86_64",
+    "glibc": "glibc 2.41",
+    "command": "python -m unittest -v apps.musitu_forge_custody_server.test_http_authority_form apps.musitu_forge_custody_server.test_http_target_canonicalization",
+    "tests_run": 10,
+    "tests_passed": 10,
+    "result": "PASS",
+    "suites": [
+      "test_http_authority_form",
+      "test_http_target_canonicalization"
+    ]
+  },
+  "inherited_evidence_not_rerun_here": {
+    "v24_bootstrap_transport_policy_tests_run": 4,
+    "v24_bootstrap_transport_policy_tests_passed": 4,
+    "v23_exact_backend_tests_run": 40,
+    "v23_exact_backend_tests_passed": 40
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_http_target_canonicalization_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "local_http_authority_form_regression_passed": true,
+    "local_security_query_cardinality_regression_passed": true,
+    "local_security_header_cardinality_regression_passed": true,
+    "local_strict_http_request_framing_regression_passed": true,
+    "local_http_error_desynchronization_regression_passed": true,
+    "local_bounded_http_resource_regression_passed": true,
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "local_v3_cors_compatibility_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The V25 10/10 focused PASS used byte-for-byte GitHub-committed HTTP authority source and regression blobs on local CPython 3.13.5 Linux x86_64.",
+    "The new MUSITU control rejects literal request-target fragments and internal/trailing empty path segments before routing, while preserving canonical routes.",
+    "The V23 40/40 backend suite and V24 4/4 bootstrap transport suite are inherited evidence and were not rerun as part of this V25 focused execution.",
+    "This does not constitute target CPython 3.12.13 qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "baseline": {
+    "historical_release_immutable": true,
+    "release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "date": "2026-09-11",
+  "dependency_targets": {
+    "cryptography": {
+      "bytes_acquired": false,
+      "filename": "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+      "runtime_qualified": false,
+      "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239",
+      "source_commit": "dc1125347f52b36b7070332910c680e68db0f478",
+      "version": "50.0.1"
+    },
+    "pypdf": {
+      "bytes_acquired": false,
+      "filename": "pypdf-6.18.0-py3-none-any.whl",
+      "runtime_qualified": false,
+      "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+      "source_commit": "18e4c226a4c2dd7f187854015f52e87350f84161",
+      "tag_object_sha": "d5b0192f3eace4e3d37da6ca3e5556101c26b2d8",
+      "tag_signature_verified_by_github": true,
+      "version": "6.18.0"
+    },
+    "pypdfium2": {
+      "bytes_acquired": false,
+      "filename": "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "runtime_qualified": false,
+      "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+      "source_commit": "9094de358328ae44236c5cb401a8155311e450a0",
+      "version": "5.13.0"
+    },
+    "tesseract": {
+      "binary_bytes_acquired": false,
+      "runtime_qualified": false,
+      "source_commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+      "tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+      "tag_signature_verified_by_github": true,
+      "version": "5.5.3"
+    }
+  },
+  "development_probes": {
+    "diagram": {
+      "automatic_electrical_semantics": false,
+      "evidence_sha256": "12e63629cd51aa33e7b9bb7fa3acb39764055509b23300308d6e08cd24e1afdd",
+      "local_observer": "OpenCV 4.13.0 Hough lines",
+      "local_renderer": "pypdfium2 5.8.0",
+      "observation_sha256": "d782f0bc1a26e91dfa5408946e23907ce1d51714e397ad6d85072f0f08355438",
+      "observed_line_primitives": 75,
+      "runtime_qualified": false,
+      "source_pdf_sha256": "1960e96b9d63e53dd6ec97c45e7206b61c8cc0a7a23fd56747fdf42e2322ca85"
+    },
+    "ocr": {
+      "evidence_sha256": "c5ffeb636dbb52dce4497354d7d593d7728e6812f153782b075e425084c67946",
+      "local_ocr": "tesseract 5.5.0",
+      "local_renderer": "pypdfium2 5.8.0",
+      "mean_confidence": 95.6798,
+      "runtime_qualified": false
+    }
+  },
+  "execution_environment": {
+    "network_dependency_acquisition_available_in_container": false,
+    "python": "3.13.5",
+    "target_cpython": "3.12",
+    "target_cpython312_fully_qualified": false
+  },
+  "focused_regression": {
+    "clean_overlay_replay": {
+      "errors": 0,
+      "failed": 0,
+      "log_sha256": "f04c1f4ea124d816a93f0ea94de679070e60ae8a3163b4cbc53188ea96509c6f",
+      "overlay_manifest_verified_before_execution": true,
+      "passed": 166,
+      "post_apply_payload_hash_verification": true,
+      "tests": 166
+    },
+    "modules": [
+      "core.tests.test_foundry_release_signature",
+      "core.tests.test_foundry_trust_ledger",
+      "core.tests.test_foundry_external_certification",
+      "core.tests.test_foundry_control_room",
+      "core.tests.test_forge_production_hardening",
+      "core.tests.test_foundry_sequential_research",
+      "core.tests.test_forge_manual_knowledge",
+      "core.tests.test_forge_manual_pdf",
+      "core.tests.test_forge_manual_corpus",
+      "core.tests.test_forge_manual_ocr",
+      "core.tests.test_forge_manual_diagram",
+      "core.tests.test_forge_field_pilot_custody",
+      "core.tests.test_forge_expert_review_custody",
+      "core.tests.test_forge_holdout_custody"
+    ],
+    "source_tree": {
+      "errors": 0,
+      "failed": 0,
+      "log_sha256": "16a5083f8d4e8f93e09d2144fff9a1cca02a54b392cbb702bdafd3aa8b021e93",
+      "passed": 166,
+      "tests": 166
+    }
+  },
+  "implemented_hardening": {
+    "F02_hidden_module_cli_surfaces_closed": true,
+    "F03_complete_audit_export": true,
+    "F04_bearer_redirect_and_target_fail_closed": true,
+    "F05_external_trust_root_signature_verification_gate": true,
+    "F06_private_atomic_state_and_symlink_rejection": true,
+    "automatic_electrical_diagram_semantics": false,
+    "bounded_diagram_primitive_observation": true,
+    "bounded_ocr_evidence_layer": true,
+    "bounded_pdf_ingestion": true,
+    "cross_organization_consensus_binds_exact_review_records": true,
+    "expert_consensus_semantics_bound_to_fault_episode": true,
+    "expert_review_current_credential_reverification": true,
+    "expert_review_owner_only_tamper_evident_custody": true,
+    "fault_episode_owner_only_tamper_evident_storage": true,
+    "field_pilot_capture_assignment_custody": true,
+    "field_pilot_partner_and_technician_custody": true,
+    "field_pilot_readiness_custody_override": true,
+    "field_pilot_unenrolled_asset_exclusion": true,
+    "human_reviewed_diagram_relation_ledger": true,
+    "locked_fault_temporal_suite_owner_only_custody": true,
+    "locked_suite_manifest_digest_binding": true,
+    "locked_suite_semantic_digest_reverification": true,
+    "manual_knowledge_rights_and_source_grounding": true,
+    "persistent_hash_verified_manual_corpus": true,
+    "production_promotion_requires_expert_review_custody": true,
+    "production_promotion_requires_locked_holdout_custody": true
+  },
+  "open_gates": [
+    "Acquire exact dependency bytes for cryptography 50.0.1, pypdf 6.18.0 and pypdfium2 5.13.0 and qualify them on clean CPython 3.12/Linux x86_64.",
+    "Acquire and qualify the exact Tesseract 5.5.3 production binary/runtime and language data.",
+    "Perform the actual external MUSITU publisher signing act with an externally controlled production private key.",
+    "Admit rights-cleared real manufacturer manuals and, where required, qualified OCR/diagram runtimes.",
+    "Enroll real partner organizations and technicians under evidence-bound agreements, collect real field episodes, and complete locked holdout evaluation.",
+    "Resolve the independent D12 artifact identity without mapping it to S2 R12/R14 by assumption.",
+    "Enroll real independent qualified experts under externally verifiable credentials and obtain cross-organization consensus on real fault episodes.",
+    "Seal the real locked field holdout suite against the exact admitted dataset manifest and keep the sealed suite out of training."
+  ],
+  "overlay": {
+    "bytes": 113011,
+    "deleted_path_count": 4,
+    "filename": "MFT_D10_COMMERCIAL_HARDENING_V7_OVERLAY_2026-09-11.zip",
+    "manifest_sha256": "66619bc6ef0fc2ffd09ad7dcd3889e8338e2c16e93d739b1af2fece86b444820",
+    "payload_file_count": 39,
+    "post_apply_payload_verification_on_clean_replay": true,
+    "pre_execution_manifest_verification_on_clean_replay": true,
+    "sha256": "cea6739b31ea5cee7f9e71d6a28c2ad6d02d2720784ff192dd921071f08cfd4b",
+    "twin_deterministic_builds_byte_identical": true,
+    "zip_crc_valid": true,
+    "zip_members": 41
+  },
+  "patch": {
+    "bytes": 341000,
+    "filename": "MFT_D10_COMMERCIAL_HARDENING_V7.patch",
+    "sha256": "2ab8dcce0f42ebef8c4169110acdb4ed4d0de9461a5208de30a0fbf6bd747e8b"
+  },
+  "real_world_evidence": {
+    "field_evidence_complete": false,
+    "real_authorized_capture_assignments_present": false,
+    "real_enrolled_technicians_present": false,
+    "real_external_expert_consensus_present": false,
+    "real_locked_holdout_suite_present": false,
+    "real_manufacturer_manual_corpus_present": false,
+    "real_partner_enrollments_present": false,
+    "real_verified_fault_episodes_present": false
+  },
+  "schema": "musitu.foundry_forge.d10_commercial_hardening_focused_evidence.v7",
+  "truth_boundary": {
+    "automatic_diagram_semantics_certified": false,
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "external_publisher_signature_completed": false,
+    "production_authorized": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_external_expert_consensus_present": false,
+    "real_field_evidence_complete": false,
+    "real_locked_holdout_suite_present": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": false
+  }
+}

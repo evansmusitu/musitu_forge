@@ -1,0 +1,120 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v17_activation_race_hardening_frontier.v1",
+  "recorded_at": "2026-09-12T17:20:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "supersedes_evidence_for_session_authority_mechanics": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V16_20260912.json",
+  "source_commit_before_evidence_record": "0eb6bd8248b50e7506f338768751835fb0911ea2",
+  "source_tree_before_evidence_record": "41e796041d317ef89869db34911f9e542df9ea48",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 177,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "session_authority": {
+      "path": "apps/musitu_forge_custody_server/session_authority.py",
+      "git_blob_sha1": "8a634a5f64701d45d101797435a90696522b3626",
+      "exact_local_blob_match_before_execution": true
+    },
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "2b1010b0504d63cd7c37261601a3c8e93a79551d",
+      "exact_local_blob_match_before_execution": true
+    },
+    "backend_regression": {
+      "path": "apps/musitu_forge_custody_server/test_session_revocation.py",
+      "git_blob_sha1": "421c4522cc8e3ea7b46c33e86b901cf1a60a0a6b",
+      "exact_local_blob_match_before_execution": true
+    }
+  },
+  "activation_race_correction": {
+    "mark_first_ordering_preserved": true,
+    "one_time_marker_uses_o_excl": true,
+    "optimistic_exists_check_is_not_security_authority": true,
+    "atomic_create_file_exists_normalized_to": "activation_code_already_used",
+    "filesystem_error_leak_to_upload_chunk_conflict_removed": true,
+    "forced_barrier_places_both_threads_after_optimistic_check": true,
+    "concurrent_activation_attempts": 2,
+    "successful_sessions_minted": 1,
+    "losing_error_type": "PermissionError",
+    "losing_error": "activation_code_already_used",
+    "session_record_count_after_race": 1,
+    "used_activation_record_count_after_race": 1
+  },
+  "local_backend_execution": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "target_files_executed": [
+      "apps/musitu_forge_custody_server/session_authority.py",
+      "apps/musitu_forge_custody_server/http_api.py",
+      "apps/musitu_forge_custody_server/test_session_revocation.py"
+    ],
+    "unrelated_import_interfaces_stubbed_only_for_local_loading": true,
+    "tested_activation_and_revocation_paths_used_exact_committed_target_bytes": true,
+    "tests_run": 5,
+    "tests_passed": 5,
+    "result": "PASS",
+    "concurrent_single_use_activation_passed": true,
+    "append_only_revocation_passed": true,
+    "session_scoped_revocation_passed": true,
+    "post_technician_revocation_self_revoke_passed": true,
+    "http_protocol_bound_revoke_passed": true,
+    "tampered_marker_fail_closed_passed": true
+  },
+  "client_revocation_state_from_v16": {
+    "source_implemented": true,
+    "flutter_tests_authored": 3,
+    "flutter_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "private_client_ci": {
+    "latest_observed_run_id": 34707676240,
+    "head_sha": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+    "conclusion": "failure",
+    "job_steps_observed": null,
+    "newer_backend_only_commits_did_not_produce_private_flutter_execution_evidence": true,
+    "qualification_effect": "NONE"
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "client_device_session_revocation_source_implemented": true,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The 5/5 PASS is an exact-source local backend regression under CPython 3.13.5, not target CPython 3.12.13 product qualification.",
+    "The forced concurrency test proves the one-time activation marker is the authoritative O_EXCL gate and exactly one session is minted for two simultaneous uses of the same code.",
+    "V17 does not upgrade Flutter compilation, deployment, signing authority, real field evidence, external expert/evaluation evidence, commercial sealing, or superiority claims."
+  ]
+}

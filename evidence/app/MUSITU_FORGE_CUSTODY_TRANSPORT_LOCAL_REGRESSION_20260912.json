@@ -1,0 +1,39 @@
+{
+  "schema": "musitu.foundry_forge.custody_transport_local_regression.v1",
+  "recorded_at": "2026-09-12T11:36:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "branch": "app/universal-forge-client-20260912",
+  "source_head_after_implementation": "0d68180e7d8e4f13bb945259493714891cd1823f",
+  "execution_surface": "chatgpt_execution_container",
+  "independent_external_validation": false,
+  "qualified_field_pilot_core_loaded_in_this_specific_regression": false,
+  "authority_bridge_used": "synthetic_fail_closed_test_bridge",
+  "result": "PASS",
+  "test_program_sha256": "7f4523900d2f62585804014d4675f6b8e107abf3626143959e9611058784d7d7",
+  "implementation_file_sha256": {
+    "http_api.py": "9a757108e377d447d24e9100bb6423c2b2168b5a4f8d4fe5c3b5d0cc5ce4304b",
+    "upload_custody.py": "e422b145bc463d21ffbe360481524e95bb8d89b70257a6e79baef6834f078d11",
+    "server_main.py": "d68622f9bb6d6cab287c4f5ec558ffccf7deba03c85810113affea71376c6f05"
+  },
+  "assertions_passed": [
+    "POST /v1/custody/uploads returns 201 for an authorized privacy-bound still image",
+    "GET /v1/custody/uploads/{session_id} returns resumable server cursor",
+    "PUT chunk returns 204 after SHA-256 and exact-size verification",
+    "exact duplicate chunk retry is idempotent",
+    "POST commit returns an Ed25519 signed SERVER_SEALED receipt",
+    "exact duplicate commit returns the identical already-signed receipt",
+    "unsafe externally supplied upload session identifiers are rejected before filesystem access"
+  ],
+  "repository_regression_added": {
+    "path": "apps/musitu_forge_custody_server/test_upload_http_api.py",
+    "commit": "75a88c1a045c0dda62a049280673960857dadf8f",
+    "local_source_sha256_before_commit": "ce84e408e046aa2d15770e1fc881d5d1bb88b906007dbbe12665f5715f14eac0",
+    "binds_to_qualified_field_pilot_core": true,
+    "executed_in_this_current_environment": false,
+    "additional_assertions": [
+      "live partner revocation blocks subsequent transfer",
+      "video commit returns HTTP 425 while derivation runtime remains unqualified"
+    ]
+  },
+  "claim_boundary": "LOCAL_TRANSPORT_MECHANICS_REGRESSION_ONLY_NOT_DEPLOYMENT_NOT_PRODUCTION_AUTHORIZATION"
+}

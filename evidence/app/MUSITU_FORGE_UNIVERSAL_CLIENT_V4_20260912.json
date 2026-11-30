@@ -1,0 +1,92 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v4_frontier.v1",
+  "recorded_at": "2026-09-12T11:48:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "previous_v3_authority_commit": "02e1c4843cae8ab6d123a886f018741ae57c5387",
+  "source_and_evidence_parent_before_v4": "0ee894af1ae0466b4753c3b0a44196eeb89320fb",
+  "v9_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+  "v9_whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+  "v9_field_protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+  "inherits_v3_client_and_backend_source_frontier": true,
+  "newly_earned_in_v4": {
+    "exact_drive_v9_overlay_reassembled": true,
+    "exact_drive_v9_overlay_sha256_verified": true,
+    "exact_drive_v9_overlay_zip_integrity_verified": true,
+    "qualified_v9_field_pilot_custody_loaded": true,
+    "current_git_authority_bridge_byte_identity_verified": true,
+    "current_git_session_authority_byte_identity_verified": true,
+    "current_git_http_api_byte_identity_verified": true,
+    "current_git_upload_custody_byte_identity_verified": true,
+    "qualified_core_signed_assignment_projection_regression": "PASS",
+    "qualified_core_still_image_chunked_custody_regression": "PASS",
+    "qualified_core_duplicate_chunk_recovery_regression": "PASS",
+    "qualified_core_signed_server_seal_regression": "PASS",
+    "qualified_core_duplicate_commit_recovery_regression": "PASS",
+    "qualified_core_unsafe_session_id_rejection_regression": "PASS",
+    "qualified_core_video_unqualified_derivation_425_regression": "PASS",
+    "qualified_core_live_partner_revocation_blocks_transfer_regression": "PASS",
+    "qualified_core_chain_valid_after_revocation": true
+  },
+  "qualified_core_transport_evidence": {
+    "file": "evidence/app/MUSITU_FORGE_CUSTODY_TRANSPORT_QUALIFIED_CORE_REGRESSION_20260912.json",
+    "commit": "0ee894af1ae0466b4753c3b0a44196eeb89320fb",
+    "result": "PASS",
+    "scope": "LOCAL_QUALIFIED_V9_CORE_PLUS_CURRENT_BRANCH_BACKEND_TRANSPORT_REGRESSION",
+    "independent_external_validation": false,
+    "deployment_evidence": false
+  },
+  "replay_test": {
+    "path": "apps/musitu_forge_custody_server/test_qualified_core_upload_http_regression.py",
+    "commit": "4f61162dfeff4c4dcb67e96dacde7ab967537506",
+    "git_blob_sha": "db5ed79219b02d3cdc1b43f8f7d2039beeddb443"
+  },
+  "public_six_platform_toolchain": {
+    "run_id": 34682073828,
+    "result": "SUCCESS",
+    "scope": "PUBLIC_PACKAGE_AND_TOOLCHAIN_COMPATIBILITY_ONLY"
+  },
+  "private_client_ci": {
+    "latest_relevant_observed_run_id": 34682972630,
+    "classification": "PRIVATE_REPOSITORY_PRE_RUNNER_ASSIGNMENT_BLOCKER",
+    "private_flutter_compile_failure_claimed": false,
+    "private_client_compile_qualified": false
+  },
+  "remaining_unearned_gates": {
+    "private_source_analyzer_test_build_execution": true,
+    "actual_private_device_build_matrix_qualified": true,
+    "deployed_backend_endpoint_qualification": true,
+    "production_kms_hsm_assignment_signing": true,
+    "production_kms_hsm_receipt_signing": true,
+    "qualified_video_frame_derivation_runtime": true,
+    "qualified_video_derived_frame_receipt_path": true,
+    "integrated_qualified_video_playback_privacy_review": true,
+    "real_partner_and_technician_field_evidence_for_commercial_promotion": true,
+    "expert_review_workflow": true,
+    "repair_outcome_workflow": true,
+    "signed_internal_device_artifacts": true,
+    "production_store_signing": true,
+    "production_publisher_signing": true,
+    "independent_external_backend_validation": true
+  },
+  "truth_boundary": {
+    "universal_application_source_implemented": true,
+    "public_six_platform_toolchain_qualified": true,
+    "private_client_compile_qualified": false,
+    "backend_authority_source_implemented": true,
+    "backend_chunked_custody_source_implemented": true,
+    "backend_external_config_bootstrap_implemented": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "backend_deployed": false,
+    "deployed_backend_qualified": false,
+    "production_signing_connected": false,
+    "video_derivation_qualified": false,
+    "real_field_evidence_complete": false,
+    "field_evidence_admission_enabled": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "store_release_ready": false,
+    "superiority_certified": false
+  }
+}

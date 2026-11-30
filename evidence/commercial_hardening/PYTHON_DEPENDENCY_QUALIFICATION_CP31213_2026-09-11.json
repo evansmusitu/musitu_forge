@@ -1,0 +1,92 @@
+{
+  "schema": "musitu.foundry_forge.python_dependency_qualification_evidence.v1",
+  "date": "2026-09-11",
+  "product_authority": {
+    "current_overlay": "MFT_D10_COMMERCIAL_HARDENING_V8_OVERLAY_2026-09-11.zip",
+    "current_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "qualification_surface": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-qualification-20260911",
+    "workflow_commit": "999ca2d49385341917628d8090b8265437aed8f8",
+    "workflow_run_id": 34619641679,
+    "workflow_job_id": 103330114866,
+    "runner": "GitHub-hosted Ubuntu 24.04",
+    "role": "isolated qualification runner only; not product authority"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "libc": "glibc",
+    "libc_version": "2.39"
+  },
+  "qualified_wheels": {
+    "cryptography": {
+      "version": "50.0.1",
+      "filename": "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239"
+    },
+    "pypdf": {
+      "version": "6.18.0",
+      "filename": "pypdf-6.18.0-py3-none-any.whl",
+      "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b"
+    },
+    "pypdfium2": {
+      "version": "5.13.0",
+      "filename": "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8"
+    },
+    "cffi": {
+      "version": "2.1.1",
+      "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "role": "cryptography transitive runtime dependency"
+    },
+    "pycparser": {
+      "version": "3.0",
+      "filename": "pycparser-3.0-py3-none-any.whl",
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+      "role": "cffi transitive runtime dependency"
+    }
+  },
+  "checks": {
+    "all_wheel_hashes": "PASS",
+    "dependency_metadata_chain": "PASS",
+    "cryptography_import": "PASS",
+    "cryptography_embedded_openssl": "OpenSSL 4.0.2 25 Aug 2026",
+    "ed25519_sign_verify": "PASS",
+    "pypdf_read_write": "PASS",
+    "pypdfium2_render": "PASS"
+  },
+  "artifact": {
+    "github_artifact_id": 10271702106,
+    "github_artifact_digest": "sha256:89a02fdee6c2b05e55f04e1acc4b89659c4ebca44ae827a387af049ede3ad4f8",
+    "downloaded_zip_sha256": "89a02fdee6c2b05e55f04e1acc4b89659c4ebca44ae827a387af049ede3ad4f8",
+    "zip_crc": "PASS",
+    "receipt_sha256": "fc06c73e8f5a20a6eb18fd08d1c38df5d46da13c280478322003846b50260065"
+  },
+  "drive_custody": {
+    "artifact_file_id": "external-gdrive:file:1THZCqYURi0YhsybBmDKPMAIRFMonIkBF",
+    "receipt_file_id": "external-gdrive:file:1XDsYtE9ksyuaimuLE1j1vY2c_iXiIPQf",
+    "evidence_file_id": "external-gdrive:file:1sFwATOflSmJkO6l7XjPMzHKOPcTE1mum",
+    "folder": "/Google Drive/MUSITU_FOUNDRY_FORGE/commercial_hardening"
+  },
+  "earned_boundary": {
+    "python_dependency_bytes_acquired": true,
+    "python_dependency_target_runtime_qualified": true
+  },
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "tesseract_5_5_3_qualified": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

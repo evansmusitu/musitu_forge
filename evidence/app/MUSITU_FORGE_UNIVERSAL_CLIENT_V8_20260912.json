@@ -1,0 +1,114 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v8_frontier_correction.v1",
+  "recorded_at": "2026-09-12T14:08:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "supersedes_current_app_authority": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V7_20260912.json",
+  "source_commit_before_authority_record": "c91f3efeb7c39ad67793363be997fa385c1a3355",
+  "source_tree_before_authority_record": "c8b2a93b27acb66e3bc981f4d11e4462602e75a3",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 94,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "evidence_correction": {
+    "reason": "post-V7 source audit discovered the executable Flutter entrypoint selected runtime_app_v2.dart, whose separate privacy-reviewed capture path had not inherited the pre-capture and pre-queue authority gates implemented in runtime_app.dart",
+    "live_entrypoint_file": "apps/musitu_forge_client/lib/main.dart",
+    "live_entrypoint_behavior": "main imports runtime_app_v2.dart and executes runUniversalForgeRuntimeV2()",
+    "affected_prior_records": [
+      "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V6_20260912.json",
+      "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V7_20260912.json"
+    ],
+    "preserved_prior_evidence": {
+      "v6_backend_controller_authority_regression": "VALID",
+      "v6_signed_negative_authority_status_regression": "VALID",
+      "v6_server_revocation_fail_closed_regression": "VALID",
+      "v7_transport_recovery_source_state": "VALID_SOURCE_ONLY"
+    },
+    "superseded_prior_implication": "complete live-entrypoint new-capture revocation lockout was not established before c91f3efeb7c39ad67793363be997fa385c1a3355",
+    "historical_records_rewritten": false
+  },
+  "repaired_live_entrypoint": {
+    "commit": "c91f3efeb7c39ad67793363be997fa385c1a3355",
+    "runtime_file": "apps/musitu_forge_client/lib/runtime_app_v2.dart",
+    "runtime_blob_sha": "863495619f1955c1dc941bcc803d6fabc4fef44e",
+    "pre_import_authority_gate_implemented": true,
+    "pre_photo_authority_gate_implemented": true,
+    "pre_video_authority_gate_implemented": true,
+    "post_privacy_pre_queue_authority_refresh_implemented": true,
+    "assignment_identity_rechecked_after_authority_refresh": true,
+    "verified_revocation_or_assignment_change_blocks_queue_admission": true,
+    "offline_snapshot_ui_distinguished_from_current_online_authority": true,
+    "already_encrypted_local_evidence_retention_semantics_unchanged": true
+  },
+  "authority_revocation_execution_evidence": {
+    "record": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V6_20260912.json",
+    "result": "PASS",
+    "scope": "backend/controller authority semantics against freshly reconstructed canonical V9 core",
+    "does_not_prove_repaired_v2_flutter_runtime_execution": true
+  },
+  "transport_recovery_source_evidence": {
+    "record": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V7_20260912.json",
+    "source_implemented": true,
+    "tests_authored": true,
+    "private_flutter_execution_observed": false
+  },
+  "private_client_ci_after_live_repair": {
+    "run_id": 34698327929,
+    "head_sha": "c91f3efeb7c39ad67793363be997fa385c1a3355",
+    "conclusion": "failure",
+    "jobs_created": [
+      "windows-desktop",
+      "web-android-analysis",
+      "linux-desktop",
+      "apple"
+    ],
+    "inspected_job": "web-android-analysis",
+    "inspected_job_id": 103565554814,
+    "inspected_job_step_count": 0,
+    "observed_runner_state": "failure_before_executable_steps",
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "claim_boundary": {
+    "live_v2_authority_gating_source_implemented": true,
+    "live_v2_authority_gating_private_compile_qualified": false,
+    "live_v2_authority_gating_private_test_qualified": false,
+    "backend_controller_authority_regression_passed_locally": true,
+    "transport_recovery_source_implemented": true,
+    "transport_recovery_private_compile_qualified": false
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "authority_revocation_backend_controller_regression_passed_locally": true,
+    "live_v2_authority_gating_source_implemented": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}
