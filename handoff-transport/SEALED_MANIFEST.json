@@ -1,0 +1,29 @@
+{
+  "cert_sha256": "9794546004657cf725fac2cdc5280fea7cd38190764e29b61aade37307831930",
+  "source_sha256": "123731414fb9dfc145b9512cf704caee2ca0c38984ddddfeb71567d7901fbd68",
+  "source_size_bytes": 683278,
+  "sealed_size_bytes": 683919,
+  "sealed_sha256": "512306089dcaa12949b83755a06f8abe414cd2aafea30c8d335814a548690b32",
+  "parts": [
+    {
+      "name": "sealed-000.b64",
+      "size_bytes": 192000,
+      "sha256": "fa931d2bcf26b45931bbbaac0764eb511eaf560519c1b66dc6db6706db68e565"
+    },
+    {
+      "name": "sealed-001.b64",
+      "size_bytes": 192000,
+      "sha256": "a83481cb9aa4929ca5d399e77c1cee3fe204795955d15dd762565150289d287d"
+    },
+    {
+      "name": "sealed-002.b64",
+      "size_bytes": 192000,
+      "sha256": "a2f3c0aa84c67da136982f405ba79488112d6dc18891352517bf39a698ec8288"
+    },
+    {
+      "name": "sealed-003.b64",
+      "size_bytes": 107919,
+      "sha256": "f0428a7fd657149d246c3d2b99bfc3305a3b97b120449e388e107a7c3d83f5c5"
+    }
+  ]
+}
