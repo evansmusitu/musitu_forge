@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart'
-    show CameraCapturePage, CaptureMode, CapturedMedia, SafetyPage, StatusPill;
+    show CameraCapturePage, CaptureMode, CapturedMedia, SafetyPage;
 import 'domain/extended_evidence_candidate.dart';
 import 'domain/field_custody_contract.dart';
 import 'domain/video_sequence_plan.dart';
@@ -61,7 +61,7 @@ class _UniversalForgeRuntimeV2State extends State<UniversalForgeRuntimeV2> {
         scaffoldBackgroundColor: const Color(0xFF07110F),
         cardTheme: const CardThemeData(margin: EdgeInsets.zero, clipBehavior: Clip.antiAlias),
       ),
-      home: SecureRuntimeShell(controller: controller),
+      home: SecureRuntimeShell(controller: widget.controller),
     );
   }
 }

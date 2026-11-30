@@ -16,6 +16,12 @@ class ForgeFieldProtocol {
   static const minimumFaultDurationSeconds = 10.0;
   static const minimumPostRepairVerificationSeconds = 30.0;
 
+  /// The only video review method the server's qualified derivation adapter
+  /// accepts (apps/musitu_forge_custody_server/video_derivation_v2.py, pinned
+  /// sha256 2b72d255…). The in-memory full-clip playback review satisfies it;
+  /// its stronger playback evidence travels in the full_clip_* fields.
+  static const fullClipVideoReviewMethod = 'HUMAN_FULL_CLIP_CONFIRMATION';
+
   static const requirements = <CaptureRequirement>[
     CaptureRequirement(
       id: 'healthy-full',

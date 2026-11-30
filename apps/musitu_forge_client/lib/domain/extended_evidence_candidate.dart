@@ -97,7 +97,7 @@ void _validatePrivacyReview(
       throw const FormatException('privacy_sanitized_asset_binding_mismatch');
     }
   } else if (mediaKind == 'video') {
-    if (review['review_method'] != 'HUMAN_FULL_CLIP_CONFIRMATION' ||
+    if (review['review_method'] != ForgeFieldProtocol.fullClipVideoReviewMethod ||
         review['reviewer_asserted_no_sensitive_content'] != true) {
       throw const FormatException('privacy_full_video_review_required');
     }

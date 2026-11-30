@@ -1178,6 +1178,18 @@ class ForgeRuntimeController extends ChangeNotifier {
     if (notify) notifyListeners();
   }
 
+  /// Clears all assignment authority after the server revoked this device's
+  /// session. Encrypted local evidence is kept.
+  void applyRemoteSessionRevocation() {
+    assignments = const [];
+    assignment = null;
+    authorityStatus = null;
+    authorityState = AuthorityFreshnessState.noAssignment;
+    authorityError = 'device_session_revoked';
+    lastError = null;
+    notifyListeners();
+  }
+
   Future<void> syncPending() async {
     final engine = syncEngine;
     if (engine == null) {

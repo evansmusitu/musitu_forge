@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'field_episode_panel.dart';
 import 'review_status_panel.dart';
 import 'runtime_app.dart'
-    show AuthorityFreshnessState, ForgeFailClosedStartup, ForgeRuntimeController;
+    show ForgeFailClosedStartup, ForgeRuntimeController;
 import 'runtime_app_v2.dart' show SecureRuntimeShell;
 
 Future<void> runUniversalForgeRuntimeV3() async {
@@ -135,13 +135,7 @@ class _ReviewAwareShell extends StatelessWidget {
 
     try {
       await activation.revokeCurrentSession();
-      controller.assignments = const [];
-      controller.assignment = null;
-      controller.authorityStatus = null;
-      controller.authorityState = AuthorityFreshnessState.noAssignment;
-      controller.authorityError = 'device_session_revoked';
-      controller.lastError = null;
-      controller.notifyListeners();
+      controller.applyRemoteSessionRevocation();
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

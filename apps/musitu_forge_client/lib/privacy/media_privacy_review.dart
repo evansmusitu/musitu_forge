@@ -6,6 +6,7 @@ import 'package:image/image.dart' as image;
 import 'package:media_kit/media_kit.dart' as media_kit;
 import 'package:media_kit_video/media_kit_video.dart' as media_video;
 
+import '../domain/field_custody_contract.dart';
 import 'full_clip_review_tracker.dart';
 import 'image_redaction.dart';
 
@@ -448,7 +449,7 @@ class _VideoPrivacyReviewDialogState extends State<VideoPrivacyReviewDialog> {
           'status': 'APPROVED',
           'reviewed_at': DateTime.now().toUtc().toIso8601String(),
           'human_review_confirmed': true,
-          'review_method': 'HUMAN_FULL_CLIP_IN_MEMORY_PLAYBACK_V3',
+          'review_method': ForgeFieldProtocol.fullClipVideoReviewMethod,
           'reviewer_asserted_no_sensitive_content': true,
           'automated_video_redaction_claimed': false,
           'metadata_reencoded': false,

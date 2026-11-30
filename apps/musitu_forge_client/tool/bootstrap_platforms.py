@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import plistlib
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -18,7 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(*args: str) -> None:
-    subprocess.run(args, cwd=ROOT, check=True)
+    # Windows ships the SDK entry point as flutter.bat, which CreateProcess does
+    # not find from a bare "flutter"; resolve it explicitly on every platform.
+    executable = shutil.which(args[0]) or shutil.which(args[0] + ".bat") or args[0]
+    subprocess.run((executable, *args[1:]), cwd=ROOT, check=True)
 
 
 def write_plist(path: Path, data: dict) -> None:
@@ -148,7 +152,20 @@ def patch_web() -> None:
         index.write_text(text, encoding="utf-8")
 
 
+TEMPLATE_WIDGET_TEST = ROOT / "test" / "widget_test.dart"
+
+
+def remove_generated_template_test(existed_before: bool) -> None:
+    # `flutter create .` adds a counter-app test that references `MyApp`, which
+    # this product does not define. Remove it only if create just generated it.
+    if existed_before or not TEMPLATE_WIDGET_TEST.is_file():
+        return
+    if "MyApp" in TEMPLATE_WIDGET_TEST.read_text(encoding="utf-8"):
+        TEMPLATE_WIDGET_TEST.unlink()
+
+
 def main() -> None:
+    template_test_existed = TEMPLATE_WIDGET_TEST.exists()
     run(
         "flutter",
         "create",
@@ -159,6 +176,7 @@ def main() -> None:
         "--platforms=android,ios,web,windows,macos,linux",
         ".",
     )
+    remove_generated_template_test(template_test_existed)
     patch_android()
     patch_ios()
     patch_macos_entitlements()

@@ -28,9 +28,13 @@ class VideoSequencePlan {
     final minimum = protocolMinimum > 0
         ? protocolMinimum
         : zeroDurationDerivationFloorSeconds;
+    // Offsets are quantised to whole microseconds so they serialise as the
+    // exact protocol decimals (0.075, not 0.07500000000000001). Every
+    // positive-duration legacy offset is already a whole number of
+    // microseconds, so those plans are byte-for-byte unchanged.
     final offsets = List<double>.generate(
       count,
-      (index) => minimum * (index + 0.5) / count,
+      (index) => (minimum * (index + 0.5) / count * 1e6).round() / 1e6,
       growable: false,
     );
     final unsigned = <String, Object?>{

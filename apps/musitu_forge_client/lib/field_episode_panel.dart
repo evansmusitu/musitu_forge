@@ -487,12 +487,11 @@ class _EpisodeEvidenceChoice {
     required this.phase,
     required this.view,
     required this.mediaKind,
-    this.selected = false,
   });
 
   final EvidenceQueueSnapshot snapshot;
   final String phase;
   final String view;
   final String mediaKind;
-  bool selected;
+  bool selected = false;
 }
