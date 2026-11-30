@@ -67,12 +67,12 @@ jobs:
             archive_sha256: 37934f2128a55d77a38baba12fd611157ed23a47bf7d2b7d17e9e84da118409d
             output: build/windows
           - target: macos-debug
-            os: macos-15
+            os: macos-26
             archive: stable/macos/flutter_macos_arm64_3.47.2-stable.zip
             archive_sha256: f456fd6733053d9301828a2e702d6cbec872923126809aa8c48eb0a696d6cc01
             output: build/macos/Build/Products/Debug
           - target: ios-simulator
-            os: macos-15
+            os: macos-26
             archive: stable/macos/flutter_macos_arm64_3.47.2-stable.zip
             archive_sha256: f456fd6733053d9301828a2e702d6cbec872923126809aa8c48eb0a696d6cc01
             output: build/ios/iphonesimulator
@@ -102,7 +102,8 @@ jobs:
           url="https://storage.googleapis.com/flutter_infra_release/releases/${{ matrix.archive }}"
           archive="$RUNNER_TEMP/$(basename "${{ matrix.archive }}")"
           curl -fsSL --retry 3 -o "$archive" "$url"
-          if command -v sha256sum >/dev/null; then got=$(sha256sum "$archive" | cut -d' ' -f1); else got=$(shasum -a 256 "$archive" | cut -d' ' -f1); fi
+          # Git Bash on Windows prefixes the digest with "\\" when the path has backslashes.
+          if command -v sha256sum >/dev/null; then got=$(sha256sum "$archive" | cut -d' ' -f1 | tr -d '\\'); else got=$(shasum -a 256 "$archive" | cut -d' ' -f1); fi
           test "$got" = "${{ matrix.archive_sha256 }}" || { echo "flutter archive sha256 mismatch: $got" >&2; exit 1; }
           case "$archive" in
             *.tar.xz) tar -xJf "$archive" -C "$RUNNER_TEMP" ;;
@@ -125,7 +126,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
           "$PY" tool/bootstrap_platforms.py
           flutter pub get --enforce-lockfile
-          if command -v sha256sum >/dev/null; then got=$(sha256sum pubspec.lock | cut -d' ' -f1); else got=$(shasum -a 256 pubspec.lock | cut -d' ' -f1); fi
+          if command -v sha256sum >/dev/null; then got=$(sha256sum pubspec.lock | cut -d' ' -f1 | tr -d '\\'); else got=$(shasum -a 256 pubspec.lock | cut -d' ' -f1); fi
           test "$got" = "$FROZEN_PUBSPEC_LOCK_SHA256" || { echo "pubspec.lock changed: $got" >&2; exit 1; }
       - name: Analyze and test
         if: matrix.target == 'analyze-test'
