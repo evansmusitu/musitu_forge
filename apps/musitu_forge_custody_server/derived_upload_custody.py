@@ -43,6 +43,8 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
         request: Mapping[str, Any],
     ) -> dict[str, Any]:
         record = self._checked_session(session_id, technician_id)
+        if record["media_kind"] == "image":
+            return super().commit(session_id, technician_id, request)
         if request.get("schema") != "musitu.forge.custody_commit_request.v1":
             raise ValueError("commit_schema_invalid")
         for field in (

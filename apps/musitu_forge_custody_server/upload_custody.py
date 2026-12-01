@@ -362,6 +362,34 @@ class UploadCustodyStore:
         record["next_chunk_index"] = index + 1
         _write_private_json(self._session_path(session_id), record, replace=True)
 
+    def _existing_image_receipt(self, record: Mapping[str, Any]) -> dict[str, Any]:
+        import base64
+        from cryptography.exceptions import InvalidSignature
+
+        response = _read_private_json(self._receipt_path(str(record["evidence_id"])))
+        if response.get("schema") != "musitu.forge.signed_custody_receipt.v1":
+            raise ValueError("existing_receipt_schema_mismatch")
+        payload = response.get("receipt")
+        signature = response.get("signature")
+        if not isinstance(payload, dict) or not isinstance(signature, dict):
+            raise ValueError("existing_receipt_format_invalid")
+        if record.get("media_kind") != "image" or payload.get("schema") != "musitu.forge.custody_receipt.v1" or payload.get("custody_status") != "SERVER_SEALED":
+            raise ValueError("existing_receipt_state_mismatch")
+        for field in ("evidence_id", "asset_sha256", "envelope_sha256", "manifest_sha256"):
+            if payload.get(field) != record[field]:
+                raise PermissionError("existing_receipt_binding_mismatch")
+        receipt_id = payload.get("receipt_id")
+        if not isinstance(receipt_id, str) or not receipt_id or (record.get("state") == "SERVER_SEALED" and record.get("receipt_id") != receipt_id):
+            raise ValueError("existing_receipt_identity_mismatch")
+        if signature.get("key_id") != self.receipt_signer.key_id or signature.get("algorithm") != "Ed25519":
+            raise ValueError("existing_receipt_signer_mismatch")
+        try:
+            raw = base64.b64decode(signature["value_base64"], validate=True)
+            self.receipt_signer._key().public_key().verify(raw, canonical_bytes(payload))
+        except (InvalidSignature, KeyError, TypeError, ValueError) as exc:
+            raise ValueError("existing_receipt_signature_invalid") from exc
+        return response
+
     def commit(
         self,
         session_id: str,
@@ -375,7 +403,7 @@ class UploadCustodyStore:
             if str(request.get(field) or "") != str(record[field]):
                 raise ValueError(f"commit_{field}_mismatch")
         if record.get("state") == "SERVER_SEALED":
-            return _read_private_json(self._receipt_path(str(record["evidence_id"])))
+            return self._existing_image_receipt(record)
         if record.get("state") != "UPLOADING":
             raise ValueError("upload_session_not_committable")
         if int(record["next_chunk_index"]) != int(record["chunk_count"]):
@@ -411,8 +439,13 @@ class UploadCustodyStore:
             "receipt": signed["payload"],
             "signature": signed["signature"],
         }
-        _write_private_json(self._receipt_path(str(record["evidence_id"])), response)
+        try:
+            _write_private_json(self._receipt_path(str(record["evidence_id"])), response)
+        except FileExistsError:
+            # A previous attempt may have sealed the receipt before updating
+            # the session. Reuse only the original, authenticated exact binding.
+            response = self._existing_image_receipt(record)
         record["state"] = "SERVER_SEALED"
-        record["receipt_id"] = receipt["receipt_id"]
+        record["receipt_id"] = response["receipt"]["receipt_id"]
         _write_private_json(self._session_path(session_id), record, replace=True)
         return response
