@@ -1,0 +1,20 @@
+name: FORGE Store admission client candidate CI
+on:
+  push:
+    branches: [integration/forge-store-admission-client-20261201]
+    paths:
+      - 'handoff/store/forge_store_admission.py'
+      - 'handoff/store/test_forge_store_admission.py'
+      - '.github/workflows/forge-store-admission-candidate-ci.yml'
+      - '.github/workflows/forge-store-admission.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s handoff/store -p test_forge_store_admission.py -v
