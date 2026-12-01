@@ -19,3 +19,40 @@ jobs:
         with:
           persist-credentials: false
       - run: node handoff/store/forge-store-issuer-probe.mjs
+
+  protections:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/integration/forge-store-admission-client-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Read non-secret environment and branch protection metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/environments?per_page=100" > "$RUNNER_TEMP/forge-environment-probe.json"
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" > "$RUNNER_TEMP/forge-main-probe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          pages=json.loads((root/'forge-environment-probe.json').read_text())
+          main=json.loads((root/'forge-main-probe.json').read_text())
+          found=[e for p in pages for e in p['environments'] if e['name']=='forge-store']
+          if len(found)!=1: raise SystemExit('FORGE_ENVIRONMENT_INVENTORY_DENIED')
+          e=found[0]
+          rules=e.get('protection_rules',[])
+          reviewers=[r for r in rules if r.get('type')=='required_reviewers']
+          policy=e.get('deployment_branch_policy')
+          print(json.dumps({'environment_exists':True,'main_protected':main.get('protected') is True,
+           'protection_rule_types':[r.get('type') for r in rules],
+           'required_reviewer_count':sum(len(r.get('reviewers',[])) for r in reviewers),
+           'prevent_self_review':any(r.get('prevent_self_review') is True for r in reviewers),
+           'deployment_branch_policy_configured':policy is not None,
+           'protected_branches_only':bool(policy and policy.get('protected_branches') is True)},sort_keys=True))
+          print('FORGE_ENVIRONMENT_INVENTORY=READ_ONLY; NOT RELEASE AUTHORITY')
+          PY
