@@ -67,7 +67,7 @@ def hash_stream(stream):
         h.update(chunk)
     require(count > 0)
     return h.hexdigest(), count
-def measure_package(path, expected_digest, member):
+def measure_package(path, expected_digest, member, destination=None):
     require(isinstance(expected_digest, str) and re.fullmatch(r"sha256:[a-f0-9]{64}", expected_digest))
     require(safe_member(member) and member.lower().endswith(PACKAGE_SUFFIXES))
     require(not any(word in pathlib.PurePosixPath(member).name.lower() for word in ("handoff", "source-export", "qualification", "authority")))
@@ -129,6 +129,9 @@ def admit(origin, commit, package, assertion, transport):
     readback = transport("GET", origin + "/v1/forge/admissions/" + receipt["id"], None, token)
     require(readback == receipt)
     return receipt
+
+def quarantine(*args):
+    raise ValueError("not implemented")
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):

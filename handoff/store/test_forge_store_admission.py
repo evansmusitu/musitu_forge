@@ -3,7 +3,7 @@ import pathlib
 import tempfile
 import unittest
 import zipfile
-from forge_store_admission import validate_run, choose_artifact, measure_package, validate_origin, admit
+from forge_store_admission import validate_run, choose_artifact, measure_package, validate_origin, admit, quarantine
 
 COMMIT = "a" * 40
 RUN = {"id": 42, "workflow_id": 77, "head_sha": COMMIT, "head_branch": "main",
@@ -73,6 +73,67 @@ class ClientTests(unittest.TestCase):
             return {**receipt, "status": "approved"}
         with self.assertRaises(ValueError):
             admit(ORIGIN, COMMIT, package, "fixture-assertion", wrong)
+
+    def test_extract_exact_installable_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "archive.zip"
+            out = pathlib.Path(tmp) / "private.bin"
+            data = b"disposable installable fixture"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("dist/forge.msix", data)
+                z.writestr("other.txt", b"not part of the package")
+            digest = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertEqual(measure_package(path, digest, "dist/forge.msix", destination=out),
+                             {"artifactSha256": hashlib.sha256(data).hexdigest(), "artifactBytes": len(data)})
+            self.assertEqual(out.read_bytes(), data)
+            with self.assertRaises(ValueError):
+                measure_package(path, digest, "dist/forge.msix", destination=out)
+            self.assertEqual(out.read_bytes(), data)
+            with self.assertRaises(ValueError):
+                measure_package(path, "sha256:"+"0"*64, "dist/forge.msix", destination=pathlib.Path(tmp)/"bad.bin")
+            self.assertFalse((pathlib.Path(tmp)/"bad.bin").exists())
+
+    def test_quarantine_exact_bytes_fresh_token_and_readback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp)/"private.bin"; data = b"disposable fixture"; path.write_bytes(data)
+            package = {"artifactSha256": hashlib.sha256(data).hexdigest(), "artifactBytes": len(data)}
+            pending = {"id": "12345678-1234-4234-9234-123456789abc", "productId": "musitu-foundry-forge",
+                       "sourceCommit": COMMIT, **package, "status": "pending_artifact_verification"}
+            receipt = {**pending, "id": "87654321-4321-4321-8321-cba987654321", "admissionId": pending["id"],
+                       "status": "quarantined_unscanned"}
+            calls = []; assertions = []
+            def fresh():
+                assertions.append(True)
+                return "fixture-assertion-"+str(len(assertions))
+            def transport(method, url, body=None, bearer=None):
+                calls.append((method, url, body, bearer))
+                if url.endswith("/token"):
+                    return {"access_token": "fixture.signed.token", "token_type": "Bearer"}
+                return receipt
+            def upload(url, file, length, token):
+                calls.append(("PUT", url, length, token))
+                self.assertEqual(file.read_bytes(), data)
+                return receipt
+            self.assertEqual(quarantine(ORIGIN, COMMIT, package, pending, path, fresh, transport, upload), receipt)
+            self.assertEqual(len(assertions), 1)
+            self.assertEqual(calls, [("POST", ORIGIN+"/v1/forge/token", {"assertion":"fixture-assertion-1"}, None),
+                                     ("PUT", ORIGIN+"/v1/forge/admissions/"+pending["id"]+"/artifact", len(data), "fixture.signed.token"),
+                                     ("GET", ORIGIN+"/v1/forge/admissions/"+pending["id"]+"/artifact-receipt", None, "fixture.signed.token")])
+            calls.clear();path.write_bytes(b"tampered")
+            with self.assertRaises(ValueError):
+                quarantine(ORIGIN, COMMIT, package, pending, path, fresh, transport, upload)
+            self.assertEqual(calls, [])
+            path.write_bytes(data)
+            def uncertain(url, file, length, token):
+                calls.append(("PUT", url, length, token));raise ValueError("lost acknowledgement")
+            self.assertEqual(quarantine(ORIGIN, COMMIT, package, pending, path, fresh, transport, uncertain), receipt)
+            self.assertEqual(sum(c[0]=="PUT" for c in calls), 1)
+            self.assertEqual(sum(c[0]=="POST" for c in calls), 2)
+            def wrong(method, url, body=None, bearer=None):
+                if url.endswith("/token"):return {"access_token":"fixture.signed.token","token_type":"Bearer"}
+                return {**receipt,"status":"approved"}
+            with self.assertRaises(ValueError):
+                quarantine(ORIGIN, COMMIT, package, pending, path, fresh, wrong, upload)
 
 if __name__ == "__main__":
     unittest.main()
