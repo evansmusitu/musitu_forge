@@ -1,4 +1,4 @@
-"""Private FORGE admission client candidate. No upload, signing, or publication.
+"""Private FORGE admission client candidate. Binary upload separately disabled; no signing or publication.
 Only a successful approved build of the exact protected main commit is eligible.
 Never emit workload assertions, access tokens, or receipt IDs in public CI logs.
 """
@@ -55,7 +55,7 @@ def safe_member(name):
         return False
     parts = name.rstrip("/").split("/")
     return all(p and p not in (".", "..") for p in parts) and not name.startswith("/")
-def hash_stream(stream):
+def hash_stream(stream, sink=None):
     h = hashlib.sha256()
     count = 0
     while True:
@@ -65,12 +65,15 @@ def hash_stream(stream):
         count += len(chunk)
         require(count <= MAX_BYTES)
         h.update(chunk)
+        if sink is not None:
+            require(sink.write(chunk) == len(chunk))
     require(count > 0)
     return h.hexdigest(), count
 def measure_package(path, expected_digest, member, destination=None):
     require(isinstance(expected_digest, str) and re.fullmatch(r"sha256:[a-f0-9]{64}", expected_digest))
     require(safe_member(member) and member.lower().endswith(PACKAGE_SUFFIXES))
     require(not any(word in pathlib.PurePosixPath(member).name.lower() for word in ("handoff", "source-export", "qualification", "authority")))
+    created = False
     try:
         with open(path, "rb") as src:
             archive_digest, _ = hash_stream(src)
@@ -89,10 +92,23 @@ def measure_package(path, expected_digest, member, destination=None):
                     chosen = info
             require(chosen is not None and not chosen.is_dir() and 0 < chosen.file_size <= MAX_BYTES)
             with z.open(chosen, "r") as src:
-                digest, count = hash_stream(src)
+                if destination is None:
+                    digest, count = hash_stream(src)
+                else:
+                    fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                    created = True
+                    with os.fdopen(fd, "wb") as out:
+                        digest, count = hash_stream(src, out)
+                        out.flush()
+                        os.fsync(out.fileno())
             require(count == chosen.file_size)
             return {"artifactSha256": digest, "artifactBytes": count}
-    except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError):
+    except (OSError, ValueError, zipfile.BadZipFile, RuntimeError, NotImplementedError):
+        if created:
+            try:
+                os.unlink(destination)
+            except OSError:
+                pass
         raise ValueError("forge_store_admission_denied") from None
 def validate_origin(origin):
     require(isinstance(origin, str) and len(origin) <= 256)
@@ -130,8 +146,85 @@ def admit(origin, commit, package, assertion, transport):
     require(readback == receipt)
     return receipt
 
-def quarantine(*args):
-    raise ValueError("not implemented")
+def exchange_token(origin, assertion, transport):
+    require(isinstance(assertion, str) and 0 < len(assertion) <= 32768)
+    response = transport("POST", origin + "/v1/forge/token", {"assertion": assertion})
+    require(isinstance(response, dict) and set(response) == {"access_token", "token_type"} and
+            response["token_type"] == "Bearer" and isinstance(response["access_token"], str) and
+            len(response["access_token"]) <= 8192 and TOKEN.fullmatch(response["access_token"]))
+    return response["access_token"]
+
+def verify_pending(pending, commit, package):
+    require(isinstance(pending, dict) and set(pending) == {"id","productId","sourceCommit","artifactSha256","artifactBytes","status"} and
+            isinstance(pending["id"], str) and UUID.fullmatch(pending["id"]) and pending["productId"] == PRODUCT and
+            pending["sourceCommit"] == commit and pending["artifactSha256"] == package["artifactSha256"] and
+            type(pending["artifactBytes"]) is int and pending["artifactBytes"] == package["artifactBytes"] and
+            pending["status"] == "pending_artifact_verification")
+
+def verify_quarantine(receipt, pending):
+    require(isinstance(receipt, dict) and set(receipt) == {"id","admissionId","productId","sourceCommit","artifactSha256","artifactBytes","status"} and
+            isinstance(receipt["id"], str) and UUID.fullmatch(receipt["id"]) and receipt["admissionId"] == pending["id"] and
+            receipt["productId"] == pending["productId"] and receipt["sourceCommit"] == pending["sourceCommit"] and
+            receipt["artifactSha256"] == pending["artifactSha256"] and type(receipt["artifactBytes"]) is int and
+            receipt["artifactBytes"] == pending["artifactBytes"] and receipt["status"] == "quarantined_unscanned")
+    return receipt
+
+def quarantine(origin, commit, package, pending, path, fresh_assertion, transport, upload_transport):
+    origin = validate_origin(origin)
+    require(isinstance(commit, str) and SHA.fullmatch(commit) and valid_package(package))
+    verify_pending(pending, commit, package)
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as file:
+            require(stat.S_ISREG(os.fstat(file.fileno()).st_mode))
+            digest, count = hash_stream(file)
+        require(digest == package["artifactSha256"] and count == package["artifactBytes"])
+    except OSError:
+        raise ValueError("forge_store_admission_denied") from None
+    # Fresh short-lived access token, after hashing and before sending bytes.
+    token = exchange_token(origin, fresh_assertion(), transport)
+    root = origin + "/v1/forge/admissions/" + pending["id"]
+    uploaded = None
+    try:
+        uploaded = upload_transport(root + "/artifact", pathlib.Path(path), count, token)
+    except Exception:
+        # A response may have been lost after durable commit. Never resend bytes.
+        token = exchange_token(origin, fresh_assertion(), transport)
+    else:
+        verify_quarantine(uploaded, pending)
+    try:
+        readback = transport("GET", root + "/artifact-receipt", None, token)
+    except Exception:
+        if uploaded is None:
+            raise ValueError("forge_store_admission_denied") from None
+        token = exchange_token(origin, fresh_assertion(), transport)
+        readback = transport("GET", root + "/artifact-receipt", None, token)
+    verify_quarantine(readback, pending)
+    require(uploaded is None or uploaded == readback)
+    return readback
+
+def http_binary(url, path, length, bearer):
+    parsed = urllib.parse.urlsplit(url)
+    require(validate_origin(parsed.scheme + "://" + parsed.netloc) == parsed.scheme + "://" + parsed.netloc and
+            re.fullmatch(r"/v1/forge/admissions/[a-f0-9-]{36}/artifact", parsed.path) and
+            not parsed.query and not parsed.fragment and positive(length) and length <= MAX_BYTES and
+            isinstance(bearer, str) and len(bearer) <= 8192 and TOKEN.fullmatch(bearer))
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as source:
+            info = os.fstat(source.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_size == length and (info.st_mode & 0o077) == 0)
+            req = urllib.request.Request(url, data=source, method="PUT", headers={
+                "Accept":"application/json", "Authorization":"Bearer " + bearer,
+                "Content-Type":"application/octet-stream", "Content-Length":str(length)})
+            with urllib.request.build_opener(NoRedirect()).open(req, timeout=90) as response:
+                require(response.status == 200 and response.geturl() == url and response.headers.get_content_type() == "application/json")
+                raw = response.read(65537)
+            require(len(raw) <= 65536)
+            return json.loads(raw)
+    except Exception:
+        raise ValueError("forge_store_admission_denied") from None
+
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -197,13 +290,21 @@ def main():
             subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"], check=True,
                            stdout=out, stderr=subprocess.DEVNULL, timeout=300)
         require(path.stat().st_size <= MAX_BYTES)
-        package = measure_package(path, artifact["digest"], os.environ.get("FORGE_STORE_PACKAGE_FILE", ""))
-    assertion = oidc_assertion(os.environ.get("FORGE_STORE_OIDC_AUDIENCE", ""))
-    receipt = admit(origin, commit, package, assertion, http_json)
-    # Only a digest of private receipt metadata goes to public workflow logs.
+        upload_enabled = os.environ.get("FORGE_STORE_BINARY_UPLOAD_ENABLED", "") == "true"
+        package_path = pathlib.Path(temp) / "private-package.bin"
+        package = measure_package(path, artifact["digest"], os.environ.get("FORGE_STORE_PACKAGE_FILE", ""),
+                                  destination=package_path if upload_enabled else None)
+        fresh = lambda: oidc_assertion(os.environ.get("FORGE_STORE_OIDC_AUDIENCE", ""))
+        receipt = admit(origin, commit, package, fresh(), http_json)
+        if upload_enabled:
+            receipt = quarantine(origin, commit, package, receipt, package_path, fresh, http_json, http_binary)
     proof = hashlib.sha256(json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    print("FORGE_STORE_PENDING_RECEIPT_VERIFIED receipt_sha256=" + proof)
-    print("PENDING_ARTIFACT_VERIFICATION_ONLY; no upload, review, signing or release.")
+    if upload_enabled:
+        print("FORGE_STORE_QUARANTINE_RECEIPT_VERIFIED receipt_sha256=" + proof)
+        print("QUARANTINED_UNSCANNED_ONLY; no review, signing or release.")
+    else:
+        print("FORGE_STORE_PENDING_RECEIPT_VERIFIED receipt_sha256=" + proof)
+        print("PENDING_ARTIFACT_VERIFICATION_ONLY; no upload, review, signing or release.")
 if __name__ == "__main__":
     try:
         main()

@@ -25,6 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
+          FORGE_STORE_BINARY_UPLOAD_ENABLED: 'false'
           FORGE_STORE_ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
           FORGE_STORE_BUILD_RUN_ID: ${{ inputs.build_run_id }}
           FORGE_STORE_BUILD_WORKFLOW_ID: ${{ vars.FORGE_STORE_BUILD_WORKFLOW_ID }}
