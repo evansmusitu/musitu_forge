@@ -1,0 +1,33 @@
+name: FORGE V10 metadata successor qualification
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'qualification/backend/v10_metadata_overlay.py'
+      - '.github/workflows/forge-v10-metadata-overlay.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # Existing draft handoff read only; no release or source mutation.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore pinned private authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+      - name: Verify exact approved delta and independently qualify wheel bytes
+        run: |
+          python3 qualification/backend/v10_metadata_overlay.py --restored "$RUNNER_TEMP/forge-restored" --work "$RUNNER_TEMP/forge-work" --out "$RUNNER_TEMP/forge-v10"
+      - name: Retain only non-secret aggregate receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-v10-metadata-receipt
+          path: ${{ runner.temp }}/forge-v10/V10_METADATA_OVERLAY_RECEIPT.json
+          retention-days: 30
+          if-no-files-found: error
