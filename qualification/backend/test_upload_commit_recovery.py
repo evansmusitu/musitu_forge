@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import types
 import unittest
 from unittest.mock import patch
@@ -104,6 +106,58 @@ class CommitRecovery(unittest.TestCase):
         original(restarted._receipt_path("evidence-1"), changed, replace=True)
         with self.assertRaises((ValueError, PermissionError)):
             restarted.commit(sid, "tech-1", request)
+
+    def test_partial_json_write_retries_and_failed_write_leaves_no_record(self):
+        p = self.root / "record.json"
+        real_write = os.write
+        def short_write(fd, data):
+            return real_write(fd, data[:max(1, len(data)//2)])
+        with patch.object(upload.os, "write", side_effect=short_write):
+            upload._write_private_json(p, {"content": "a"*200})
+        self.assertEqual(upload._read_private_json(p), {"content": "a"*200})
+        bad = self.root / "bad.json"
+        writes = 0
+        def interrupted(fd, data):
+            nonlocal writes
+            writes += 1
+            if writes == 1:
+                return real_write(fd, data[:10])
+            raise OSError("interrupted write")
+        with patch.object(upload.os, "write", side_effect=interrupted):
+            with self.assertRaises(OSError):
+                upload._write_private_json(bad, {"content": "b"*200})
+        self.assertFalse(bad.exists())
+
+    def test_concurrent_chunk_retries_do_not_regress_progress(self):
+        store = upload.UploadCustodyStore(root=self.root/"race", bridge=self.bridge, receipt_signer=self.signer)
+        block = b"a" * (512*1024)
+        data = block + b"b"
+        sha = hashlib.sha256(data).hexdigest()
+        manifest = dict(evidence_id="race", asset_sha256=sha, envelope_sha256="e"*64, byte_length=len(data), media_kind="image", assignment=dict(assignment_id="assignment-1", technician_id="tech-1", protocol_digest="a"*64), privacy_review=dict(status="APPROVED", human_review_confirmed=True, metadata_reencoded=True, sanitized_sha256=sha))
+        m = hashlib.sha256(canonical_bytes(manifest)).hexdigest()
+        manifest["manifest_sha256"] = m
+        sid = store.initiate("tech-1", dict(schema="musitu.forge.custody_upload_intent.v1",manifest=manifest,manifest_sha256=m,chunk_size=512*1024,chunk_count=2))["session_id"]
+        other = upload.UploadCustodyStore(root=store.root, bridge=self.bridge, receipt_signer=self.signer)
+        sha0, sha1 = hashlib.sha256(block).hexdigest(), hashlib.sha256(b"b").hexdigest()
+        entered, advanced = threading.Event(), threading.Event()
+        original = store._checked_session
+        def paused(*args):
+            value = original(*args)
+            entered.set()
+            advanced.wait(timeout=1.0)
+            return value
+        def send():
+            other.put_chunk(sid,"tech-1",0,block,sha0)
+            other.put_chunk(sid,"tech-1",1,b"b",sha1)
+            advanced.set()
+        with patch.object(store, "_checked_session", side_effect=paused):
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                one = executor.submit(store.put_chunk,sid,"tech-1",0,block,sha0)
+                self.assertTrue(entered.wait(5))
+                two = executor.submit(send)
+                one.result(timeout=10)
+                two.result(timeout=10)
+        self.assertEqual(store.resume(sid,"tech-1")["next_chunk_index"],2)
 
     def test_revocation_blocks_retry(self):
         root = self.root / "revoked"
