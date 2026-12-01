@@ -1,0 +1,21 @@
+name: FORGE non-admission real issuer compatibility probe
+on:
+  push:
+    branches: [integration/forge-store-admission-client-20261201]
+    paths:
+      - 'handoff/store/forge-store-issuer-probe.mjs'
+      - '.github/workflows/forge-store-issuer-probe.yml'
+permissions: {}
+jobs:
+  issuer:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/integration/forge-store-admission-client-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node handoff/store/forge-store-issuer-probe.mjs
