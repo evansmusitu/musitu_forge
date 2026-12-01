@@ -3,6 +3,7 @@ on:
   push:
     branches: [integration/forge-store-admission-client-20261201]
     paths:
+      - 'handoff/store/FORGE_STORE_ADMISSION_RUNBOOK.md'
       - 'handoff/store/forge-store-issuer-probe.mjs'
       - '.github/workflows/forge-store-issuer-probe.yml'
 permissions: {}
