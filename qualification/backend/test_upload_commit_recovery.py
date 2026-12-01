@@ -37,10 +37,12 @@ class CommitRecovery(unittest.TestCase):
         self.signer = ExternalEd25519Signer("fixture", p)
         self.bridge = Authority()
 
-    def prepare(self, cls, root, tech="tech-1", data=b"image"):
-        store = cls(root=root, bridge=self.bridge, receipt_signer=self.signer)
+    def prepare(self, cls, root, tech="tech-1", data=b"image", *, video=False, runtime=None):
+        store = cls(root=root, bridge=self.bridge, receipt_signer=self.signer, **({"derivation_runtime": runtime} if video else {}))
         digest = hashlib.sha256(data).hexdigest()
         manifest = dict(evidence_id="evidence-1", asset_sha256=digest, envelope_sha256="e"*64, byte_length=len(data), media_kind="image", assignment=dict(assignment_id="assignment-1", technician_id=tech, protocol_digest="a"*64), privacy_review=dict(status="APPROVED", human_review_confirmed=True, metadata_reencoded=True, sanitized_sha256=digest))
+        if video:
+            manifest.update(media_kind="video", phase="healthy", view="full_equipment", video_sequence_plan=dict(derivation_status="SERVER_DERIVATION_REQUIRED", plan_sha256="c"*64, required_frame_count=1))
         m = hashlib.sha256(canonical_bytes(manifest)).hexdigest()
         manifest["manifest_sha256"] = m
         session = store.initiate(tech, dict(schema="musitu.forge.custody_upload_intent.v1", manifest=manifest, manifest_sha256=m, chunk_size=512*1024, chunk_count=1))["session_id"]
@@ -75,6 +77,33 @@ class CommitRecovery(unittest.TestCase):
         with self.assertRaises((PermissionError, ValueError, FileExistsError)):
             second.commit(sid2, "tech-2", req2)
         self.assertEqual(upload._read_private_json(store._receipt_path("evidence-1")), receipt)
+
+    def test_video_commit_recovery_preserves_derivation_binding(self):
+        class Runtime:
+            def derive(self, *, record, chunk_root):
+                return dict(schema="musitu.forge.derived_frame_manifest.v1", derivation_status="DERIVED_AND_VALIDATED", source_evidence_id=record["evidence_id"], source_asset_sha256=record["asset_sha256"], video_sequence_plan_sha256="c"*64, protocol_digest="a"*64, phase="healthy", view="full_equipment", derived_frame_count=1, frames=[{}], manifest_sha256="d"*64, v9_temporal_span_seconds=2.0, protocol_minimum_duration_seconds=1.0, runtime={"fixture": True})
+        cls = derived.DerivedUploadCustodyStore
+        root = self.root / "video"
+        store, sid, request = self.prepare(cls, root, data=b"fixture-video", video=True, runtime=Runtime())
+        original = derived._write_private_json
+        def fail_session(path, payload, **kwargs):
+            if path == store._session_path(sid) and payload.get("state") == "SERVER_SEALED":
+                raise OSError("simulated crash")
+            return original(path, payload, **kwargs)
+        with patch.object(derived, "_write_private_json", side_effect=fail_session):
+            with self.assertRaisesRegex(OSError, "simulated crash"):
+                store.commit(sid, "tech-1", request)
+        expected = upload._read_private_json(store._receipt_path("evidence-1"))
+        restarted = cls(root=root, bridge=self.bridge, receipt_signer=self.signer, derivation_runtime=Runtime())
+        self.assertEqual(restarted.commit(sid, "tech-1", request), expected)
+        self.assertEqual(restarted._load(sid)["derived_frames_manifest_sha256"], "d"*64)
+        self.assertEqual(restarted.commit(sid, "tech-1", request), expected)
+        # The sealed retry must not accept locally tampered receipts.
+        changed = dict(expected)
+        changed["receipt"] = {**expected["receipt"], "derived_frames_manifest_sha256": "f"*64}
+        original(restarted._receipt_path("evidence-1"), changed, replace=True)
+        with self.assertRaises((ValueError, PermissionError)):
+            restarted.commit(sid, "tech-1", request)
 
     def test_revocation_blocks_retry(self):
         root = self.root / "revoked"
