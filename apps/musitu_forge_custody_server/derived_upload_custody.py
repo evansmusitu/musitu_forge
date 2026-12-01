@@ -36,7 +36,7 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
         super().__init__(*args, **kwargs)
         self.derivation_runtime = derivation_runtime
 
-    def commit(
+    def _commit_locked(
         self,
         session_id: str,
         technician_id: str,
@@ -44,7 +44,7 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
     ) -> dict[str, Any]:
         record = self._checked_session(session_id, technician_id)
         if record["media_kind"] == "image":
-            return super().commit(session_id, technician_id, request)
+            return super()._commit_locked(session_id, technician_id, request)
         if request.get("schema") != "musitu.forge.custody_commit_request.v1":
             raise ValueError("commit_schema_invalid")
         for field in (

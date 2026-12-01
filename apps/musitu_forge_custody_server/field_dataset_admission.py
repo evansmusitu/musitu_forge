@@ -14,6 +14,8 @@ from typing import Any, Mapping
 
 from core.forge1.field_dataset import FieldDatasetAsset, FieldDatasetManifest, load_field_manifest
 
+from .private_state_io import private_state_lock, publish_private_bytes
+
 _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$")
 _IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 _ALLOWED_IMAGE_REQUIREMENTS = {
@@ -55,19 +57,7 @@ def _write_private_bytes(path: Path, data: bytes) -> None:
         if hashlib.sha256(path.read_bytes()).hexdigest() != hashlib.sha256(data).hexdigest():
             raise ValueError("field_dataset_asset_existing_binding_mismatch")
         return
-    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-    if hasattr(os, "O_NOFOLLOW"):
-        flags |= os.O_NOFOLLOW
-    fd = os.open(path, flags, 0o600)
-    try:
-        os.fchmod(fd, 0o600)
-        view = memoryview(data)
-        written = 0
-        while written < len(view):
-            written += os.write(fd, view[written:])
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    publish_private_bytes(path, data)
 
 
 def _write_private_json_replace(path: Path, payload: Mapping[str, Any]) -> None:
@@ -75,23 +65,7 @@ def _write_private_json_replace(path: Path, payload: Mapping[str, Any]) -> None:
     if path.exists() and path.is_symlink():
         raise ValueError("field_dataset_manifest_symlink_rejected")
     data = (json.dumps(dict(payload), indent=2, sort_keys=True) + "\n").encode("utf-8")
-    fd, temporary = tempfile.mkstemp(prefix=".tmp-manifest-", dir=path.parent)
-    try:
-        os.fchmod(fd, 0o600)
-        view = memoryview(data)
-        written = 0
-        while written < len(view):
-            written += os.write(fd, view[written:])
-        os.fsync(fd)
-        os.close(fd)
-        fd = -1
-        os.replace(temporary, path)
-        os.chmod(path, 0o600)
-    finally:
-        if fd >= 0:
-            os.close(fd)
-        if os.path.exists(temporary):
-            os.unlink(temporary)
+    publish_private_bytes(path, data, replace=True)
 
 
 def _canonical_sha(payload: Mapping[str, Any]) -> str:
@@ -254,6 +228,12 @@ class FieldDatasetAdmissionStore:
         return load_field_manifest(self.manifest_path, verify_digest=True)
 
     def admit(self, *, evidence_id: str, technician_id: str) -> dict[str, Any]:
+        # Serialize rights verification, asset storage and the manifest
+        # read-modify-write across worker processes sharing this private root.
+        with private_state_lock(self.root, ".dataset-admission.lock"):
+            return self._admit_locked(evidence_id=evidence_id, technician_id=technician_id)
+
+    def _admit_locked(self, *, evidence_id: str, technician_id: str) -> dict[str, Any]:
         record, receipt = self._sealed_upload(evidence_id, technician_id)
         if record.get("media_kind") != "image":
             raise ValueError("field_dataset_only_server_sealed_images_supported")

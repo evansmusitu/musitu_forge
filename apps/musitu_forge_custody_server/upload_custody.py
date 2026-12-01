@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from .private_state_io import private_state_lock, publish_private_bytes
+
 from .authority_bridge import (
     ExternalEd25519Signer,
     QualifiedFieldPilotAuthorityBridge,
@@ -77,33 +79,7 @@ def _write_private_json(
     data = (
         json.dumps(dict(payload), sort_keys=True, separators=(",", ":")) + "\n"
     ).encode("utf-8")
-    if not replace:
-        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-        if hasattr(os, "O_NOFOLLOW"):
-            flags |= os.O_NOFOLLOW
-        fd = os.open(path, flags, 0o600)
-        try:
-            os.fchmod(fd, 0o600)
-            os.write(fd, data)
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-        return
-
-    fd, temporary = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
-    try:
-        os.fchmod(fd, 0o600)
-        os.write(fd, data)
-        os.fsync(fd)
-        os.close(fd)
-        fd = -1
-        os.replace(temporary, path)
-        os.chmod(path, 0o600)
-    finally:
-        if fd >= 0:
-            os.close(fd)
-        if os.path.exists(temporary):
-            os.unlink(temporary)
+    publish_private_bytes(path, data, replace=replace)
 
 
 def _read_private_json(path: Path) -> dict[str, Any]:
@@ -307,7 +283,23 @@ class UploadCustodyStore:
     def resume(self, session_id: str, technician_id: str) -> dict[str, Any]:
         return self._public_session(self._checked_session(session_id, technician_id))
 
+    def _session_lock(self, session_id: str):
+        safe = _require_session_id(session_id)
+        name = ".upload-" + hashlib.sha256(safe.encode()).hexdigest() + ".lock"
+        return private_state_lock(self.root, name)
+
     def put_chunk(
+        self,
+        session_id: str,
+        technician_id: str,
+        index: int,
+        data: bytes,
+        chunk_sha256: str,
+    ) -> None:
+        with self._session_lock(session_id):
+            self._put_chunk_locked(session_id, technician_id, index, data, chunk_sha256)
+
+    def _put_chunk_locked(
         self,
         session_id: str,
         technician_id: str,
@@ -349,16 +341,7 @@ class UploadCustodyStore:
         if index < next_index:
             raise ValueError("acknowledged_chunk_missing")
 
-        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-        if hasattr(os, "O_NOFOLLOW"):
-            flags |= os.O_NOFOLLOW
-        fd = os.open(target, flags, 0o600)
-        try:
-            os.fchmod(fd, 0o600)
-            os.write(fd, data)
-            os.fsync(fd)
-        finally:
-            os.close(fd)
+        publish_private_bytes(target, data)
         record["next_chunk_index"] = index + 1
         _write_private_json(self._session_path(session_id), record, replace=True)
 
@@ -391,6 +374,15 @@ class UploadCustodyStore:
         return response
 
     def commit(
+        self,
+        session_id: str,
+        technician_id: str,
+        request: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        with self._session_lock(session_id):
+            return self._commit_locked(session_id, technician_id, request)
+
+    def _commit_locked(
         self,
         session_id: str,
         technician_id: str,
