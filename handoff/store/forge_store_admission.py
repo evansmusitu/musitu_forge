@@ -203,8 +203,22 @@ def quarantine(origin, commit, package, pending, path, fresh_assertion, transpor
     require(uploaded is None or uploaded == readback)
     return readback
 
-def request_review(*args):
-    raise ValueError("not implemented")
+def request_review(origin, commit, package, pending, artifact, fresh_assertion, transport):
+    origin = validate_origin(origin)
+    require(isinstance(commit, str) and SHA.fullmatch(commit) and valid_package(package))
+    verify_pending(pending, commit, package)
+    verify_quarantine(artifact, pending)
+    token = exchange_token(origin, fresh_assertion(), transport)
+    url = origin + "/v1/forge/admissions/" + pending["id"] + "/review-request"
+    result = transport("POST", url, {"artifactReceiptId":artifact["id"]}, token)
+    require(isinstance(result, dict) and set(result) == {"id","admissionId","artifactReceiptId","productId","sourceCommit","artifactSha256","artifactBytes","status"} and
+            isinstance(result["id"], str) and UUID.fullmatch(result["id"]) and result["admissionId"] == pending["id"] and
+            result["artifactReceiptId"] == artifact["id"] and result["productId"] == PRODUCT and result["sourceCommit"] == commit and
+            result["artifactSha256"] == package["artifactSha256"] and type(result["artifactBytes"]) is int and
+            result["artifactBytes"] == package["artifactBytes"] and result["status"] == "requested_unreviewed")
+    readback = transport("GET", url, None, token)
+    require(readback == result)
+    return result
 
 def http_binary(url, path, length, bearer):
     parsed = urllib.parse.urlsplit(url)
@@ -298,11 +312,19 @@ def main():
         package = measure_package(path, artifact["digest"], os.environ.get("FORGE_STORE_PACKAGE_FILE", ""),
                                   destination=package_path if upload_enabled else None)
         fresh = lambda: oidc_assertion(os.environ.get("FORGE_STORE_OIDC_AUDIENCE", ""))
-        receipt = admit(origin, commit, package, fresh(), http_json)
+        pending = admit(origin, commit, package, fresh(), http_json)
+        receipt = pending
+        review_enabled = os.environ.get("FORGE_STORE_REVIEW_REQUEST_ENABLED", "") == "true"
+        require(not review_enabled or upload_enabled)
         if upload_enabled:
-            receipt = quarantine(origin, commit, package, receipt, package_path, fresh, http_json, http_binary)
+            receipt = quarantine(origin, commit, package, pending, package_path, fresh, http_json, http_binary)
+            if review_enabled:
+                receipt = request_review(origin, commit, package, pending, receipt, fresh, http_json)
     proof = hashlib.sha256(json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    if upload_enabled:
+    if review_enabled:
+        print("FORGE_STORE_REVIEW_REQUEST_VERIFIED receipt_sha256=" + proof)
+        print("REQUESTED_UNREVIEWED_ONLY; no approval, signing or release.")
+    elif upload_enabled:
         print("FORGE_STORE_QUARANTINE_RECEIPT_VERIFIED receipt_sha256=" + proof)
         print("QUARANTINED_UNSCANNED_ONLY; no review, signing or release.")
     else:
