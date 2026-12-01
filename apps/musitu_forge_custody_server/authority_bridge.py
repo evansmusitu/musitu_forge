@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import stat
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -153,7 +154,9 @@ class ExternalEd25519Signer:
 
     def __post_init__(self) -> None:
         _safe_id("key_id", self.key_id)
-        path = self.private_key_path.expanduser().resolve()
+        path = self.private_key_path.expanduser().absolute()
+        if ".." in path.parts:
+            raise ValueError("signing_private_key_path_traversal_denied")
         object.__setattr__(self, "private_key_path", path)
         if self.release_root is not None:
             root = self.release_root.expanduser().resolve()
@@ -163,17 +166,35 @@ class ExternalEd25519Signer:
                 pass
             else:
                 raise ValueError("signing_private_key_must_be_outside_release")
-        if not path.is_file() or path.is_symlink():
-            raise ValueError(
-                "signing_private_key_must_be_regular_non_symlink_file"
-            )
-        if stat.S_IMODE(path.stat().st_mode) & 0o077:
-            raise PermissionError(
-                "signing_private_key_permissions_must_deny_group_and_other"
-            )
+        # Validate the actual opened file at initialization, and again at
+        # each signing operation. Never resolve away a symlink before testing.
+        self._read_key_bytes()
+
+    def _read_key_bytes(self) -> bytes:
+        path = self.private_key_path
+        if not (hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_DIRECTORY")
+                and os.open in os.supports_dir_fd):
+            raise ValueError("secure_signing_key_open_unavailable")
+        directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        fd = os.open(path.anchor, directory_flags)
+        try:
+            for part in path.parts[1:-1]:
+                child = os.open(part, directory_flags, dir_fd=fd)
+                os.close(fd)
+                fd = child
+            key_fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+            with os.fdopen(key_fd, "rb") as handle:
+                info = os.fstat(handle.fileno())
+                if not stat.S_ISREG(info.st_mode):
+                    raise ValueError("signing_private_key_must_be_regular_non_symlink_file")
+                if stat.S_IMODE(info.st_mode) & 0o077:
+                    raise PermissionError("signing_private_key_permissions_must_deny_group_and_other")
+                return handle.read()
+        finally:
+            os.close(fd)
 
     def _key(self) -> Ed25519PrivateKey:
-        raw = self.private_key_path.read_bytes()
+        raw = self._read_key_bytes()
         key = serialization.load_pem_private_key(raw, password=None)
         if not isinstance(key, Ed25519PrivateKey):
             raise TypeError("signing_private_key_must_be_ed25519")
