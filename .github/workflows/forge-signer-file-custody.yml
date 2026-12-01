@@ -4,6 +4,9 @@ on:
     branches: [integration/forge-store-product-qualification-20261201]
     paths:
       - 'qualification/backend/test_signer_file_custody.py'
+      - 'qualification/backend/test_upload_commit_recovery.py'
+      - 'apps/musitu_forge_custody_server/upload_custody.py'
+      - 'apps/musitu_forge_custody_server/derived_upload_custody.py'
       - 'apps/musitu_forge_custody_server/authority_bridge.py'
       - '.github/workflows/forge-signer-file-custody.yml'
 permissions:
@@ -20,3 +23,4 @@ jobs:
         run: |
           python3 -c 'import cryptography; print(cryptography.__version__)'
           python3 qualification/backend/test_signer_file_custody.py -v
+          python3 qualification/backend/test_upload_commit_recovery.py -v
