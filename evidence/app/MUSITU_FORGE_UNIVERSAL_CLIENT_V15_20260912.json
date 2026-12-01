@@ -1,0 +1,160 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v15_strict_web_origin_frontier.v1",
+  "recorded_at": "2026-09-12T16:48:19Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "3f5016fa5735ad13236842ae80528cd9f6ae4ca9",
+  "source_tree_before_evidence_record": "75fac4dea1c0a682c285315c5a7e35c0eb5cf33e",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 163,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "domain_authority": {
+    "domain_family": "mftintelligence.com",
+    "web_app_origin": "https://mftintelligence.com",
+    "canonical_forge_service_origin": "https://forge.mftintelligence.com",
+    "dns_route_verified": false,
+    "https_service_reachability_verified": false,
+    "backend_deployed": false
+  },
+  "source_bindings": {
+    "v3_health_and_cors_handler": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "587d5b1af7f960d9ce17f97d7cf93d71bdf97482",
+      "sha256": "e82f86162b3e98b1818ce5c3665f05c8aea15ce81b0ad63987de4e02b3e798ea"
+    },
+    "v3_health_and_cors_tests": {
+      "path": "apps/musitu_forge_custody_server/test_v3_health_contract.py",
+      "git_blob_sha1": "1b21f96cd6d0c54a9fd693438eb2c50d3d7233af",
+      "sha256": "1104fc652eb68fc93690f85b720924ce7b519c249ebaff3a3c62514eea9bbe5a"
+    },
+    "deployment_probe_v2": {
+      "path": "apps/musitu_forge_client/tool/verify_mftintelligence_forge_deployment.py",
+      "git_blob_sha1": "a0161f00945ba1e798c66d69441acfd609a0a6d6",
+      "source_authored": true,
+      "byte_identical_local_execution_after_v2_change": false
+    }
+  },
+  "strict_browser_origin_policy": {
+    "native_or_no_origin_requests_allowed": true,
+    "allowed_origins": [
+      "https://mftintelligence.com",
+      "https://forge.mftintelligence.com"
+    ],
+    "wildcard_origin_allowed": false,
+    "untrusted_origin_rejected_server_side": true,
+    "allowed_methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "OPTIONS"
+    ],
+    "allowed_request_headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "x-musitu-client-protocol",
+      "x-musitu-chunk-sha256"
+    ],
+    "unknown_preflight_header_rejected": true,
+    "unsupported_preflight_method_rejected": true,
+    "preflight_without_origin_rejected": true,
+    "access_control_allow_credentials_used": false,
+    "preflight_max_age_seconds": 600
+  },
+  "local_source_bound_regression": {
+    "environment": {
+      "python": "3.13.5"
+    },
+    "local_mirror_root": "/mnt/data/v15_cors_regression",
+    "handler_git_blob_match": true,
+    "test_git_blob_match": true,
+    "tests_executed": 7,
+    "tests_passed": 7,
+    "result": "PASS",
+    "covered": [
+      "health canonical origin/protocol/security headers",
+      "unconfigured optional component truth boundary",
+      "exact MUSITU origin echo without wildcard",
+      "server-side untrusted-origin rejection",
+      "credential-compatible allowed preflight",
+      "untrusted-origin, unknown-header and unsupported-method preflight rejection",
+      "preflight origin requirement"
+    ],
+    "qualification_scope": "Focused source-bound V3 HTTP/CORS regression against exact committed handler and test blobs using a minimal compatible HTTP harness; not full backend deployment or private Flutter compilation."
+  },
+  "deployment_probe_v2_status": {
+    "certificate_verified_https_required": true,
+    "canonical_origin_required": true,
+    "exact_v9_protocol_digest_required": true,
+    "health_cors_origin_required": "https://mftintelligence.com",
+    "wildcard_cors_rejected": true,
+    "browser_preflight_checked": true,
+    "custody_uploads_ready_required": true,
+    "production_authorized_must_remain_false": true,
+    "source_authored": true,
+    "post_v2_byte_identical_local_execution": false,
+    "live_probe_passed": false
+  },
+  "private_client_ci": {
+    "latest_run_id": 34706254128,
+    "head_sha": "3f5016fa5735ad13236842ae80528cd9f6ae4ca9",
+    "conclusion": "failure",
+    "jobs": [
+      "windows-desktop",
+      "linux-desktop",
+      "web-android-analysis",
+      "apple"
+    ],
+    "all_jobs_have_null_steps": true,
+    "failure_classification": "pre-runner-assignment infrastructure failure",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "target_runtime_attempt": {
+    "exact_required_python": "CPython 3.12.13",
+    "local_python": "3.13.5",
+    "uv_present": true,
+    "uv_exact_3_12_13_download_available": false,
+    "uv_3_12_12_catalog_entry_present": true,
+    "uv_3_12_12_download_attempt_failed_due_outbound_dns": true,
+    "substitution_for_exact_target_performed": false,
+    "qualified_video_derivation_runtime_available": false
+  },
+  "truth_boundary": {
+    "strict_web_origin_policy_source_implemented": true,
+    "strict_web_origin_policy_source_bound_regression_passed": true,
+    "deployment_probe_v2_authored": true,
+    "deployment_probe_v2_locally_executed": false,
+    "dns_route_verified": false,
+    "https_service_reachability_verified": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V15 closes the source-level browser CORS gap for a Web/PWA at mftintelligence.com calling forge.mftintelligence.com; it does not prove either origin is currently deployed.",
+    "The CORS policy does not use wildcard origin or cookie credential mode. Browser authorization remains explicit Bearer transport from the client session model.",
+    "The revised deployment probe is source-authored to test HTTPS health plus preflight but is not recorded as post-change byte-identically executed and no successful live domain probe exists.",
+    "The exact CPython 3.12.13 video target-runtime gate remains open; 3.12.12 and local 3.13.5 were not substituted for it."
+  ]
+}

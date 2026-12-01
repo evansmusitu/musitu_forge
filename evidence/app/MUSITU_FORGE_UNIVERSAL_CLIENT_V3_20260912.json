@@ -1,0 +1,118 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v3_frontier.v1",
+  "recorded_at": "2026-09-12T11:36:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "previous_v2_authority_commit": "34d6741acccc6585a679b6bc0f3be15db1bb689f",
+  "source_commit_before_v3_authority_record": "0d68180e7d8e4f13bb945259493714891cd1823f",
+  "v9_deterministic_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+  "v9_protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+  "client_frontier_inherited_from_v2": true,
+  "backend_source_implemented": {
+    "read_only_projection_over_qualified_field_pilot_custody_store": true,
+    "append_only_chain_verification_before_authority_projection": true,
+    "partner_revocation_enforced": true,
+    "technician_revocation_enforced": true,
+    "assignment_protocol_binding_enforced": true,
+    "external_ed25519_assignment_signing": true,
+    "one_time_activation_registry_external_to_release": true,
+    "short_lived_bearer_sessions_token_hash_only_at_rest": true,
+    "bearer_session_rechecks_technician_activity_every_request": true,
+    "signed_assignment_http_endpoint": true,
+    "signed_authority_status_http_endpoint": true,
+    "chunked_upload_initiate_endpoint": true,
+    "chunked_upload_resume_endpoint": true,
+    "chunk_put_endpoint": true,
+    "signed_commit_endpoint": true,
+    "canonical_manifest_sha256_recomputed_server_side": true,
+    "privacy_review_server_admission_check": true,
+    "sanitized_still_image_sha_binding_server_check": true,
+    "live_authority_recheck_at_initiate_resume_chunk_and_commit": true,
+    "exact_chunk_size_and_sha256_validation": true,
+    "whole_asset_sha256_reassembly_validation": true,
+    "unsafe_session_id_filesystem_rejection": true,
+    "receipt_storage_hash_addressed_by_evidence_id": true,
+    "duplicate_chunk_retry_idempotent": true,
+    "duplicate_commit_returns_existing_signed_receipt": true,
+    "video_commit_returns_retryable_425_until_qualified_derivation_runtime_exists": true,
+    "externally_configured_server_bootstrap": true,
+    "private_signing_key_bytes_embedded_in_release": false,
+    "non_loopback_plaintext_bind_allowed": false,
+    "tls_server_mode_supported": true,
+    "production_authorized_health_claim": false
+  },
+  "implementation_commits": {
+    "authority_http_regression": "f0b625cde2e43bdb2db83a53c1bf7841c33e7abd",
+    "chunked_upload_store": "ef9522d822608ecc74ddcc3baa5e77479a80dde5",
+    "upload_http_routes": "0c378689fc803dbf976241fcd6279bf936ceeea1",
+    "resumable_idempotent_hardening": "40ee1345ecfdda995259a79424d1aed7410fd67a",
+    "upload_http_regression_source": "75a88c1a045c0dda62a049280673960857dadf8f",
+    "external_config_server_bootstrap": "0d68180e7d8e4f13bb945259493714891cd1823f"
+  },
+  "earned_execution_evidence": {
+    "public_six_platform_flutter_toolchain": {
+      "run_id": 34682073828,
+      "result": "SUCCESS",
+      "scope": "PUBLIC_PACKAGE_AND_TOOLCHAIN_COMPATIBILITY_ONLY"
+    },
+    "latest_transport_wiring_local_regression": {
+      "result": "PASS",
+      "authority_bridge": "synthetic_fail_closed_test_bridge",
+      "qualified_core_loaded": false,
+      "independent": false,
+      "evidence_file": "evidence/app/MUSITU_FORGE_CUSTODY_TRANSPORT_LOCAL_REGRESSION_20260912.json",
+      "evidence_commit": "9573da150aad6a1415fc5e315768abc05d24c511"
+    },
+    "qualified_core_authority_regressions_from_prior_frontier": {
+      "result": "PASS",
+      "scope": "activation_signed_assignment_and_revocation_authority_path",
+      "upload_transport_wiring_included": false
+    },
+    "qualified_core_upload_http_regression": {
+      "test_source_committed": true,
+      "executed_in_current_environment": false,
+      "result": "NOT_YET_EARNED"
+    }
+  },
+  "private_ci_boundary": {
+    "latest_relevant_observed_run_id": 34682972630,
+    "result": "FAILURE_BEFORE_EXECUTABLE_STEPS",
+    "classification": "PRIVATE_REPOSITORY_PRE_RUNNER_ASSIGNMENT_BLOCKER",
+    "new_backend_commits_trigger_client_workflow": false,
+    "private_flutter_compile_failure_claimed": false
+  },
+  "still_not_earned": {
+    "private_source_analyzer_test_build_execution": true,
+    "actual_private_device_build_matrix_qualified": true,
+    "qualified_core_upload_http_regression_execution": true,
+    "deployed_backend_custody_transport": true,
+    "production_kms_hsm_receipt_signing_authority": true,
+    "qualified_video_frame_derivation_runtime": true,
+    "integrated_qualified_video_playback_privacy_review": true,
+    "expert_review_workflow": true,
+    "repair_outcome_workflow": true,
+    "signed_internal_device_artifacts": true,
+    "production_store_signing": true,
+    "production_publisher_signing": true
+  },
+  "truth_boundary": {
+    "universal_application_source_implemented": true,
+    "public_six_platform_toolchain_qualified": true,
+    "private_client_compile_qualified": false,
+    "backend_authority_source_implemented": true,
+    "backend_chunked_custody_source_implemented": true,
+    "backend_bootstrap_source_implemented": true,
+    "local_transport_mechanics_regression_passed": true,
+    "qualified_core_upload_transport_qualified": false,
+    "backend_deployed": false,
+    "production_signing_connected": false,
+    "video_derivation_qualified": false,
+    "field_evidence_admission_enabled": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "store_release_ready": false,
+    "superiority_certified": false
+  },
+  "evidence_parent_commit_before_v3_authority_record": "9573da150aad6a1415fc5e315768abc05d24c511"
+}

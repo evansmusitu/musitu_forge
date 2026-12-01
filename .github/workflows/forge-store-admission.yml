@@ -1,0 +1,37 @@
+name: FORGE Store private pending admission
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Qualified successful build run for the exact protected main commit
+        required: true
+        type: string
+permissions: {}
+jobs:
+  pending-admission:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
+    environment: forge-store
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify qualified artifact and request private pending admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          FORGE_STORE_BINARY_UPLOAD_ENABLED: 'false'
+          FORGE_STORE_REVIEW_REQUEST_ENABLED: 'false'
+          FORGE_STORE_ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
+          FORGE_STORE_BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          FORGE_STORE_BUILD_WORKFLOW_ID: ${{ vars.FORGE_STORE_BUILD_WORKFLOW_ID }}
+          FORGE_STORE_ARTIFACT_NAME: ${{ vars.FORGE_STORE_ARTIFACT_NAME }}
+          FORGE_STORE_PACKAGE_FILE: ${{ vars.FORGE_STORE_PACKAGE_FILE }}
+          FORGE_STORE_API_ORIGIN: ${{ vars.FORGE_STORE_API_ORIGIN }}
+          FORGE_STORE_OIDC_AUDIENCE: ${{ vars.FORGE_STORE_OIDC_AUDIENCE }}
+        run: python3 handoff/store/forge_store_admission.py

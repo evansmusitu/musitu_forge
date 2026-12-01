@@ -1,0 +1,122 @@
+{
+  "app_branch": "app/universal-forge-client-20260912",
+  "claim_boundary_notes": [
+    "V45 records fresh read-only Cloudflare account evidence showing that forge.mftintelligence.com is now provisioned as a production Worker custom domain with a proxied DNS record.",
+    "The fresh topology audit performed no Cloudflare write and explicitly retained production_authorized=false.",
+    "Independent certificate-validating GitHub-hosted probes reached the public hostname, but Cloudflare challenge mitigation returned HTTP 403 before the MUSITU FORGE health/CORS contract could be observed.",
+    "Therefore forge_service_domain_provisioned is promoted to true, while backend_deployed remains false and production_authorized remains false.",
+    "V44 exact-target video-runtime qualification and V43 backend qualification remain applicable because this record changes evidence only and does not modify product or test source."
+  ],
+  "cloudflare_topology_audit": {
+    "artifact_id": 10342649424,
+    "artifact_zip_sha256": "f72a7011c3be02dd0dbca55e98e398eb0066b16cf8b5399b7062987755d6027e",
+    "dns_record_count": 1,
+    "dns_records": [
+      {
+        "content": "100::",
+        "id": "1337d45d26af9a1cb0ed9afe02bae7d8",
+        "name": "forge.mftintelligence.com",
+        "proxiable": true,
+        "proxied": true,
+        "ttl": 1,
+        "type": "AAAA"
+      }
+    ],
+    "forge_route_present": true,
+    "github_actions_job_id": 103941236446,
+    "github_actions_run_id": 34706522839,
+    "observed_at": "2026-09-14T10:27:27Z",
+    "production_authorized": false,
+    "result": "PASS",
+    "worker_custom_domain_count": 1,
+    "worker_custom_domains": [
+      {
+        "environment": "production",
+        "hostname": "forge.mftintelligence.com",
+        "id": "39e230923c3214929644b93edf14800ecf76abbc",
+        "service": "musitu-forge-edge",
+        "zone_id": "5b56528f03948ff5917a5e0cd9f7109e"
+      }
+    ],
+    "workflow_commit": "e07072e2fce8eba3354d14d1829aa6252e77cd9a",
+    "workflow_repository": "evansmusitu/mft-axiom-build",
+    "write_performed": false,
+    "zone": {
+      "account_id": "93f395f5121954671f92fffa453d6b61",
+      "id": "5b56528f03948ff5917a5e0cd9f7109e",
+      "name": "mftintelligence.com",
+      "status": "active"
+    }
+  },
+  "earned_state": {
+    "forge_service_domain_provisioned": true,
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "qualified_video_derivation_runtime_available": true,
+    "target_cpython312_fully_qualified": true
+  },
+  "public_edge_observation": {
+    "artifact_id": 10343456832,
+    "artifact_zip_sha256": "db815429d68dedc3b0f5e003d8dd9c0093d4a993b77d298c736a5f4301c01b0d",
+    "backend_health_contract_pass": false,
+    "challenge_classification": "cloudflare_managed_challenge_before_forge_contract",
+    "github_actions_job_id": 103942451392,
+    "github_actions_run_id": 34833643651,
+    "health_contract_pass": false,
+    "health_observations": {
+      "allowed_origin": 403,
+      "allowed_origin_plus_protocol": 403,
+      "no_origin": 403
+    },
+    "observed_at": "2026-09-14T10:32:04.157595+00:00",
+    "preflight_contract_pass": false,
+    "preflight_status": 403,
+    "resolved_addresses": [
+      "104.21.25.108",
+      "172.67.134.7",
+      "2606:4700:3031::6815:196c",
+      "2606:4700:3035::ac43:8607"
+    ],
+    "response_indicators": {
+      "cf_mitigated": "challenge",
+      "content_type": "text/html; charset=UTF-8",
+      "server": "cloudflare",
+      "title_prefix": "Just a moment..."
+    },
+    "result": "CONTRACT_BLOCKED_AT_EDGE",
+    "workflow_commit": "803551386404bcbfb2c8b0d0bb1754af7cf0388a",
+    "workflow_repository": "evansmusitu/mft-axiom-build",
+    "write_performed": false
+  },
+  "protected_state_before_record": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "pr4_draft": true,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "pr4_merged": false,
+    "pr4_state": "open",
+    "protected_refs_modified": false,
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b"
+  },
+  "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+  "recorded_at": "2026-09-14T11:12:00+00:00",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "schema": "musitu.foundry_forge.universal_client_v45_domain_edge_truth_frontier.v1",
+  "source_commit_before_evidence_record": "677f7aba56fd1d374ba29b58909c9a004f2fb6af",
+  "source_tree_before_evidence_record": "ca2797f2ed7a4e46a39ead5fa45f0c382e6a449c",
+  "truth_boundary": {
+    "backend_deployed": false,
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "device_build_matrix_qualified": false,
+    "forge_service_domain_provisioned": true,
+    "private_client_compile_qualified": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "production_signing_authority_connected": false,
+    "qualified_video_derivation_runtime_available": true,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false
+  }
+}

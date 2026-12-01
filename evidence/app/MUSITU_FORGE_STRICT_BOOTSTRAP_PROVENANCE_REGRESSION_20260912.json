@@ -1,0 +1,61 @@
+{
+  "schema": "musitu.foundry_forge.strict_bootstrap_provenance_regression.v1",
+  "recorded_at": "2026-09-12T12:05:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "branch": "app/universal-forge-client-20260912",
+  "authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "v9_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "v9_overlay_size_bytes": 367874486,
+    "clean_replay_whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "clean_replay_entry_count": 5277,
+    "clean_replay_changed_files": 365,
+    "clean_replay_deletions": 42,
+    "clean_replay_verifier": "PASS"
+  },
+  "qualified_custody_module": {
+    "path": "core/forge1/field_pilot_custody.py",
+    "size_bytes": 17242,
+    "sha256": "70e87784d402ca8ecbb1d34dd82bd5ad8f041612f30fec7e697da8e6bcfa3ca0"
+  },
+  "bootstrap_source": {
+    "path": "apps/musitu_forge_custody_server/server_main.py",
+    "commit": "bc512b133b856765e891e305612a280fe6d68e7d",
+    "git_blob_sha": "a9abb96fb1978033fa383e7799a02a08801bcd49",
+    "local_executed_bytes_match_git_blob": true
+  },
+  "replay_harness": {
+    "path": "apps/musitu_forge_custody_server/test_server_bootstrap_provenance.py",
+    "commit": "ce00a707926ef9f624346c571c67ae952a3f1b06",
+    "git_blob_sha": "9b76a37ccbbf8e519817462558d5bc7658a2de02",
+    "classification": "COMMITTED_REPLAY_HARNESS"
+  },
+  "executed_results": {
+    "strict_clean_replay_bootstrap": "PASS",
+    "loaded_module_resolved_inside_configured_clean_replay_root": true,
+    "loaded_module_sha256_matched_expected": true,
+    "health_ready": true,
+    "health_production_authorized": false,
+    "signed_assignment_projection": "PASS",
+    "wrong_expected_module_sha_rejected": true,
+    "pre_cached_shadow_core_evicted": true,
+    "repeated_server_construction_provenance_safe": true,
+    "non_loopback_plaintext_rejected": true
+  },
+  "implementation_boundary": {
+    "qualified_core_root_must_be_complete_clean_replay_tree": true,
+    "overlay_delta_alone_is_not_a_valid_python_package_root": true,
+    "expected_module_sha_is_external_configuration": true,
+    "cached_core_modules_are_evicted_before_import": true,
+    "custody_dependent_adapter_modules_are_refreshed_before_binding": true,
+    "external_signing_private_key_required": true,
+    "private_signing_material_in_release": false
+  },
+  "truth_boundary": {
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "deployed_backend_qualified": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false
+  }
+}

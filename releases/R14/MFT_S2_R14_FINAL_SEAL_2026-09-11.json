@@ -1,0 +1,43 @@
+{
+  "artifact": "MFT_S2_RESEARCH_DESCENDANT_R14_RECONSTRUCTED_2026-09-11.zip",
+  "artifact_sha256": "51ba3f03d57b59ebec76eb6cf17c27dfffa769f1507008091617ebe28890570d",
+  "artifact_size_bytes": 821070,
+  "audit_result": {
+    "static_adaptive": {"capability_acquired": 5, "mean_additional_research_calls": 33323.857142857145, "mean_net_verified_capability_value": 0.5476664285714286, "states": 7},
+    "static_local": {"capability_acquired": 7, "mean_additional_research_calls": 30284.714285714286, "mean_net_verified_capability_value": 0.8485764285714286, "states": 7},
+    "stop": {"capability_acquired": 0, "mean_additional_research_calls": 0.0, "mean_net_verified_capability_value": 0.0, "states": 7},
+    "treatment": {"capability_acquired": 7, "mean_additional_research_calls": 26970.428571428572, "mean_net_verified_capability_value": 0.8651478571428571, "states": 7}
+  },
+  "critical_stress": {
+    "initial_adaptive_target_calls": 99780,
+    "static_local_additional_calls": 67975,
+    "static_local_net_value": 0.660125,
+    "treatment_actions": ["ADAPTIVE_CASCADE:+20K", "ADAPTIVE_CASCADE:+20K", "ADAPTIVE_CASCADE:+5K"],
+    "treatment_additional_calls": 44775,
+    "treatment_net_value": 0.776125
+  },
+  "d12_identity_resolved": false,
+  "deterministic_builds": {"build_a_sha256": "51ba3f03d57b59ebec76eb6cf17c27dfffa769f1507008091617ebe28890570d", "build_b_sha256": "51ba3f03d57b59ebec76eb6cf17c27dfffa769f1507008091617ebe28890570d", "byte_identical": true},
+  "direct_r12_parent_sha256": "118fcb03aedef837e9b0da6cdd552dc4162ae1ee55ae48bc8cd05d2cde53b356",
+  "gates": {"clean_inherited_171": true, "clean_manifest_verified_before_execution": true, "clean_parent_immutability_before_execution": true, "clean_phase2_326": true, "prepackage": true, "semantic_deterministic_replay": true, "source_inherited_171": true, "source_parent_immutability": true, "source_phase2_326": true, "source_security_path_symlink": true, "zip_structural_crc": true},
+  "manifest_payload_aggregate_sha256": "7166aa00c73f39edb7eb81caa2f214701664f7d381e6e01926e1d273f15eec39",
+  "manifest_payload_file_count": 174,
+  "mft_s2_intelligence_manufacturing_mastered": false,
+  "original_partial_r14_source_recovered": false,
+  "parent_r13": {"artifact": "MFT_S2_RESEARCH_DESCENDANT_R13_2026-08-26.zip", "preexecution_byte_identity_pass": true, "sha256": "88f408b73a361fa86c006459a23666a1df8a64a6bb52348ab63b29a816262e26"},
+  "passed": true,
+  "production_authorized": false,
+  "reconstruction": true,
+  "revision": "R14",
+  "schema": "mft.s2.r14.external_final_seal.v1",
+  "semantic_campaign_sha256": "41cdb277d9ea492223ec217459b0c4ee25b17ba6690ea5614f12497af84230a8",
+  "state": "SEALED_RESEARCH_DESCENDANT_RECONSTRUCTED",
+  "supremacy_certified": false,
+  "truth_boundary": [
+    "This seal applies only to the reconstructed R14 research descendant built from exact sealed R13 bytes and the preserved pre-seal specification.",
+    "The original partial R14 source/worktree was not preserved; reconstructed source is not represented as recovered original bytes.",
+    "The seven-state audit custody was reconstructed from the preserved specification; it is not independent external holdout evidence.",
+    "Production authority, MFT-S2 mastery, and superiority/supremacy remain false.",
+    "The user-referenced D12 label remains unresolved and is not silently mapped to S2 R12 or R14."
+  ]
+}

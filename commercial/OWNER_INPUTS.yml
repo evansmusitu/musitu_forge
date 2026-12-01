@@ -1,0 +1,49 @@
+# MUSITU FORGE commercial inputs. Owner-supplied, non-secret.
+# Leave a value empty if undecided; the launch gate stays closed for anything empty.
+schema: musitu.forge.owner_commercial_inputs.v1
+status: AWAITING_OWNER
+
+legal_entity:
+  registered_name: ""
+  trading_name: "MUSITU"
+  registration_number: ""
+  tax_identifier: ""            # e.g. ZIMRA BP/TIN, printed on invoices
+  vat_registered: null          # true / false
+  registered_address: ""
+  country: "Zimbabwe"
+  governing_law_jurisdiction: ""
+
+support:
+  support_email: ""
+  support_phone: ""
+  support_hours: ""             # e.g. Mon-Fri 08:00-17:00 CAT
+  incident_contact: ""          # who is paged for a production incident
+
+billing:
+  currencies: ["USD"]           # add "ZWG" if you will invoice in ZiG
+  billing_model: ""             # per_technician_seat / per_workspace / usage / hybrid
+  free_trial_days: null
+  invoice_numbering_prefix: "MF-"
+  payment_terms_days: null      # for enterprise invoices
+  refund_policy: ""             # e.g. pro-rata within 14 days
+
+plans:                          # one entry per plan you will sell
+  - id: ""
+    name: ""
+    monthly_price: null
+    annual_price: null
+    included_technician_seats: null
+    included_evidence_uploads_per_month: null
+    included_storage_gb: null
+    overage_price_per_upload: null
+    offline_sovereign_runtime_included: null
+    support_level: ""
+
+data_policy:
+  evidence_retention_days: null # how long field evidence is kept after a workspace closes
+  account_deletion_sla_days: null
+  data_location_statement: ""   # where customer data is stored (Cloudflare / Modal regions)
+
+launch_scope:
+  include_musitu_studio: false  # Studio v0.7 stays a separate product unless set to true
+  first_customer_pilot_org: ""  # organization that will run the controlled pilot, if known

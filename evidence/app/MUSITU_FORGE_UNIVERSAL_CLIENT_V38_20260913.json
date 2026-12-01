@@ -1,0 +1,132 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v38_canonical_json_nesting_policy_frontier.v1",
+  "recorded_at": "2026-09-13T00:09:24.663244+00:00",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V37",
+    "record_commit": "a633ef2292211424f8a09541c6aa14574d40979f",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V37_20260913.json",
+    "evidence_git_blob_sha1": "e834f9763a0231c58cb28e90bf17f49bf268e677"
+  },
+  "source": {
+    "commit": "865140fa5365d1db74b0288551b5513ec4309ede",
+    "tree": "3dd1918b080b58b2e4ea404474bc18452db69b7c",
+    "parent": "a633ef2292211424f8a09541c6aa14574d40979f",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 232,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "canonical_entrypoint": {
+    "package_main": "apps/musitu_forge_custody_server/__main__.py",
+    "delegates_to": "server_main_v3.main",
+    "handler": "FaultAwareForgeMobileAuthorityHandler"
+  },
+  "confirmed_pre_fix": {
+    "exact_frontier": "V37",
+    "valid_json_depth_10000_body_bytes": 20224,
+    "base_handler_status": 500,
+    "base_handler_error": "internal_server_error",
+    "activation_calls": 0,
+    "decoder_exception_class": "RecursionError",
+    "gap": "deep valid JSON below the 32768-byte body cap could exhaust recursive decoding and surface as HTTP 500"
+  },
+  "implemented_control": {
+    "canonical_runtime_only": true,
+    "max_json_nesting_depth": 64,
+    "predecode_linear_scan": true,
+    "strings_and_escaped_quotes_excluded_from_depth_count": true,
+    "error": "request_json_nesting_too_deep",
+    "status": 400,
+    "base_http_handler_changed": false
+  },
+  "exact_source_bindings": {
+    "http_api_unchanged": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "04aa85d7cda8328320d6faf3e9abbb6f61c3cb9d",
+      "sha256": "3c930ca2e6dd169b4fea761649d94f499a33db46677814552c7b4f016c0709ea"
+    },
+    "fault_http_api": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "2a5cb911397fd3dbd0a9b70732caa4f26f68d7d8",
+      "sha256": "e3fc812c94deffc24dac6ad57d74263927bdb9a583f8b66af20cc73b2cc89bec",
+      "bytes": 7595
+    },
+    "json_nesting_policy": {
+      "path": "apps/musitu_forge_custody_server/json_nesting_policy.py",
+      "git_blob_sha1": "fd6d8fc49f5604745ec6e4722d7c8534942befcf",
+      "sha256": "a6366cd07217a56e05b64004fee3816d7ca4feb759b757ceedd5feccf89b8d73",
+      "bytes": 829
+    },
+    "regression": {
+      "path": "apps/musitu_forge_custody_server/test_fault_http_json_nesting_policy.py",
+      "git_blob_sha1": "e11652cbe12a8f6e8be2bdba80907850a0387547",
+      "sha256": "6621b42f1f867b6c9ba0d54d31a78562bde2c22f3626ddb6f8d5c999f3688f9f",
+      "bytes": 5235
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "postcommit_tests_run": 8,
+    "postcommit_tests_passed": 8,
+    "result": "PASS",
+    "modules": [
+      "test_http_query_encoding_policy",
+      "test_fault_http_json_nesting_policy"
+    ]
+  },
+  "scope_boundary": {
+    "canonical_runtime_json_nesting_policy_earned": true,
+    "noncanonical_base_handler_json_nesting_policy_earned": false,
+    "v37_query_encoding_regression_preserved": true,
+    "v34_full_75_test_backend_regression_inherited": true,
+    "v34_full_75_test_backend_regression_rerun_after_v38": false,
+    "full_current_backend_regression_after_v38_claimed": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "repository_hygiene_incident": {
+    "unintended_temporary_refs_still_present": true,
+    "refs": [
+      "tmp-do-not-use",
+      "tmp-do-not-use-2"
+    ],
+    "cleanup_status": "PENDING_CONNECTOR_CAPABILITY"
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V38 closes JSON nesting exhaustion only for the canonical package runtime selected by __main__ -> server_main_v3 -> FaultAwareForgeMobileAuthorityHandler.",
+    "The generic ForgeMobileAuthorityHandler remains outside this V38 claim and is not represented as depth-bounded.",
+    "V37 query behavior and the new canonical depth tests passed 8/8 post-commit on exact committed bytes.",
+    "No broader backend, CPython 3.12.13, Flutter/device, deployment/domain, signing/production, field/expert/evaluation, D12, or superiority claim is upgraded."
+  ]
+}

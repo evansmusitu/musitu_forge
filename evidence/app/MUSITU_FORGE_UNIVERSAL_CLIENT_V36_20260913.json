@@ -1,0 +1,124 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v36_http_parser_error_policy_frontier.v1",
+  "recorded_at": "2026-09-12T23:05:38Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V35",
+    "record_commit": "18682528b49e557f00e78feb4b507d19efaf6749",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V35_20260913.json",
+    "evidence_git_blob_sha1": "91fdd9db72734deb59632b8d120564bfc4be35fa"
+  },
+  "source": {
+    "commit": "aee05542864adff9b40b666e5a056c736179b330",
+    "tree": "77b536bf46278fcc5b04e53fa099ff616d6e7c23",
+    "parent": "4123df7f44e79bcbf22575ff889f08836525ee9f",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 228,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_pre_fix": {
+    "http09_health_route_reachable": true,
+    "malformed_request_version_stock_html_400": true,
+    "unsupported_version_stock_html_505": true,
+    "base_parser_414_431_outside_musitu_json_contract": true,
+    "gap": "BaseHTTPRequestHandler parser-level failures and HTTP/0.9 could bypass MUSITU response JSON/security-header policy"
+  },
+  "implemented_control": {
+    "base_generated_parser_errors_normalized": true,
+    "http09_rejected": true,
+    "forced_http11_error_envelope_when_request_version_empty_or_http09": true,
+    "mapped_errors": {
+      "400": "http_request_invalid",
+      "414": "request_target_too_long",
+      "431": "request_headers_too_large",
+      "505": "http_version_not_supported",
+      "501": "method_not_implemented"
+    },
+    "connection_close": true
+  },
+  "exact_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "cacdcc981a458745f39b9741161bf14a1afd3837",
+      "sha256": "c54d626450c81117fb706ff4022e7b72f031ace09e34e08aefae4bae4c219799",
+      "bytes": 27640,
+      "exact_local_reconstruction_matches_connected_github_blob": true
+    },
+    "parser_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_parser_error_policy.py",
+      "git_blob_sha1": "9fd15c694626d3acffe23fcb02082e62733cd03c",
+      "sha256": "330566a16f2c6e9ac45501a7a8213c7119d1666794b1bfb538843d77650067a7",
+      "bytes": 5401,
+      "exact_local_reconstruction_matches_connected_github_blob": true
+    },
+    "v35_json_policy": "3c78d682dd9f03dd6b2154a528aaf130a10f09d1",
+    "v35_fault_json_policy": "e780ee46728a692752665714965197a233e18007",
+    "v35_float_overflow_regression": "90b7db41ed296fd66cac9af4c5aeb08574d26402"
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "focused_tests_run": 20,
+    "focused_tests_passed": 20,
+    "result": "PASS",
+    "module_counts": {
+      "test_http_parser_error_policy": 6,
+      "test_http_json_policy": 5,
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_http_json_float_overflow": 3
+    },
+    "verified": {
+      "http09_json_505": true,
+      "malformed_version_json_400": true,
+      "unsupported_version_json_505": true,
+      "request_target_too_long_json_414": true,
+      "oversize_header_line_json_431": true,
+      "too_many_headers_json_431": true,
+      "v35_json_controls_preserved": true
+    }
+  },
+  "scope_boundary": {
+    "v34_full_current_75_test_backend_regression_inherited": true,
+    "v34_full_current_75_test_backend_regression_rerun_after_v36": false,
+    "full_current_backend_regression_after_v36_claimed": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V36 closes only the confirmed HTTP parser/error-contract gap and rejects HTTP/0.9 before routing.",
+    "Exact committed V36 source and exact parser regression were replayed locally with V35 JSON policy suites for 20/20 PASS.",
+    "V34 75/75 remains inherited and was not rerun after V36.",
+    "No deployment, CPython 3.12 full-product, Flutter/device, production-signing/authorization, field/evaluator, commercial-sealing, D12, or superiority claim is upgraded."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "date": "2026-09-11",
+  "focused_tests": {
+    "errors": 0,
+    "failed": 0,
+    "log_sha256": "2c6a4b55219e99403436febe0a6c0292b6d106428677920e43ca52afc1104b90",
+    "passed": 108
+  },
+  "implemented": {
+    "F-02": "undeclared Python module execution surfaces removed; no-hidden-surface audit strengthened",
+    "F-03": "complete audit export beyond interactive 1000-record window",
+    "F-04": "Bearer JSON redirect/origin/target/response-size hardening",
+    "F-05_gate": "detached Ed25519 publisher signature verifier requiring external trust store; external production signature still pending",
+    "F-06": "owner-only state/outbox permissions, atomic private writes, symlink rejection",
+    "FORGE_manual_knowledge": "rights-gated equipment-specific page/source-hash citation-native retrieval",
+    "FORGE_manual_pdf": "bounded strict PDF text extraction, active-content rejection, source SHA binding, explicit OCR_REQUIRED pages, no OCR hallucination",
+    "R14": "bounded sequential research allocator with sunk-progress preservation"
+  },
+  "manual_pdf": {
+    "active_attachment_constructs_fail_closed": ["/AA", "/EmbeddedFiles", "/JavaScript", "/JS", "/Launch", "/OpenAction", "/RichMedia", "/SubmitForm"],
+    "blank_or_image_only_page_state": "OCR_REQUIRED",
+    "current_test_host_parser": "pypdf 5.9.0 (development logic test only, not admitted)",
+    "encrypted_pdf_admitted": false,
+    "max_pages_default": 800,
+    "max_pdf_bytes_default": 67108864,
+    "ocr_performed": false,
+    "production_parser_target": {
+      "blake2b_256": "c7a5d5922a078c9a612327681d4793404f82998f4d66213add6fdc0659245856",
+      "bytes_acquired": false,
+      "filename": "pypdf-6.18.0-py3-none-any.whl",
+      "name": "pypdf",
+      "pypi_trusted_publishing": true,
+      "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+      "source_commit": "18e4c226a4c2dd7f187854015f52e87350f84161",
+      "target_cpython312_qualified": false,
+      "version": "6.18.0"
+    },
+    "real_manufacturer_pdf_bytes_ingested": false,
+    "stale_pypdf_5_9_vendored_into_candidate": false,
+    "symlink_source_admitted": false,
+    "tests_passed": 11
+  },
+  "open": {
+    "D12_identity": "unresolved",
+    "F-01": "cryptography 50.0.1 exact wheel acquisition, CPython 3.12 qualification, vendoring and regenerated lock/SBOM/manifests",
+    "F-05_external_act": "externally controlled MUSITU publisher production signature/public trust key admission",
+    "FIELD_EVIDENCE": "real technician/site/equipment fault-repair campaigns remain incomplete",
+    "OCR": "image-only/scanned manual OCR and diagram understanding remain unimplemented",
+    "PYPDF_6_18": "exact current pypdf 6.18.0 wheel acquisition and CPython 3.12 qualification before PDF ingestion can be production-enabled",
+    "REAL_MANUAL_CORPUS": "no real manufacturer manual PDF bytes have yet been admitted to the corpus",
+    "clean_cpython312": "complete clean target-runtime descendant qualification"
+  },
+  "overlay": {
+    "bytes": 53652,
+    "clean_overlay_manifest_verification": true,
+    "clean_overlay_replay_tests": {"errors": 0, "failed": 0, "log_sha256": "1b219a1b8edc49994ed6a49d547fca7b82e5e2b5c06b5267af75f7aa74c689f9", "passed": 108},
+    "deleted_paths": 4,
+    "deterministic_second_build_byte_identical": true,
+    "filename": "MFT_D10_COMMERCIAL_HARDENING_V3_OVERLAY_2026-09-11.zip",
+    "payload_files": 19,
+    "sha256": "5abc6aa6847349c1310efb33eca301304dea96bd5ad23856072645bd6635aa54"
+  },
+  "patch": {"bytes": 146316, "filename": "MFT_D10_COMMERCIAL_HARDENING_V3.patch", "sha256": "0b4c0c1850ecfd437a9dc3f7cbf04b2f040b885cbc0f1154ed18f2758b31bb32"},
+  "schema": "musitu.foundry_forge.d10_commercial_hardening.focused_evidence.v3",
+  "security": {"new_source_manifest_secret_scan": "PASS", "python_compile_changed_core_modules": "PASS"},
+  "truth_boundary": {"d12_resolved": false, "external_publisher_signature_present": false, "field_evidence_complete": false, "production_authorized": false, "superiority_certified": false, "target_cpython312_fully_qualified": false}
+}

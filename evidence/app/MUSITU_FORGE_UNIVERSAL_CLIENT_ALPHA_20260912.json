@@ -1,0 +1,79 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_alpha.v1",
+  "recorded_at": "2026-09-12T06:49:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "source_commit_before_authority_record": "bf28ec1edea47932b578b93db5136476015eebfb",
+  "v9_deterministic_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+  "v9_field_protocol": {
+    "protocol_id": "forge1-energy-field-pilot",
+    "version": "1",
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "minimum_fault_duration_seconds": 10,
+    "minimum_post_repair_verification_seconds": 30
+  },
+  "targets": [
+    "android",
+    "ios_ipados",
+    "web_pwa",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "implemented": {
+    "responsive_phone_tablet_desktop_shell": true,
+    "v9_assignment_structural_validation": true,
+    "capture_locked_without_assignment": true,
+    "exact_protocol_digest_enforced": true,
+    "guided_v9_capture_requirements": true,
+    "camera_photo_capture_android_ios_web": true,
+    "camera_video_capture_android_ios_web": true,
+    "native_media_import_all_targets": true,
+    "fault_video_minimum_duration_ui": true,
+    "post_repair_verification_minimum_duration_ui": true,
+    "qualified_technician_gate": true,
+    "deenergized_terminal_capture_gate": true,
+    "asset_sha256_binding": true,
+    "local_envelope_sha256_binding": true,
+    "local_unsealed_queue": true,
+    "cross_platform_bootstrap_hardening": true,
+    "multi_os_ci_matrix_defined": true
+  },
+  "not_yet_implemented_or_earned": {
+    "authenticated_server_assignment_retrieval": true,
+    "authenticated_server_custody_upload": true,
+    "server_signed_custody_receipt": true,
+    "encrypted_persistent_offline_payload_store": true,
+    "crash_safe_resumable_transfer": true,
+    "privacy_redaction_pipeline": true,
+    "qualified_video_frame_derivation": true,
+    "signed_internal_device_artifacts": true,
+    "production_store_signing": true,
+    "production_publisher_signing": true
+  },
+  "ci_evidence": {
+    "workflow": ".github/workflows/universal-forge-client-ci.yml",
+    "latest_completed_observed_run_id": 34679051927,
+    "latest_completed_observed_head_sha": "f457b808739ae8056cbd6b4d2d38caea1919632c",
+    "latest_completed_observed_conclusion": "failure",
+    "latest_completed_observed_jobs_executed_steps": 0,
+    "classification": "PRIVATE_REPOSITORY_PRE_RUNNER_ASSIGNMENT_BLOCKER",
+    "compile_failure_claimed": false,
+    "current_source_head_run_id": 34679084554,
+    "current_source_head_run_state_at_record_time": "queued"
+  },
+  "truth_boundary": {
+    "universal_application_build_started": true,
+    "source_targets_all_six_platform_families": true,
+    "v9_domain_contract_bound": true,
+    "client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "field_evidence_admission_enabled": false,
+    "backend_custody_transport_qualified": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "store_release_ready": false,
+    "superiority_certified": false
+  }
+}

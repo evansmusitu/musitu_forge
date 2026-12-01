@@ -1,0 +1,164 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v33_get_query_allowlist_frontier.v1",
+  "recorded_at": "2026-09-12T22:26:50Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V32",
+    "record_commit": "2386138c9e30f6a73556e4f28953a99d08eff9cd",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V32_20260913.json",
+    "evidence_git_blob_sha1": "38fb2f17ec87fd42146fd5fe392f25a97be2b5c8"
+  },
+  "source": {
+    "commit": "81b9d46531e2c6b54439f6afd574eff6d4b5bef8",
+    "tree": "c67208528bc631427acf5c023314bc763353d8af",
+    "parent": "2386138c9e30f6a73556e4f28953a99d08eff9cd",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 217,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "newer_live_descendant_adopted": true,
+    "adoption_basis": "direct V32 descendant; exact committed source and regression blob identities matched the locally tested candidate bytes before evidence recording"
+  },
+  "confirmed_pre_fix": {
+    "health_request": "GET /v1/health?shadow=true",
+    "health_status": 200,
+    "authenticated_assignments_request": "GET /v1/field/assignments?technician_id=tech-1&shadow=true",
+    "authenticated_assignments_status": 200,
+    "assignments_projection_reached": true,
+    "assignments_projection_call_count": 1,
+    "finding": "GET routes could silently ignore unsupported query material, including health and authenticated read routes"
+  },
+  "implemented_control": {
+    "surface": "ForgeMobileAuthorityHandler.do_GET",
+    "health_policy": "health rejects any query delimiter, including an empty query delimiter",
+    "unknown_query_error": "query_parameter_not_allowed",
+    "route_query_allowlists": {
+      "/v1/field/authority-status": [
+        "technician_id",
+        "assignment_id"
+      ],
+      "/v1/field/assignments": [
+        "technician_id"
+      ],
+      "/v1/field/review-status": [
+        "technician_id",
+        "episode_id"
+      ],
+      "/v1/custody/uploads/{upload_id}": [
+        "technician_id"
+      ]
+    },
+    "documented_query_semantics_preserved": true,
+    "state_change_query_policy_preserved": true,
+    "request_target_canonicalization_preserved": true,
+    "json_policy_preserved": true
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "17abd343b4100bda2f72efd4eb5fcdea833e9188",
+      "sha256": "c4eb19d50bba70ecaa3fb825da888ca0b619498e79cd856ef5aa36e1160ea945",
+      "bytes": 24104,
+      "exact_local_candidate_blob_match": true,
+      "exact_connected_github_blob_match": true
+    },
+    "get_query_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_get_query_policy.py",
+      "git_blob_sha1": "bb2087864e90b4e6001eedf4f9bb6194592eac86",
+      "sha256": "ecf449934195c82c0749b88261e787bf01d6ec174bd4732a3f2cb35ad51287ba",
+      "bytes": 4963,
+      "exact_local_candidate_blob_match": true,
+      "exact_connected_github_blob_match": true
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "temporary_filesystem": "/dev/shm",
+    "focused_precommit_tests_run": 21,
+    "focused_precommit_tests_passed": 21,
+    "post_live_adoption_tests_run": 70,
+    "post_live_adoption_tests_passed": 70,
+    "post_live_adoption_module_process_failures": 0,
+    "result": "PASS",
+    "post_live_adoption_module_counts": {
+      "test_session_revocation": 5,
+      "test_http_server_resource_bounds": 3,
+      "test_http_error_connection_policy": 3,
+      "test_v3_health_contract": 7,
+      "test_http_request_framing": 6,
+      "test_http_security_header_cardinality": 5,
+      "test_http_query_cardinality": 5,
+      "test_http_authority_form": 6,
+      "test_http_target_canonicalization": 4,
+      "test_http_expectation_policy": 3,
+      "test_http_query_resource_bounds": 3,
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_http_json_policy": 5,
+      "test_http_state_change_query_policy": 4,
+      "test_http_get_query_policy": 5
+    }
+  },
+  "environment_note": {
+    "overlay_filesystem_fsync_eio_from_v30_environment_remains_known": true,
+    "authoritative_replay_method": "15 backend regression modules executed as isolated fresh Python processes in one parallel harness with TMPDIR=/dev/shm and per-process timeout",
+    "all_module_process_exit_codes_zero": true,
+    "authoritative_parallel_harness_total": 70,
+    "authoritative_parallel_harness_bad_modules": 0,
+    "source_or_test_bytes_changed_for_replay": false
+  },
+  "scope_boundary": {
+    "get_query_allowlist_policy_earned": true,
+    "health_query_material_rejected": true,
+    "health_empty_query_delimiter_rejected": true,
+    "unsupported_get_query_keys_rejected": true,
+    "documented_get_query_keys_preserved": true,
+    "state_change_query_policy_earned": true,
+    "base_handler_json_duplicate_key_policy_earned": true,
+    "base_handler_json_numeric_policy_earned": true,
+    "canonical_runtime_json_duplicate_key_policy_preserved": true,
+    "canonical_runtime_json_numeric_policy_preserved": true,
+    "full_current_70_test_backend_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V33 closes the confirmed ambiguity where GET endpoints could silently ignore unsupported query material.",
+    "Health now rejects any query delimiter; query-bearing GET routes enforce endpoint-specific key allowlists while preserving documented query semantics.",
+    "A newer live source commit appeared during the mandatory pre-write check; it was adopted only after verifying it was a direct descendant and both changed blobs exactly matched the 70/70-tested candidate bytes.",
+    "The current backend suite passed 70/70 with zero bad modules against those exact committed bytes.",
+    "This does not constitute target CPython 3.12.13 full-product qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

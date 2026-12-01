@@ -1,0 +1,147 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v32_state_change_query_policy_frontier.v1",
+  "recorded_at": "2026-09-12T22:13:49Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V31",
+    "record_commit": "b330b67993f0023164ac64fb8c2b683812cfae84",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V31_20260912.json",
+    "evidence_git_blob_sha1": "a57e83fd27cef6059ef210a65283dbe5bbe84600"
+  },
+  "source": {
+    "commit": "5c506529dca3b5a04a175de9f5a221d402f8944c",
+    "tree": "94568e80ba9fead243423694adb93fedf1edea9c",
+    "parent": "b330b67993f0023164ac64fb8c2b683812cfae84",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 215,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_pre_fix": {
+    "request": "POST /v1/device/session?shadow=true",
+    "status": 201,
+    "activation_side_effect_occurred": true,
+    "activate_call_count": 1,
+    "finding": "state-changing route ignored attacker-controlled query material while routing on the parsed path"
+  },
+  "implemented_control": {
+    "surface": "ForgeMobileAuthorityHandler.parse_request",
+    "methods": [
+      "POST",
+      "PUT"
+    ],
+    "policy": "reject any request target containing a query delimiter before endpoint handling, authentication side effects, or mutation",
+    "error": "request_query_not_allowed",
+    "empty_query_delimiter_rejected": true,
+    "get_query_semantics_preserved": true,
+    "path_and_target_canonicalization_preserved": true,
+    "json_policy_preserved": true
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "191cbdd055fedf0d1fb77d1e3ec82df97da697c4",
+      "sha256": "db1a04d659819a402144e4aa165e10e1e5b728b1db40f00cc892de62f1a07d6c",
+      "bytes": 23277,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    },
+    "state_change_query_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_state_change_query_policy.py",
+      "git_blob_sha1": "b7a860cb38bf1229557d86d14a4cb0c4aaeb8566",
+      "sha256": "65bf936376dea9a1338dc57e4bfe434f7b03d3c12b67cf0a6d7ee694911574df",
+      "bytes": 5827,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "temporary_filesystem": "/dev/shm",
+    "focused_precommit_tests_run": 13,
+    "focused_precommit_tests_passed": 13,
+    "postcommit_tests_run": 65,
+    "postcommit_tests_passed": 65,
+    "postcommit_module_process_failures": 0,
+    "result": "PASS",
+    "postcommit_module_counts": {
+      "test_session_revocation": 5,
+      "test_http_server_resource_bounds": 3,
+      "test_http_error_connection_policy": 3,
+      "test_v3_health_contract": 7,
+      "test_http_request_framing": 6,
+      "test_http_security_header_cardinality": 5,
+      "test_http_query_cardinality": 5,
+      "test_http_authority_form": 6,
+      "test_http_target_canonicalization": 4,
+      "test_http_expectation_policy": 3,
+      "test_http_query_resource_bounds": 3,
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_http_json_policy": 5,
+      "test_http_state_change_query_policy": 4
+    }
+  },
+  "environment_note": {
+    "overlay_filesystem_fsync_eio_from_v30_environment_remains_known": true,
+    "authoritative_postcommit_replay_method": "all 14 backend regression modules executed as isolated fresh Python processes in one parallel harness with TMPDIR=/dev/shm and per-process timeout",
+    "all_module_process_exit_codes_zero": true,
+    "authoritative_parallel_harness_total": 65,
+    "authoritative_parallel_harness_bad_modules": 0,
+    "source_or_test_bytes_changed_for_replay": false,
+    "earlier_sequential_wrapper_timeout_was_execution_surface_only": true
+  },
+  "scope_boundary": {
+    "state_change_query_policy_earned": true,
+    "post_query_rejected_before_mutation": true,
+    "put_query_rejected_before_mutation": true,
+    "empty_state_change_query_delimiter_rejected": true,
+    "get_query_semantics_preserved": true,
+    "base_handler_json_duplicate_key_policy_earned": true,
+    "base_handler_json_numeric_policy_earned": true,
+    "canonical_runtime_json_duplicate_key_policy_preserved": true,
+    "canonical_runtime_json_numeric_policy_preserved": true,
+    "full_current_65_test_backend_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V32 closes the confirmed ambiguity where POST/PUT routes could silently ignore query material while routing on urlsplit(...).path.",
+    "POST and PUT now reject any query delimiter in parse_request before endpoint handling; the dedicated regression proves activation and upload mutation are not reached.",
+    "GET query semantics remain available and the prior request-target, framing, header-cardinality, query-resource, JSON, and session-revocation backend regressions remain green.",
+    "The exact committed source and dedicated regression blobs were verified against connected GitHub and the current backend suite passed 65/65 with zero bad modules.",
+    "This does not constitute target CPython 3.12.13 full-product qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

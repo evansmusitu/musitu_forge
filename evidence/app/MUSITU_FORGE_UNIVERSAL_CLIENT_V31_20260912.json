@@ -1,0 +1,137 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v31_base_http_json_policy_frontier.v1",
+  "recorded_at": "2026-09-12T21:51:09Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V30",
+    "record_commit": "ba3e1a2d9b31915fc5a0fb3ebb1571ef12478490",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V30_20260912.json",
+    "evidence_git_blob_sha1": "1ea469408d6960fcd21ee03dca8dca6420b76e68"
+  },
+  "source": {
+    "commit": "e508deb39b1d7df49999d96b532f0056851a81b3",
+    "tree": "f791189b47c9c364a04049493ce45c54a103710e",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 213,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_pre_fix": {
+    "base_handler_duplicate_device_label_status": 201,
+    "base_handler_duplicate_device_label_selected_value": "second",
+    "base_handler_duplicate_device_label_reached_activation": true,
+    "base_handler_nan_status": 201,
+    "base_handler_nan_selected_value": "nan",
+    "base_handler_nan_reached_activation": true,
+    "scope": "ForgeMobileAuthorityHandler as constructed by server_main.py and inherited by server_main_v2.py before server_main_v3 replaces RequestHandlerClass"
+  },
+  "implemented_control": {
+    "surface": "ForgeMobileAuthorityHandler._read_json",
+    "duplicate_detection": "json.loads object_pairs_hook rejects repeated member names at every object nesting level",
+    "duplicate_key_error": "request_json_duplicate_key",
+    "reject_nonfinite": ["NaN", "Infinity", "-Infinity"],
+    "nonfinite_error": "request_json_nonfinite_number",
+    "normalize_numeric_parser_value_error": "request_json_invalid",
+    "canonical_json_behavior_preserved": true,
+    "canonical_fault_aware_runtime_policy_preserved": true
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "ff30755a925193ecd9acc7b89467d73e547fe472",
+      "sha256": "8c8868a147ac3e287c96b32b1f0c9c447811aca753e6db97ada208b37766b1bf",
+      "bytes": 22908,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    },
+    "base_json_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_json_policy.py",
+      "git_blob_sha1": "3c78d682dd9f03dd6b2154a528aaf130a10f09d1",
+      "sha256": "9d3db9623c6e35d41c7e1e3016e68076e8a4f1930cf3794bcb793e27ed69b757",
+      "bytes": 5447,
+      "exact_local_blob_match_before_commit": true,
+      "exact_connected_github_blob_match_after_commit": true
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "temporary_filesystem": "/dev/shm",
+    "focused_precommit_tests_run": 17,
+    "focused_precommit_tests_passed": 17,
+    "postcommit_tests_run": 61,
+    "postcommit_tests_passed": 61,
+    "postcommit_module_process_failures": 0,
+    "result": "PASS",
+    "postcommit_module_counts": {
+      "test_session_revocation": 5,
+      "test_http_server_resource_bounds": 3,
+      "test_http_error_connection_policy": 3,
+      "test_v3_health_contract": 7,
+      "test_http_request_framing": 6,
+      "test_http_security_header_cardinality": 5,
+      "test_http_query_cardinality": 5,
+      "test_http_authority_form": 6,
+      "test_http_target_canonicalization": 4,
+      "test_http_expectation_policy": 3,
+      "test_http_query_resource_bounds": 3,
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_http_json_policy": 5
+    }
+  },
+  "environment_note": {
+    "overlay_filesystem_fsync_eio_from_v30_environment_remains": true,
+    "combined_61_test_command_reached_unittest_OK_but_container_execution_surface_did_not_return_after_interpreter_teardown": true,
+    "surviving_python_threads_after_combined_assertions": ["MainThread"],
+    "authoritative_postcommit_replay_method": "each of the 13 modules executed in a fresh process with TMPDIR=/dev/shm and explicit timeout guard",
+    "all_module_process_exit_codes_zero": true,
+    "source_or_test_bytes_changed_for_replay": false
+  },
+  "scope_boundary": {
+    "base_handler_json_duplicate_key_policy_earned": true,
+    "base_handler_json_numeric_policy_earned": true,
+    "canonical_runtime_json_duplicate_key_policy_preserved": true,
+    "canonical_runtime_json_numeric_policy_preserved": true,
+    "full_current_61_test_backend_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V31 closes the confirmed duplicate-member and non-finite-number ambiguity on the base ForgeMobileAuthorityHandler used by alternate server_main/server_main_v2 construction paths.",
+    "The source change mirrors the already-earned V28/V29 canonical runtime JSON policy instead of weakening or bypassing it.",
+    "The exact committed source and dedicated regression blobs were verified against connected GitHub and the current backend suite passed 61/61 in fresh processes with zero module failures.",
+    "This does not constitute target CPython 3.12.13 full-product qualification, Flutter/private-client compilation, device-matrix qualification, backend deployment, FORGE domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

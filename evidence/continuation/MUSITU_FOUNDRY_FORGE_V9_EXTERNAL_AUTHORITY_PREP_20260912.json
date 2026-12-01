@@ -1,0 +1,73 @@
+{
+  "schema": "musitu.foundry_forge.v9.external_authority_prep_custody.v1",
+  "observed_at": "2026-09-12",
+  "working_branch": "integration/d10-r14-research-intelligence-20260911",
+  "parent_verified_head": "9890b4b448120008e144eeb40f1e365862daada3",
+  "qualified_v9": {
+    "overlay_filename": "MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip",
+    "overlay_size_bytes": 367874486,
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_dependency_stack_qualified": true
+  },
+  "external_authority_prep": {
+    "package_filename": "MUSITU_FOUNDRY_FORGE_V9_EXTERNAL_AUTHORITY_PREP_20260912.zip",
+    "package_size_bytes": 10921,
+    "package_sha256": "03d23a685cf3911324ff2fa75f4a3a0247ca3801551feee0efb54f9a3dc46836",
+    "package_manifest_sha256": "cc93b76635625d5d7818f9b012dbb001e9a44b89b412221ba19bb4fbeb01d4d5",
+    "signing_request_sha256": "f6e4cb921cd25284d8a314fe5f4114008a1625cb746cc2277b9c451f80fb5d75",
+    "signing_payload_sha256": "7dc20150a23d0daa1b02a625694a5630ac904b5e7ca5d7fbb74fb4cf2a9e8b83",
+    "external_evidence_requirements_sha256": "5c73841ed3b2fe27dcdd3a7b13e0a7324cb92a58f667e1dbb8f933d1509860b3",
+    "submission_validator_sha256": "51721674670f18669aec07c8a7da0e0b51bf48b8cce5f52215719ef785da6451",
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "deterministic_regeneration": true,
+    "validator_self_test": "PASS",
+    "private_signing_material_included": false
+  },
+  "drive_custody": {
+    "folder": "MUSITU_FOUNDRY_FORGE_HANDOFFS/CURRENT_20260912_V9_AUTHORITY",
+    "package_file_id": "external-gdrive:file:1-fFK9Ypmi6l-doEJ1H1nXdSr4VRBtRVt",
+    "checksum_file_id": "external-gdrive:file:1LtFUyze3NkX3U5C88yutQbkkIQPAJgEJ",
+    "signing_request_file_id": "external-gdrive:file:1VpN7gnBllhL6trZwiqS86K_-6wJYAWfP",
+    "signing_payload_file_id": "external-gdrive:file:1VYkWdrxsghckBe32iexgwMrq_qeQhOv2",
+    "requirements_file_id": "external-gdrive:file:1ZKFTK9hvETs-oiC-yHdHKWUgg9FWF0p_",
+    "validator_file_id": "external-gdrive:file:1pPHjpqxmrRXXhbRUPc1FQk2CGsZ7IdVM",
+    "manifest_file_id": "external-gdrive:file:1teN6z5bv35l3Umgntu6Vk-QiU6Cr-2aK",
+    "round_trip_byte_identical": true
+  },
+  "field_gate_targets": {
+    "enrolled_partner_organizations": 4,
+    "enrolled_technicians": 8,
+    "independent_sites": 20,
+    "manufacturers": 5,
+    "real_temporal_sequences": 30,
+    "verified_fault_episodes": 30,
+    "expert_verified_assets": 200,
+    "strict_holdout_assets": 150,
+    "calibration_assets": 60,
+    "locked_fault_episodes": 10,
+    "locked_temporal_sequences": 10,
+    "locked_sites": 5,
+    "locked_manufacturers": 2
+  },
+  "outreach_state": {
+    "global_solar": "FOLLOW_UP_SENT_AWAITING_EXPLICIT_PARTICIPATION_AND_SIGNED_RIGHTS",
+    "green_solar_academy": "FOLLOW_UP_SENT_AWAITING_REVIEWER_NOMINATION_AND_CREDENTIAL_EVIDENCE",
+    "outreach_counts_as_enrollment": false
+  },
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false,
+    "draft_agreement_is_permission": false,
+    "scheduled_meeting_is_attendance": false,
+    "templates_are_evidence": false,
+    "creates_external_evidence": false
+  }
+}

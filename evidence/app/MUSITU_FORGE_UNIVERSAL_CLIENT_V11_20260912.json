@@ -1,0 +1,166 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v11_live_field_episode_workflow_frontier.v1",
+  "recorded_at": "2026-09-12T15:30:07Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "1e3db7d4881a7a10469a0b958389dc801aabb2d4",
+  "source_tree_before_evidence_record": "fe9d3731cf834fd0b53e20a50d874981a25858a8",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 135,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "source_bindings": {
+    "field_episode_api": {
+      "path": "apps/musitu_forge_client/lib/network/field_episode_api.dart",
+      "git_blob_sha1": "bd34f28a77ffe583a37cb152637222c9cb978b0f",
+      "introduced_commit": "4f8ebb8a865edf56d87201e6897505f3e5397c23"
+    },
+    "field_episode_panel": {
+      "path": "apps/musitu_forge_client/lib/field_episode_panel.dart",
+      "git_blob_sha1": "205c4044d2cb4ba2fc10380a09c537ddc02b1f3e",
+      "introduced_commit": "dd3d6567285973aa3efe0ae1d9e7668492aa9530"
+    },
+    "live_v3_entrypoint": {
+      "path": "apps/musitu_forge_client/lib/runtime_app_v3.dart",
+      "git_blob_sha1": "edec253f1d2ebe85a121aabbf8c316e5c6237779",
+      "updated_commit": "85dd26c40c69753ed6787cd9fad1a34dfa4c695f"
+    },
+    "field_episode_contract_tests": {
+      "path": "apps/musitu_forge_client/test/field_episode_api_test.dart",
+      "git_blob_sha1": "9d7492ad34504c93b6248c0ee7bd6ebf57356644",
+      "introduced_commit": "438c24f61e0b01e3d7cb18437f87d0828cc9f1c6"
+    },
+    "field_episode_contract_doc_commit": "02b0636b46591110c6dc3ee83256c41935e6878b",
+    "readme_truth_boundary_commit": "1e3db7d4881a7a10469a0b958389dc801aabb2d4"
+  },
+  "live_client_workflow": {
+    "implemented": true,
+    "live_v3_entrypoint_exposes_field_episode_workflow": true,
+    "repaired_v2_capture_shell_reused_without_capture_fork": true,
+    "fresh_signed_online_authority_required_before_dataset_admission": true,
+    "fresh_signed_online_authority_required_before_fault_ledger_write": true,
+    "offline_assignment_snapshot_is_not_write_authority": true,
+    "only_local_server_sealed_evidence_is_selectable_for_admission": true,
+    "local_signed_custody_receipt_presence_required_before_admission": true,
+    "episode_evidence_selection_is_explicit": true,
+    "automatic_cross_episode_evidence_merge": false,
+    "mandatory_v9_requirement_precheck_present": true,
+    "server_remains_authoritative_for_v9_audit": true
+  },
+  "signed_dataset_admission_client_contract": {
+    "receipt_authority_ed25519_verification_required": true,
+    "accepted_image_schema": "musitu.forge.field_dataset_admission.v1",
+    "accepted_derived_video_schema": "musitu.forge.derived_field_dataset_admission.v1",
+    "required_split": "external_probe",
+    "training_admitted_must_be_false": true,
+    "evaluation_permission_must_be_true": true,
+    "raw_video_admitted_must_be_false_for_video": true,
+    "derived_frame_ids_and_count_bound": true,
+    "canonical_admission_sha256_verified": true
+  },
+  "signed_fault_episode_client_contract": {
+    "receipt_authority_ed25519_verification_required": true,
+    "request_schema": "musitu.forge.fault_episode_submission.v1",
+    "result_schema": "musitu.forge.fault_episode_submission_result.v1",
+    "caller_supplied_verification_duration_present": false,
+    "server_derived_verification_duration_required": true,
+    "allowed_outcomes": [
+      "resolved",
+      "not_resolved",
+      "escalated"
+    ],
+    "resolved_with_recurrence_rejected_client_side": true,
+    "append_only_expected_prior_revision_required": true,
+    "external_expert_consensus_claim_must_be_false": true,
+    "real_external_evaluation_receipt_claim_must_be_false": true
+  },
+  "static_source_audit": {
+    "result": "NO_CONFIRMED_DART_API_DEFECT_FOUND",
+    "future_void_microtask_constructor_valid": true,
+    "dropdown_button_form_field_initial_value_supported_by_current_flutter_api": true,
+    "note": "This is source/API compatibility inspection only and is not a Flutter analyzer, test, compile or device-build result."
+  },
+  "private_client_ci": {
+    "latest_run_id": 34702276623,
+    "head_sha": "1e3db7d4881a7a10469a0b958389dc801aabb2d4",
+    "conclusion": "failure",
+    "jobs": [
+      "web-android-analysis",
+      "linux-desktop",
+      "apple",
+      "windows-desktop"
+    ],
+    "all_jobs_have_zero_executable_steps": true,
+    "failure_classification": "pre-runner-assignment infrastructure failure",
+    "field_episode_tests_authored": true,
+    "field_episode_tests_executed": false,
+    "field_episode_client_compiled": false,
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "local_environment": {
+    "python": "3.13.5",
+    "glibc": "2.41",
+    "flutter_available": false,
+    "dart_available": false,
+    "exact_cpython312_glibc239_video_target_qualification_available_here": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "protected_refs_modified": false
+  },
+  "inherited_v10_local_mechanics": {
+    "local_source_binary_pinned_video_derivation_regression_passed": true,
+    "local_derived_video_upload_sealing_regression_passed": true,
+    "local_derived_video_frame_dataset_admission_regression_passed": true,
+    "local_synthetic_full_v9_capture_audit_passed": true,
+    "local_synthetic_fault_episode_submission_regression_passed": true,
+    "fixtures_are_synthetic": true,
+    "qualification_source": "MUSITU_FORGE_UNIVERSAL_CLIENT_V10_20260912.json"
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "client_field_episode_workflow_implemented": true,
+    "client_field_episode_contract_tests_authored": true,
+    "client_field_episode_contract_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V11 adds a live client workflow around previously implemented V10 backend mechanics; it does not convert synthetic regression fixtures into real field evidence.",
+    "The client refuses training admission, raw-video dataset admission and external expert/evaluation claim laundering, but its new Dart source remains uncompiled because the private Actions jobs still fail before runner steps.",
+    "The locally exercised video runtime remains outside the qualified_video_derivation_runtime_available claim until exact target-runtime and deployment qualification are earned.",
+    "No production signing keys, partner or technician enrollment, expert credentials, external evaluation receipt, production authorization, commercial sealing, D12 identity or superiority certification were created or inferred."
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "musitu.foundry_forge.v9_product_ocr_target_runtime_qualification_evidence.v1",
+  "recorded_utc": "2026-09-11T17:33:00Z",
+  "authority": {
+    "product_parent": "D10 commercial hardening V8 authoritative worktree",
+    "authoritative_v8_patch_sha256": "f4494b346815b0c69154eebee4397011fe81f9c545759120af9109f344fa4ba5",
+    "v9_scope": "dependency qualification descendant; V8 is not mutated",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "v8_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251"
+  },
+  "target_runtime": {
+    "python": "3.12.13",
+    "implementation": "CPython",
+    "os": "Linux",
+    "machine": "x86_64",
+    "glibc": "2.39",
+    "required_glibc_minimum": "2.34"
+  },
+  "python_dependency_qualification": {
+    "workflow_run_id": 34619641679,
+    "artifact_id": 10271702106,
+    "artifact_sha256": "89a02fdee6c2b05e55f04e1acc4b89659c4ebca44ae827a387af049ede3ad4f8",
+    "cryptography": {
+      "version": "50.0.1",
+      "wheel_sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239",
+      "embedded_openssl": "4.0.2",
+      "ed25519_sign_verify": "PASS"
+    },
+    "pypdf": {
+      "version": "6.18.0",
+      "wheel_sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+      "read_write_smoke": "PASS"
+    },
+    "pypdfium2": {
+      "version": "5.13.0",
+      "wheel_sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+      "render_smoke": "PASS"
+    },
+    "transitive_closure": {
+      "cffi": "2.1.1",
+      "pycparser": "3.0"
+    },
+    "status": "PASS"
+  },
+  "native_ocr_dependency": {
+    "producer_run_id": 34624062699,
+    "artifact_id": 10273751092,
+    "artifact_sha256": "d981762ce2055012f6784d7c9fcaed88601234901c2f84a61d225862a81fab17",
+    "runtime_tar_sha256": "f8e1aa0d4b7b68ca2ec0e3517ffdef160ad4f7e3ed9b44211d38492ba38f83f8",
+    "tesseract_version": "5.5.3",
+    "tesseract_source_commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "tesseract_tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+    "tesseract_binary_sha256": "8d20fd20945b9080b6c797d08e64b9e0437e16d21f47714a840a4d514d08276c",
+    "eng_tessdata_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "eng_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "bundled_non_glibc_shared_library_closure": "PASS",
+    "independent_verification": {
+      "run_id": 34626979390,
+      "artifact_id": 10274810571,
+      "artifact_sha256": "1acc8e943d0cadda0bbfcd9360595a7025aa02648ea2f29bb7c8c6a63af41e72",
+      "relocated_runtime_version": "5.5.3",
+      "relocated_dependency_closure": "PASS",
+      "second_runner_ocr_probe": "PASS",
+      "second_runner_ocr_text": "MUSITU FORGE OCR QUALIFICATION PROBE",
+      "second_runner_mean_confidence": 95.2437546
+    },
+    "status": "PASS"
+  },
+  "product_path_qualification": {
+    "runner_repository": "evansmusitu/aurora.com",
+    "isolated_branch": "foundry-forge-qualification-20260911",
+    "source_extraction_commit": "35d59ace520df27e43b7ba5c17e182fc5f3e99f6",
+    "workflow_commit": "d5535b7d4b52de4cbdd6b1ec175a078194fdcd80",
+    "workflow_run_id": 34627808073,
+    "job_id": 103357043254,
+    "artifact_id": 10274891804,
+    "artifact_sha256": "70e2299523e6e3530e84a97381b0e5e6d9033e82f823a6f7ed9356e42e4a9507",
+    "qualification_source_sha256": "69b94a7895d6b83eda6f6c498b4bf9277c83cfc012660eaed9c5eb2ba69ab040",
+    "authoritative_origin": "MFT_D10_COMMERCIAL_HARDENING_V8.patch / core/forge1/manual_ocr.py",
+    "v9_delta": "forward existing LD_LIBRARY_PATH into Tesseract subprocess environments",
+    "stable_hash_harness_shim_used_by_qualification_path": false,
+    "pillow": {
+      "version": "12.3.0",
+      "wheel_sha256": "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91"
+    },
+    "renderer": "pypdfium2",
+    "renderer_version": "5.13.0",
+    "renderer_qualified": true,
+    "ocr_engine": "tesseract",
+    "ocr_engine_version": "5.5.3",
+    "ocr_engine_qualified": true,
+    "runtime_qualified": true,
+    "probe_pdf_sha256": "334af56bd9c4264641d007d6cfe1affb8c5514ba4533de18fb2d7242facf6ff1",
+    "rendered_image_sha256": "ec1d63e41f11ac1ec030fc6e021fe46287797ca9d9b94cb2fda0f3ea08bdf939",
+    "page_status": "OCR_EXTRACTED",
+    "ocr_text": "MUSITU FORGE OCR QUALIFICATION PROBE\nERROR 07 BATTERY COMMUNICATION LOSS\nINSPECT BMS COMMUNICATION CABLE",
+    "mean_confidence": 95.5775,
+    "word_count": 14,
+    "status": "PASS"
+  },
+  "focused_v9_regression": {
+    "target_runtime": "CPython 3.12.13",
+    "tests_run": 179,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "process_exit_code": 0,
+    "log_sha256": "59460b41d5072e0fc0ba04d1bfc8956a88c6a444dc48beded4961bbbb9b35f8",
+    "status": "PASS",
+    "custody_note": "earned earlier in this continuation on the V9 descendant worktree; final cumulative replay remains separately open"
+  },
+  "remaining_before_global_dependency_gate_closure": [
+    "regenerate V9 hardening dependency lock and SBOM against the final integrated tree",
+    "build deterministic cumulative V9 overlay twice and prove identical bytes",
+    "replay cumulative V9 overlay over the independently checksum-verified 4557-file D10 reconstruction",
+    "rerun the exact 179-test target-runtime suite on the clean replay",
+    "rerun the product OCR path on the clean replay"
+  ],
+  "truth_boundary": {
+    "python_dependency_target_runtime_qualified": true,
+    "tesseract_5_5_3_self_contained_runtime_qualified": true,
+    "native_artifact_independently_verified": true,
+    "product_ocr_path_qualified_on_target_runtime": true,
+    "qualified_dependency_bytes_complete": false,
+    "target_cpython312_fully_qualified": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

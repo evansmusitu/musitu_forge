@@ -1,0 +1,146 @@
+name: MUSITU FORGE Modal Private Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-modal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      FORGE_RUNTIME_TRANSPORT_SECRET: ${{ secrets.FORGE_RUNTIME_TRANSPORT_SECRET }}
+      FORGE_MODAL_PROXY_KEY: ${{ secrets.FORGE_MODAL_PROXY_KEY }}
+      FORGE_MODAL_PROXY_SECRET: ${{ secrets.FORGE_MODAL_PROXY_SECRET }}
+      FORGE_MODAL_APP: musitu-forge-private-staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Modal CLI
+        run: python -m pip install --disable-pip-version-check --quiet 'modal>=1.5,<2'
+      - name: Authenticate Modal fail-closed
+        run: |
+          set -euo pipefail
+          for name in MODAL_TOKEN_ID MODAL_TOKEN_SECRET FORGE_RUNTIME_TRANSPORT_SECRET FORGE_MODAL_PROXY_KEY FORGE_MODAL_PROXY_SECRET; do test -n "${!name}" || { echo "missing $name" >&2; exit 1; }; done
+          modal app list --json >/dev/null
+      - name: Reconstruct encrypted qualified runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAN=deploy_payload/forge_runtime/FORGE_RUNTIME_TRANSPORT_MANIFEST.json
+          test -f "$MAN" || { echo 'qualified runtime transport manifest missing' >&2; exit 1; }
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('deploy_payload/forge_runtime'); m=json.loads((root/'FORGE_RUNTIME_TRANSPORT_MANIFEST.json').read_text())
+          if m.get('schema')!='musitu.forge.runtime_transport.v1': raise SystemExit('runtime transport schema mismatch')
+          if m.get('private_signing_material_included') is not False: raise SystemExit('private signing material boundary violated')
+          parts=m.get('parts') or []
+          if not parts: raise SystemExit('runtime parts missing')
+          for x in parts:
+            p=root/x['filename']; b=p.read_bytes()
+            if len(b)!=x['size_bytes'] or hashlib.sha256(b).hexdigest()!=x['sha256']: raise SystemExit('part integrity mismatch '+p.name)
+          pathlib.Path('/tmp/runtime-parts.txt').write_text('\n'.join(str(root/x['filename']) for x in parts)+'\n')
+          for k,n in [('ciphertext_sha256','cipher-sha'),('ciphertext_hmac_sha256','cipher-hmac'),('archive_sha256','archive-sha')]: pathlib.Path('/tmp/'+n).write_text(m[k])
+          PY
+          while IFS= read -r p; do cat "$p"; done </tmp/runtime-parts.txt | base64 -d > /tmp/forge-runtime.tar.zst.enc
+          test "$(sha256sum /tmp/forge-runtime.tar.zst.enc | awk '{print $1}')" = "$(cat /tmp/cipher-sha)"
+          python - <<'PY'
+          import hashlib,hmac,os
+          b=open('/tmp/forge-runtime.tar.zst.enc','rb').read(); got=hmac.new(os.environ['FORGE_RUNTIME_TRANSPORT_SECRET'].encode(),b,hashlib.sha256).hexdigest(); want=open('/tmp/cipher-hmac').read().strip()
+          if not hmac.compare_digest(got,want): raise SystemExit('runtime ciphertext HMAC mismatch')
+          PY
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 250000 -in /tmp/forge-runtime.tar.zst.enc -out /tmp/forge-runtime.tar.zst -pass env:FORGE_RUNTIME_TRANSPORT_SECRET
+          test "$(sha256sum /tmp/forge-runtime.tar.zst | awk '{print $1}')" = "$(cat /tmp/archive-sha)"
+          rm -rf runtime && mkdir runtime && tar --zstd -xf /tmp/forge-runtime.tar.zst -C runtime
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('runtime'); m=json.loads((root/'FORGE_DEPLOY_RUNTIME_MANIFEST.json').read_text())
+          if m.get('schema')!='musitu.forge.deploy_runtime.v1': raise SystemExit('inner runtime schema mismatch')
+          if m.get('python')!='3.12.13' or m.get('glibc')!='2.39': raise SystemExit('target runtime mismatch')
+          if m.get('protocol_digest')!='c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de': raise SystemExit('protocol mismatch')
+          if m.get('private_signing_material_included') is not False: raise SystemExit('signing boundary violated')
+          for f in m.get('files') or []:
+            p=root/f['path']; b=p.read_bytes()
+            if len(b)!=f['size_bytes'] or hashlib.sha256(b).hexdigest()!=f['sha256']: raise SystemExit('inner file mismatch '+f['path'])
+          if not (root/'entrypoint.sh').is_file(): raise SystemExit('entrypoint missing')
+          print('FORGE_RUNTIME_VERIFIED=true')
+          PY
+      - name: Generate private Modal adapter
+        shell: bash
+        run: |
+          cat > forge_modal.py <<'PY'
+          import asyncio,contextlib,os,subprocess,modal
+          image=(modal.Image.from_registry('ubuntu:24.04').apt_install('python3','python3-pip','ca-certificates').pip_install('fastapi==0.128.2','uvicorn==0.38.0','httpx==0.28.1').add_local_dir('runtime','/opt/forge/runtime',copy=True))
+          state=modal.Volume.from_name('musitu-forge-state',create_if_missing=True)
+          secret=modal.Secret.from_name('musitu-forge-runtime')
+          app=modal.App('musitu-forge-private-staging',include_source=True)
+          @app.function(image=image,name='forge_authority',min_containers=0,max_containers=2,scaledown_window=60,timeout=900,volumes={'/var/lib/musitu-forge':state},secrets=[secret])
+          @modal.asgi_app(requires_proxy_auth=True)
+          def forge_authority():
+            from contextlib import asynccontextmanager
+            from fastapi import FastAPI,Request,Response
+            import httpx
+            proc=None
+            @asynccontextmanager
+            async def lifespan(_app):
+              nonlocal proc
+              env=dict(os.environ); env['FORGE_BIND_HOST']='127.0.0.1'; env['FORGE_BIND_PORT']='8787'
+              proc=subprocess.Popen(['/bin/bash','/opt/forge/runtime/entrypoint.sh'],env=env)
+              async with httpx.AsyncClient(timeout=2) as c:
+                for _ in range(60):
+                  try:
+                    r=await c.get('http://127.0.0.1:8787/v1/health')
+                    if r.status_code==200: break
+                  except Exception: pass
+                  await asyncio.sleep(1)
+                else: proc.terminate(); raise RuntimeError('backend readiness failed')
+              try: yield
+              finally:
+                if proc and proc.poll() is None:
+                  proc.terminate()
+                  with contextlib.suppress(Exception): proc.wait(timeout=10)
+            api=FastAPI(lifespan=lifespan)
+            @api.api_route('/{path:path}',methods=['GET','POST','PUT','OPTIONS','HEAD','DELETE','PATCH'])
+            async def relay(path:str,request:Request):
+              body=await request.body(); headers={k:v for k,v in request.headers.items() if k.lower() not in {'host','modal-key','modal-secret'}}
+              async with httpx.AsyncClient(timeout=120,follow_redirects=False) as c: r=await c.request(request.method,'http://127.0.0.1:8787/'+path,params=request.query_params,headers=headers,content=body)
+              out={k:v for k,v in r.headers.items() if k.lower() not in {'connection','transfer-encoding','content-length'}}
+              return Response(content=r.content,status_code=r.status_code,headers=out,media_type=None)
+            return api
+          PY
+      - name: Deploy private authenticated Modal runtime
+        run: |
+          set -euo pipefail
+          modal deploy forge_modal.py --name "$FORGE_MODAL_APP" --strategy recreate --tag 'MUSITU-FORGE-AXIOM-PARITY-V1' | tee /tmp/modal-deploy.log
+          python - <<'PY' >/tmp/modal-url.txt
+          import modal
+          u=modal.Function.from_name('musitu-forge-private-staging','forge_authority').get_web_url()
+          if not u or not u.startswith('https://'): raise SystemExit('Modal URL missing')
+          print(u)
+          PY
+      - name: Verify proxy-auth and canonical health
+        run: |
+          set -euo pipefail
+          URL="$(cat /tmp/modal-url.txt)"; unauth="$(curl -sS -o /tmp/unauth.txt -w '%{http_code}' "$URL/v1/health" || true)"
+          if [ "$unauth" != 401 ] && [ "$unauth" != 403 ]; then echo "anonymous boundary failed: $unauth" >&2; exit 1; fi
+          curl -fsS -H "Modal-Key: $FORGE_MODAL_PROXY_KEY" -H "Modal-Secret: $FORGE_MODAL_PROXY_SECRET" "$URL/v1/health" >/tmp/health.json
+          python - <<'PY'
+          import json
+          h=json.load(open('/tmp/health.json')); assert h['schema']=='musitu.forge.health.v1'; assert h['canonical_service_origin']=='https://forge.mftintelligence.com'; assert h['protocol_digest']=='c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de'; assert h['production_authorized'] is False
+          print('FORGE_MODAL_PRIVATE_HEALTH_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musitu-forge-modal-private-deploy
+          path: |
+            /tmp/modal-deploy.log
+            /tmp/modal-url.txt
+            /tmp/health.json
+          retention-days: 30
+          if-no-files-found: error

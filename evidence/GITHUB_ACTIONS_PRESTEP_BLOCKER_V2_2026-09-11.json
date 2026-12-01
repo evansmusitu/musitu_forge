@@ -1,0 +1,95 @@
+{
+  "schema": "musitu.foundry_forge.github_actions_prestep_blocker.v3",
+  "observed_date": "2026-09-11",
+  "branch": "integration/d10-r14-research-intelligence-20260911",
+  "purpose": "Track the private-repository runner-provisioning blocker separately from the now-qualified public dependency stack, and prevent stale pre-qualification facts from being mistaken for the current evidence boundary.",
+  "private_workflow_state": {
+    "workflow": ".github/workflows/qualify-cryptography-50.yml",
+    "current_workflow_commit_sha": "d36e66aa7e2b61a490dfd5e26e6b702505b95be0",
+    "trigger_mode": "workflow_dispatch_only",
+    "exact_python_required": "3.12.13",
+    "platform_required": "Linux x86_64",
+    "glibc_minimum": "2.34",
+    "cryptography_filename": "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+    "cryptography_sha256": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a",
+    "pypdf_sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+    "pypdfium2_sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+    "cffi_sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "pycparser_sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+    "tesseract_5_5_3_qualification_logic_present": true,
+    "project_truth_flags_remain_fail_closed": true
+  },
+  "private_runner_observations": [
+    {
+      "run_id": 34575567862,
+      "rerun_job_id": 103321344517,
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "job_log_available": false,
+      "classification": "PRE_RUNNER_ASSIGNMENT_FAILURE"
+    },
+    {
+      "run_id": 34617419094,
+      "head_sha": "b514dffb3fe2aa71d4ffe1e5164d852de4e2089d",
+      "job_id": 103322696339,
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "classification": "PRE_RUNNER_ASSIGNMENT_FAILURE"
+    },
+    {
+      "run_id": 34639509332,
+      "head_sha": "a960a8001253f5d45f9964699051459cbd933843",
+      "job_id": 103395475098,
+      "conclusion": "failure",
+      "steps": null,
+      "executed_steps": 0,
+      "classification": "PRE_RUNNER_ASSIGNMENT_FAILURE",
+      "purpose": "fresh private-runner recovery probe after successful public qualification"
+    }
+  ],
+  "alternate_public_qualification": {
+    "status": "PASS",
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-qualification-20260911",
+    "qualification_commit_sha": "53eb063edc504785d8bf1fb173c724ddd35623ab",
+    "run_id": 34638537263,
+    "job_id": 103392280096,
+    "target": "CPython 3.12.13 / Linux x86_64 / glibc 2.39",
+    "public_dependency_stack_qualified": true,
+    "tesseract_5_5_3_qualified": true,
+    "artifact_id": 10279850017,
+    "artifact_zip_sha256": "7c7ef782d0a40b166bd966145bedb04a9e34aa4ad338a19d341ead3b3e07259f",
+    "internal_tgz_sha256": "031edc6ae21d545c7a7e9801ed55dad8b3ace89aeb7f4cf9a1e5f51837f02fa2",
+    "authoritative_admission_record": "evidence/PUBLIC_DEPENDENCY_QUALIFICATION_V1_2026-09-11.json"
+  },
+  "local_execution_environment": {
+    "container_execution_available": false,
+    "python_user_visible_execution_available": false,
+    "failure_class": "TransportTimeoutError",
+    "effect": "authoritative private V8 product worktree cannot currently be replayed in the local execution container"
+  },
+  "remaining_blocker": {
+    "classification": "PRIVATE_RUNNER_PROVISIONING_PLUS_LOCAL_EXECUTION_UNAVAILABLE",
+    "public_dependency_acquisition_blocked": false,
+    "product_tree_replay_blocked": true,
+    "required_next_evidence": [
+      "vendor/admit the qualified bytes into the authoritative V8/D10 product descendant",
+      "regenerate dependency lock, SBOM, manifests and vendor-cache evidence",
+      "run the complete authoritative V8 product/OCR/manual regression under exact CPython 3.12.13",
+      "preserve the exact product replay receipt"
+    ]
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "cryptography_50_0_1_target_runtime_qualified": true,
+    "pypdf_6_18_0_target_runtime_qualified": true,
+    "pypdfium2_5_13_0_target_runtime_qualified": true,
+    "tesseract_5_5_3_target_runtime_qualified": true,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

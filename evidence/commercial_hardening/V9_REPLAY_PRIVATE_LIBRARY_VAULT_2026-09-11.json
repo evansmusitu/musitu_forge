@@ -1,0 +1,102 @@
+{
+  "schema": "musitu.foundry_forge.v9_replay_private_library_vault.v1",
+  "date": "2026-09-11",
+  "purpose": "Preserve the exact authoritative six-part continuation transport in private ChatGPT Library custody so a clean remote execution surface can perform the pending V8->D10->V9 deterministic replay without changing Google Drive sharing permissions.",
+  "authoritative_transport": {
+    "archive_name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip",
+    "archive_bytes": 169182871,
+    "archive_sha256": "24e428a5b170bad96d1daee24d8a0b8ffc9f7ca62d64aed94581f8270eeb6301",
+    "part_count": 6,
+    "parts": [
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part00",
+        "bytes": 33554432,
+        "sha256": "5aa349e032bf7c5dfa2daa95e04707f758181e20df2a6d581d7e86c097535121",
+        "source_drive_file_id": "1XubGE5ov0s9VaGoDlyJN3jL1a66udVfq",
+        "library_file_id": "libfile_03887af6eb3481919378ebbdb186515d"
+      },
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part01",
+        "bytes": 33554432,
+        "sha256": "ab0ec6358ec1a4c604d1c0d4fc60b46f73de0a088504151db391a79c601f80e7",
+        "source_drive_file_id": "1tXa04bK1-p3iC0m24VFRELABUDZdgtj6",
+        "library_file_id": "libfile_7fa94cb3115481918a43d4eb94446b7b"
+      },
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part02",
+        "bytes": 33554432,
+        "sha256": "23d0b4720e76940f2283c2466108422847836cd6dccf0093ca133d0084e5aab3",
+        "source_drive_file_id": "1Fz0eAi1n8t6o0a0Dd3C-wMCR8DHA00Px",
+        "library_file_id": "libfile_819f1f56beb4819190844ef18587298e"
+      },
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part03",
+        "bytes": 33554432,
+        "sha256": "4c462a70d521ceda0128b830694a726e896bff392dfd8e4194e2372089701c97",
+        "source_drive_file_id": "1EBheNMZcw0gZzRrUg4xzMMtBFJkNHdOQ",
+        "library_file_id": "libfile_e2f064f24b3c81919933461470428b94"
+      },
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part04",
+        "bytes": 33554432,
+        "sha256": "0d4fc0e983d7a8b7325a1e200b7880c9365d57d518a9526a0aa1f1633f92940e",
+        "source_drive_file_id": "1dyaJjMgGjXDUZdOICQ3u0mGEhUYXFexN",
+        "library_file_id": "libfile_6eb084fa28bc819189eb33f657dca086"
+      },
+      {
+        "name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part05",
+        "bytes": 1410711,
+        "sha256": "1ea2f747cf4ca51cdddb76bddb33585abfec9fdaab7fd119c223d06968bc3d3d",
+        "source_drive_file_id": "1uAizgfHHHCDdyY5BXkepVSUwsz7t0JDv",
+        "library_file_id": "libfile_c2ad017eacf48191a994fcc25b288ed3"
+      }
+    ]
+  },
+  "private_library_vault": {
+    "path": "/MUSITU_FOUNDRY_FORGE_V9_REPLAY_BYTES_20260911",
+    "directory_id": "6aa446cd23688191a68a9abab17b38f6",
+    "manifest_library_file_id": "libfile_17a84f1745bc81918c79a4cfa18280d0",
+    "checksum_library_file_id": "libfile_d3b8037a005c8191a511f7a318f51548",
+    "reassembly_script_library_file_id": "libfile_3e02d0dfb0088191b3d006b6f7d2b815",
+    "access_scope": "private persistent ChatGPT Library; no public Drive permission was granted"
+  },
+  "transport_probes": {
+    "raw_anonymous_probe": {
+      "workflow_run_id": 34630673329,
+      "result": "FAIL_EXPECTED_PRIVATE_ACCESS_BOUNDARY",
+      "received_bytes": 914583,
+      "reason": "Google Drive interstitial rather than authoritative part bytes"
+    },
+    "confirmation_aware_probe": {
+      "workflow_run_id": 34632362328,
+      "result": "FAIL_EXPECTED_PRIVATE_ACCESS_BOUNDARY",
+      "reason": "gdown could not retrieve a public file URL because the Drive object is not public"
+    }
+  },
+  "previously_verified_handoff": {
+    "verify_handoff": "PASS",
+    "handoff_file_count": 4624,
+    "product_file_count": 4586,
+    "product_tree_digest": "ff3c7667122ff2fa80d37172dacc17693788b4ca913005e3640893d5d7948650"
+  },
+  "pending_execution": [
+    "Materialize all six private Library parts into a healthy clean execution workspace.",
+    "Verify every part against the transport manifest before reassembly.",
+    "Reassemble and require archive SHA-256 24e428a5b170bad96d1daee24d8a0b8ffc9f7ca62d64aed94581f8270eeb6301 and sibling checksum agreement.",
+    "Run VERIFY_HANDOFF.py and require PASS.",
+    "Recover exact V8 product worktree, reverse the authoritative V8 patch to the historical D10 baseline, and reverify all 4557 historical D10 checksum entries.",
+    "Apply the V9 dependency/runtime/test delta, build the cumulative V9 overlay twice, require byte-identical deterministic output, clean-replay it over verified D10, and rerun the authoritative 179-test CPython 3.12.13 suite plus product OCR path qualification.",
+    "Only after those steps consider advancing qualified_dependency_bytes_complete or target_cpython312_fully_qualified."
+  ],
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

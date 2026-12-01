@@ -1,0 +1,109 @@
+name: MUSITU FORGE Cloudflare Edge Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-edge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 93f395f5121954671f92fffa453d6b61
+      CLOUDFLARE_ZONE_ID: 5b56528f03948ff5917a5e0cd9f7109e
+      CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+      CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_GLOBAL_API_KEY }}
+      FORGE_MODAL_ORIGIN: ${{ secrets.FORGE_MODAL_ORIGIN }}
+      FORGE_MODAL_PROXY_KEY: ${{ secrets.FORGE_MODAL_PROXY_KEY }}
+      FORGE_MODAL_PROXY_SECRET: ${{ secrets.FORGE_MODAL_PROXY_SECRET }}
+      FORGE_PROTOCOL_DIGEST: c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de
+      EDGE_WORKER: musitu-forge-edge
+      EDGE_DB: musitu-forge-edge
+      EDGE_HOST: forge.mftintelligence.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require protected deployment credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_EMAIL CLOUDFLARE_API_KEY FORGE_MODAL_ORIGIN FORGE_MODAL_PROXY_KEY FORGE_MODAL_PROXY_SECRET; do
+            test -n "${!name}" || { echo "missing $name" >&2; exit 1; }
+          done
+          case "$FORGE_MODAL_ORIGIN" in https://*) ;; *) echo 'Modal origin must be HTTPS' >&2; exit 1;; esac
+      - name: Install exact Wrangler
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund wrangler@4.129.0
+          npx wrangler --version
+      - name: Resolve or create FORGE D1
+        id: d1
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler d1 list --json > /tmp/d1.json
+          python - <<'PY' > /tmp/d1-state
+          import json,os
+          x=json.load(open('/tmp/d1.json'))
+          rows=x if isinstance(x,list) else x.get('result',x.get('databases',[]))
+          m=[r for r in rows if r.get('name')==os.environ['EDGE_DB']]
+          if len(m)>1: raise SystemExit('multiple FORGE D1 databases')
+          print('CREATE=1' if not m else 'ID='+(m[0].get('uuid') or m[0].get('id') or ''))
+          PY
+          source /tmp/d1-state
+          if [ "${CREATE:-0}" = 1 ]; then
+            npx wrangler d1 create "$EDGE_DB" --json >/tmp/d1-create.json
+            npx wrangler d1 list --json >/tmp/d1-after.json
+          else cp /tmp/d1.json /tmp/d1-after.json; fi
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json,os
+          x=json.load(open('/tmp/d1-after.json'))
+          rows=x if isinstance(x,list) else x.get('result',x.get('databases',[]))
+          m=[r for r in rows if r.get('name')==os.environ['EDGE_DB']]
+          if len(m)!=1: raise SystemExit('FORGE D1 identity not unique')
+          ident=m[0].get('uuid') or m[0].get('id')
+          if not ident: raise SystemExit('FORGE D1 id missing')
+          print('database_id='+ident)
+          PY
+      - name: Generate edge configuration
+        env:
+          D1_ID: ${{ steps.d1.outputs.database_id }}
+        run: |
+          python - <<'PY'
+          import json,os
+          cfg={'name':os.environ['EDGE_WORKER'],'main':'deploy/axiom_parity/cloudflare/worker.mjs','compatibility_date':'2026-09-13','workers_dev':False,'observability':{'enabled':True},'routes':[{'pattern':os.environ['EDGE_HOST']+'/*','zone_id':os.environ['CLOUDFLARE_ZONE_ID']}],'vars':{'MODAL_ORIGIN':os.environ['FORGE_MODAL_ORIGIN'],'FORGE_PROTOCOL_DIGEST':os.environ['FORGE_PROTOCOL_DIGEST'],'FORGE_EDGE_RPM_LIMIT':'600'},'d1_databases':[{'binding':'FORGE_DB','database_name':os.environ['EDGE_DB'],'database_id':os.environ['D1_ID']}]}
+          open('/tmp/forge-wrangler.json','w').write(json.dumps(cfg,indent=2))
+          PY
+      - name: Apply D1 schema
+        run: npx wrangler d1 execute "$EDGE_DB" --remote --file deploy/axiom_parity/cloudflare/schema.sql --yes
+      - name: Install private Modal proxy credentials
+        run: |
+          set -euo pipefail
+          printf '%s' "$FORGE_MODAL_PROXY_KEY" | npx wrangler secret put MODAL_KEY --config /tmp/forge-wrangler.json >/dev/null
+          printf '%s' "$FORGE_MODAL_PROXY_SECRET" | npx wrangler secret put MODAL_SECRET --config /tmp/forge-wrangler.json >/dev/null
+      - name: Deploy edge
+        run: npx wrangler deploy --config /tmp/forge-wrangler.json | tee /tmp/forge-edge-deploy.log
+      - name: Verify canonical health
+        run: |
+          set -euo pipefail
+          URL="https://${EDGE_HOST}/v1/health"
+          for i in $(seq 1 30); do code="$(curl -sS -o /tmp/health.json -w '%{http_code}' "$URL" || true)"; [ "$code" = 200 ] && break; sleep 5; done
+          test "$code" = 200
+          python - <<'PY'
+          import json,os
+          h=json.load(open('/tmp/health.json'))
+          assert h['schema']=='musitu.forge.health.v1'
+          assert h['canonical_service_origin']=='https://forge.mftintelligence.com'
+          assert h['protocol_digest']==os.environ['FORGE_PROTOCOL_DIGEST']
+          assert h['production_authorized'] is False
+          print('FORGE_CLOUDFLARE_LIVE_HEALTH_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musitu-forge-cloudflare-edge-deploy
+          path: |
+            /tmp/health.json
+            /tmp/forge-edge-deploy.log
+          retention-days: 30
+          if-no-files-found: error

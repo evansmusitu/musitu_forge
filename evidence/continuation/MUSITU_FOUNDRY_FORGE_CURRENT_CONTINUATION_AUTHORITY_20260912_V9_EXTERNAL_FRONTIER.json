@@ -1,0 +1,89 @@
+{
+  "authority_chain": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "v8_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "v9_clean_replay_whole_tree_entry_count": 5277,
+    "v9_exact_target_regression": "179/179 PASS",
+    "v9_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "v9_overlay_size_bytes": 367874486,
+    "v9_real_ocr": "PASS: MUSITU 123",
+    "whole_product_handoff_sha256": "24e428a5b170bad96d1daee24d8a0b8ffc9f7ca62d64aed94581f8270eeb6301"
+  },
+  "d12_recovery": {
+    "d12_identity_resolved": false,
+    "explicit_d12_artifact_recovered": false,
+    "github_kaggle_secret_present_in_verified_preflight": false,
+    "kaggle_plugin_available": false,
+    "recovery_pack_sha256": "340bc3b082f6914ae9f9b3e5d840500b4fd698e3e73cba59f2495b355c765484",
+    "recovery_pack_size_bytes": 164713036,
+    "required_chain": "recover exact final private D11 Stage-4 output, then trace immediate descendants"
+  },
+  "earned_internal_state": {
+    "exact_target": "CPython 3.12.13 / Linux x86_64 / glibc 2.39",
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "target_cpython312_fully_qualified": true
+  },
+  "external_authority_prep": {
+    "drive_folder": "MUSITU_FOUNDRY_FORGE_HANDOFFS/CURRENT_20260912_V9_AUTHORITY",
+    "drive_round_trip_verified": true,
+    "field_protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "package_sha256": "03d23a685cf3911324ff2fa75f4a3a0247ca3801551feee0efb54f9a3dc46836",
+    "package_size_bytes": 10921,
+    "private_signing_material_included": false,
+    "signing_payload_sha256": "7dc20150a23d0daa1b02a625694a5630ac904b5e7ca5d7fbb74fb4cf2a9e8b83",
+    "signing_request_sha256": "f6e4cb921cd25284d8a314fe5f4114008a1625cb746cc2277b9c451f80fb5d75"
+  },
+  "external_gate_execution": {
+    "all_outreach_counts_as_evidence": false,
+    "field_partner_paths_active": [
+      "Global Solar",
+      "Star-Delta Electrix",
+      "Powervision",
+      "Nick Solar"
+    ],
+    "independent_reviewer_paths_active": [
+      "GREEN Solar Academy Zimbabwe",
+      "University of Zimbabwe - Electrical and Electronic Engineering",
+      "Harare Institute of Technology - EMRECC"
+    ],
+    "manufacturer_rights_paths_active": [
+      "Victron Energy"
+    ]
+  },
+  "next_admissible_promotions": {
+    "d12": "requires exact independent D12 bytes/provenance chain",
+    "expert_credentials": "requires real credential documents/hashes and independent verification records",
+    "field_evaluation": "requires real locked holdout, real episodes, exact evaluator receipt and no-holdout-training-access attestation",
+    "field_partner_enrollment": "requires signed rights + partner evidence + technician qualification/safety/capture records",
+    "manufacturer_manual_rights": "requires written rights basis bound to exact manual bytes/revisions",
+    "production_signing": "requires genuine detached Ed25519 signature from externally controlled publisher key and trusted public-key authority"
+  },
+  "observed_at": "2026-09-12",
+  "preserved_refs": {
+    "pr_4_must_remain": "DRAFT_OPEN_UNMERGED",
+    "recovery_branch": "recovery/d12-forensic-bootstrap-20260911",
+    "recovery_head": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "sealed_main": "9fd5394977996388f967ee5c82e49b76bf3f78ef"
+  },
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "rules": [
+    "Do not rewrite immutable D10/V8 historical evidence.",
+    "Do not merge PR #4, main, or recovery without explicit authorization.",
+    "Outreach, scheduled meetings, draft agreements, templates, and rights requests are not external evidence.",
+    "Never generate or substitute a production publisher private signing key.",
+    "Never relabel D10, D11, S2 R12, R13, or R14 as D12 without exact identity evidence."
+  ],
+  "schema": "musitu.foundry_forge.current_continuation_authority.v9_external_frontier.v1",
+  "truth_boundary": {
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false
+  },
+  "working_branch": "integration/d10-r14-research-intelligence-20260911"
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v24_bootstrap_transport_policy_execution_frontier.v1",
+  "recorded_at": "2026-09-12T20:14:30Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "source_commit_before_evidence_record": "c24191fd1ac5e3a772746b96d33c5efcaa658cfc",
+  "source_tree_before_evidence_record": "59a164b58c5688861d24e0d45c516c594bb93476",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 200,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "prior_frontier": {
+    "version": "V23",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V23_20260912.json",
+    "evidence_git_blob_sha1": "cb3b0767663747924c47f7f1998d0d5d2c294205",
+    "record_commit": "c24191fd1ac5e3a772746b96d33c5efcaa658cfc",
+    "local_exact_backend_tests_run": 40,
+    "local_exact_backend_tests_passed": 40,
+    "result": "PASS"
+  },
+  "exact_source_bindings": {
+    "package_initializer": {
+      "path": "apps/musitu_forge_custody_server/__init__.py",
+      "git_blob_sha1": "2aa2de2b3a5181ae311c6296aeb3460a81db1f43",
+      "sha256": "d739fb13fcb30021f1afb67ef2c6a2ef73be0bd412cd43fd9e2e8ac47b5b1f14",
+      "bytes": 223,
+      "exact_local_blob_match_before_execution": true
+    },
+    "server_bootstrap": {
+      "path": "apps/musitu_forge_custody_server/server_main.py",
+      "git_blob_sha1": "b633b9b2d7d853395479385446f07af49ccfc459",
+      "sha256": "9eff2f222459488b1f59ed952cb9f75d07a7544c0e4f681981e21f5e9e17a263",
+      "bytes": 14677,
+      "exact_local_blob_match_before_execution": true
+    },
+    "bootstrap_transport_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_server_transport_policy.py",
+      "git_blob_sha1": "be660aaaedc83942fb2f327c2c4fcac3ad310bb0",
+      "sha256": "3f56991a3e463b54154fad9b0e213950c39041455476ebe090dc467708a69af5",
+      "bytes": 3121,
+      "exact_local_blob_match_before_execution": true
+    }
+  },
+  "local_exact_bootstrap_transport_execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "architecture": "x86_64",
+    "glibc": "2.41",
+    "command": "python -m unittest -v apps.musitu_forge_custody_server.test_server_transport_policy",
+    "tests_run": 4,
+    "tests_passed": 4,
+    "result": "PASS",
+    "verified_behaviors": {
+      "bounded_resource_defaults": true,
+      "bounded_resource_environment_overrides": true,
+      "out_of_bounds_resource_environment_values_fail_closed": true,
+      "tls_server_minimum_version_is_tls_1_2": true,
+      "tls_handshake_is_deferred_on_server_socket_wrap": true
+    }
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "local_http_authority_form_regression_passed": true,
+    "local_security_query_cardinality_regression_passed": true,
+    "local_security_header_cardinality_regression_passed": true,
+    "local_strict_http_request_framing_regression_passed": true,
+    "local_http_error_desynchronization_regression_passed": true,
+    "local_bounded_http_resource_regression_passed": true,
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "local_v3_cors_compatibility_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The V24 4/4 PASS executed byte-for-byte GitHub-committed server_main.py, test_server_transport_policy.py, and package initializer on local CPython 3.13.5 Linux x86_64.",
+    "This closes only the previously open local exact-source bootstrap transport-policy execution gap.",
+    "It does not constitute target CPython 3.12.13 full-product qualification, backend deployment, FORGE domain provisioning, Flutter/private-client compilation, device-matrix qualification, production signing or authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification.",
+    "No product source file or protected reference is modified by this evidence-only record."
+  ]
+}

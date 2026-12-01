@@ -1,0 +1,18 @@
+{
+  "baseline": {"release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip", "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"},
+  "clean_overlay_replay": {"errors": 0, "failed": 0, "log_sha256": "08400bf2d08ce02e18d973e58f68b8caa9262530e19b11e48475045516345ced", "manifest_verified_before_tests": true, "passed": 117},
+  "date": "2026-09-11",
+  "dependency_targets": {
+    "cryptography_50_0_1": {"bytes_acquired": false, "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239", "target_cpython312_qualified": false},
+    "pypdf_6_18_0": {"bytes_acquired": false, "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b", "source_commit": "18e4c226a4c2dd7f187854015f52e87350f84161", "target_cpython312_qualified": false, "trusted_publishing": true}
+  },
+  "focused_tests": {"errors": 0, "failed": 0, "log_sha256": "6a52102cdbb4fa50dd9507b62c9928b9e6ed43d50eb807887cce67419578fca3", "passed": 117},
+  "inherited_v3": {"F-02": "implemented and focused-tested", "F-03": "implemented and focused-tested", "F-04": "implemented and focused-tested", "F-05_verifier_gate": "implemented and focused-tested; external signing act pending", "F-06": "implemented and focused-tested", "R14_sequential_research": "implemented and focused-tested", "manual_knowledge": "implemented and focused-tested", "manual_pdf": "implemented and focused-tested with production version gate"},
+  "new_v4_capability": {"manual_corpus_store": {"corpus_digest_deterministic_under_admission_order": true, "data_file_mode": "0600", "description": "durable owner-only tamper-evident offline equipment-manual corpus", "document_directory_mode": "0700", "duplicate_document_id_fails_closed": true, "hash_verifies_every_file_before_search": true, "production_ready_requires_all_parser_qualified": true, "stores_document_rights_and_applicability": true, "stores_exact_source_pdf": true, "stores_page_extraction_evidence": true, "symlink_document_path_fails_closed": true, "tests_passed": 9}},
+  "open": {"CLEAN_CPYTHON312": "full target-runtime descendant qualification and final manifest regeneration", "D12_IDENTITY": "unresolved", "F-01": "cryptography 50.0.1 target-runtime qualification and vendoring", "F-05_external_act": "production publisher signing act/trust root", "FIELD_EVIDENCE": "real technician/site/equipment fault-repair campaigns", "OCR_DIAGRAMS": "scanned/image-only manual OCR and diagram understanding", "PYPDF_6_18": "exact current parser wheel acquisition/qualification", "REAL_MANUAL_CORPUS": "no real manufacturer PDF bytes admitted yet"},
+  "overlay": {"bytes": 59119, "deleted_paths": 4, "deterministic_two_builds_byte_identical": true, "filename": "MFT_D10_COMMERCIAL_HARDENING_V4_OVERLAY_2026-09-11.zip", "payload_files": 21, "sha256": "772971de3811038a2926d7fbd3d79fa023346a79a0334529e828daf9927cc462"},
+  "patch": {"bytes": 167190, "filename": "MFT_D10_COMMERCIAL_HARDENING_V4.patch", "sha256": "010a3db907f95f633334e98d86fc97b79087a362a74ef760572dd20d165e08b7"},
+  "schema": "musitu.foundry_forge.d10_commercial_hardening.focused_evidence.v4",
+  "security": {"changed_core_py_compile": "PASS", "new_source_manifest_secret_scan": "PASS"},
+  "truth_boundary": {"d12_resolved": false, "external_publisher_signature_present": false, "field_evidence_complete": false, "production_authorized": false, "real_manual_corpus_present": false, "superiority_certified": false, "target_cpython312_fully_qualified": false}
+}

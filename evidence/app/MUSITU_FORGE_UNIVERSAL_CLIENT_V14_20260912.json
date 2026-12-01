@@ -1,0 +1,146 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v14_domain_service_readiness_frontier.v1",
+  "recorded_at": "2026-09-12T16:39:41.791007+00:00",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "7fa0f68dc3bfc16b9c83e2d7e666d8c49fc45dd7",
+  "source_tree_before_evidence_record": "5860c2661b52e9bd3713c2a6638d3fb9351abb91",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 158,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "domain_authority": {
+    "domain_family": "mftintelligence.com",
+    "canonical_forge_service_origin": "https://forge.mftintelligence.com",
+    "canonical_health_url": "https://forge.mftintelligence.com/v1/health",
+    "domain_v2_record": "evidence/app/MUSITU_FORGE_PRODUCT_DOMAIN_V2_20260912.json",
+    "domain_v2_commit": "7fa0f68dc3bfc16b9c83e2d7e666d8c49fc45dd7",
+    "v13_root_origin_interpretation_superseded": true,
+    "historical_v13_record_rewritten": false,
+    "dns_route_verified": false,
+    "https_service_reachability_verified": false,
+    "backend_deployed": false
+  },
+  "source_bindings": {
+    "domain_build_contract": {
+      "path": "apps/musitu_forge_client/docs/MFTINTELLIGENCE_DOMAIN_BUILD_CONTRACT_V1.md",
+      "git_blob_sha1": "5167a404ed616cbde863c13bf815b2f7dc688f6f"
+    },
+    "domain_bound_build_helper": {
+      "path": "apps/musitu_forge_client/tool/build_mftintelligence_client.py",
+      "git_blob_sha1": "0cbab93b854e452cb112bdcf81c814e28d982c2c"
+    },
+    "v3_health_handler": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "e9cc77c12b787aa39a7d5a0431b6c3af117d68d4"
+    },
+    "v3_health_contract_test": {
+      "path": "apps/musitu_forge_custody_server/test_v3_health_contract.py",
+      "git_blob_sha1": "7890a815ecbebe6f73b39f75fb2ad35fc0e7c002"
+    },
+    "domain_deployment_verifier": {
+      "path": "apps/musitu_forge_client/tool/verify_mftintelligence_forge_deployment.py",
+      "git_blob_sha1": "05e3b02dc21e912b39dbf5eb8a2e10567fc85eb2"
+    }
+  },
+  "v3_health_contract": {
+    "schema": "musitu.forge.health.v1",
+    "canonical_service_origin_exposed": true,
+    "exact_protocol_digest_exposed": true,
+    "custody_upload_readiness_exposed": true,
+    "video_derivation_configuration_exposed": true,
+    "expert_review_projection_configuration_exposed": true,
+    "field_dataset_admission_configuration_exposed": true,
+    "fault_episode_submission_configuration_exposed": true,
+    "production_authorized_hard_false": true,
+    "security_headers_retained": [
+      "Cache-Control: no-store",
+      "X-Content-Type-Options: nosniff",
+      "Referrer-Policy: no-referrer"
+    ]
+  },
+  "local_source_bound_regressions": {
+    "python_runtime": "3.13.5",
+    "health_handler_git_blob_match": true,
+    "health_test_git_blob_match": true,
+    "health_handler_sha256": "03717852fa8f1b6cad4233161f4560a4007dde6399159780a3fbf2919bda1e5e",
+    "health_test_sha256": "8ad6fedb25b23fbde368220c3b991e3de67ff41cc0c9269a66340544f28d0449",
+    "health_contract_tests_executed": 2,
+    "health_contract_tests_passed": 2,
+    "health_contract_result": "PASS",
+    "build_helper_git_blob_match": true,
+    "deployment_verifier_git_blob_match": true,
+    "build_helper_contract_regression": "PASS",
+    "deployment_probe_contract_regression": "PASS",
+    "complete_field_stack_missing_component_fail_closed_proven": true,
+    "live_domain_probe_passed": false,
+    "note": "The health regression executed the exact committed V3 handler and test bytes against a minimal compatible HTTP harness. The helper/probe regressions executed exact committed bytes with deterministic fixture responses. These are source-bound local regressions, not live deployment evidence."
+  },
+  "deployment_probe_policy": {
+    "certificate_verified_https_required": true,
+    "redirect_or_origin_change_rejected": true,
+    "exact_health_schema_required": true,
+    "exact_canonical_service_origin_required": true,
+    "exact_v9_protocol_digest_required": true,
+    "custody_uploads_ready_required": true,
+    "production_authorized_must_remain_false": true,
+    "optional_complete_field_stack_gate_available": true,
+    "accepts_credentials": false,
+    "accepts_private_keys": false,
+    "read_only": true
+  },
+  "private_client_ci": {
+    "latest_source_run_id": 34705760065,
+    "head_sha": "5f8fc329869ba4900f2295e72c5e64c2e6f93e05",
+    "conclusion": "failure",
+    "all_four_jobs_have_null_steps": true,
+    "failure_classification": "pre-runner-assignment infrastructure failure",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "inherited_public_playback_qualification": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-video-review-toolchain-20260912",
+    "commit": "4f63dfe54c625d0f54fc64cad65dcbca7e2529fd",
+    "run_id": 34702871510,
+    "conclusion": "success",
+    "six_platform_source_free_toolchain_qualified": true,
+    "private_product_compile_inferred": false
+  },
+  "truth_boundary": {
+    "domain_family_selected": true,
+    "canonical_forge_service_origin_selected": true,
+    "domain_deployment_probe_implemented": true,
+    "domain_deployment_probe_contract_locally_regressed": true,
+    "dns_route_verified": false,
+    "https_service_reachability_verified": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V14 corrects the service endpoint interpretation without rewriting V13: mftintelligence.com remains the domain family and forge.mftintelligence.com is the dedicated FORGE API origin.",
+    "The V3 health surface can now prove canonical-origin and exact-protocol compatibility when a live service is eventually observed, but no successful live domain probe has been recorded here.",
+    "Local source-bound health/helper/probe regressions do not establish DNS provisioning, backend deployment, private Flutter compilation, production signing authority or production authorization.",
+    "No production signing keys, partner/technician enrollment, external expert credentials, real field evaluation receipt, commercial seal, D12 identity or superiority claim were created or inferred."
+  ]
+}

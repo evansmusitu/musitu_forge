@@ -1,0 +1,49 @@
+name: MUSITU FORGE Axiom-Parity Deployment Contract
+
+on:
+  push:
+    branches:
+      - deploy/forge-axiom-cloudflare-modal-musitu-store-20260913
+    paths:
+      - 'deploy/axiom_parity/**'
+      - 'deploy_payload/forge_runtime/**'
+      - '.github/workflows/forge-axiom-parity-contract.yml'
+      - '.github/workflows/forge-modal-private-deploy.yml'
+      - '.github/workflows/forge-cloudflare-edge-deploy.yml'
+      - '.github/workflows/forge-musitu-store-release-handoff.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deployment-plane source and truth boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check deploy/axiom_parity/cloudflare/worker.mjs
+          python - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          readme=(root/'deploy/axiom_parity/README.md').read_text()
+          worker=(root/'deploy/axiom_parity/cloudflare/worker.mjs').read_text()
+          schema=(root/'deploy/axiom_parity/cloudflare/schema.sql').read_text()
+          for literal in ['GitHub','Cloudflare','Modal','MUSITU Store','forge.mftintelligence.com','production_authorized=false']:
+              if literal not in readme: raise SystemExit('missing architecture literal '+literal)
+          for literal in ['FORGE_DB','MODAL_ORIGIN','MODAL_KEY','MODAL_SECRET','FORGE_PROTOCOL_DIGEST','forge-cloudflare-modal-v1']:
+              if literal not in worker: raise SystemExit('missing worker binding '+literal)
+          payload=(root/'deploy_payload/forge_runtime/README.md').read_text()
+          if 'private_signing_material_included=false' not in payload: raise SystemExit('runtime truth boundary missing')
+          if 'edge_rate_buckets' not in schema: raise SystemExit('D1 rate schema missing')
+          for name in ['forge-modal-private-deploy.yml','forge-cloudflare-edge-deploy.yml','forge-musitu-store-release-handoff.yml']:
+              text=(root/'.github/workflows'/name).read_text()
+              if 'workflow_dispatch:' not in text: raise SystemExit(name+' must be explicit dispatch')
+          store=(root/'.github/workflows/forge-musitu-store-release-handoff.yml').read_text()
+          if 'MUSITU_STORE_CONTROLLED_SIGNING_REQUIRED' not in store or 'private_signing_material_included' not in store: raise SystemExit('MUSITU Store boundary missing')
+          print('AXIOM_PARITY_DEPLOYMENT_CONTRACT_PASS')
+          PY

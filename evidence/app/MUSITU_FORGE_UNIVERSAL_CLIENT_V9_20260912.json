@@ -1,0 +1,171 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v9_frontier.v1",
+  "recorded_at": "2026-09-12T14:27:18Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "supersedes_current_app_authority": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V8_20260912.json",
+  "source_commit_before_authority_record": "55bfc0a8bd9e5ddbb1fa2d867e97ed5a99ff1724",
+  "source_tree_before_authority_record": "f09c20dd28dc8155de7e71fe621f33e7e22246c8",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 108,
+    "behind_by": 0
+  },
+  "v9_authority_reverification": {
+    "verify_handoff_result": "PASS",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "private_signing_material_included": false,
+    "review_projection_qualified_source_sha256": {
+      "core/forge1/field_pilot.py": "128f6e0dc78ece85b8c001d726f14d48dc4c635afe4b4ede6575fb201fe6f695",
+      "core/forge1/field_dataset.py": "28d4e15f483080576b31474a10746fb025e94ddfa99fa77c1ed04283341c311d"
+    }
+  },
+  "read_only_review_projection": {
+    "server_endpoint": "GET /v1/field/review-status",
+    "signed_envelope_schema": "musitu.forge.signed_review_authority_status.v1",
+    "payload_schema": "musitu.forge.review_authority_status.v1",
+    "receipt_authority_ed25519_signature_required": true,
+    "exact_v9_protocol_binding_required": true,
+    "status_sha256_self_binding_required": true,
+    "timezone_aware_checked_at_required": true,
+    "unconfigured_authority_explicitly_signed_false": true,
+    "credential_write_path_exposed_to_client": false,
+    "expert_review_submission_path_exposed_to_client": false,
+    "consensus_creation_path_exposed_to_client": false,
+    "field_evaluation_receipt_write_path_exposed_to_client": false,
+    "optional_episode_consensus_projection": true,
+    "accepted_consensus_requires_two_reviewer_records": true,
+    "accepted_consensus_requires_two_organizations": true,
+    "accepted_consensus_requires_valid_credential_custody": true,
+    "accepted_consensus_requires_valid_review_custody": true,
+    "accepted_consensus_requires_bound_consensus_and_semantic_digests": true
+  },
+  "server_provenance_boundary": {
+    "review_authority_optional": true,
+    "missing_review_roots_behavior": "SIGNED_NOT_CONFIGURED_STATUS",
+    "configured_review_authority_requires_exact_field_pilot_sha256": true,
+    "configured_review_authority_requires_exact_field_dataset_sha256": true,
+    "qualified_source_hash_mismatch_behavior": "FAIL_BOOTSTRAP",
+    "fallback_to_unqualified_review_implementation": false
+  },
+  "live_client_state": {
+    "entrypoint_commit": "876553da95b1ac0a5308fe199c660ae6b3f5622b",
+    "entrypoint_runtime": "apps/musitu_forge_client/lib/runtime_app_v3.dart",
+    "v3_wraps_existing_repaired_v2_secure_runtime_shell": true,
+    "capture_logic_forked": false,
+    "review_surface_read_only": true,
+    "review_surface_supports_optional_episode_id": true,
+    "unconfigured_review_authority_rendered_without_inference": true,
+    "credential_record_count_labeled_as_structural_custody_state": true,
+    "real_external_expert_claim_derived_from_record_count": false,
+    "real_field_evidence_claim_derived_from_consensus": false
+  },
+  "bound_source_blobs": {
+    "apps/musitu_forge_client/lib/network/review_status_api.dart": "e7a3d9178e54855df256ab787df177b8cd97ecc0",
+    "apps/musitu_forge_client/lib/review_status_panel.dart": "4a96ec7dda9f450a407a28c6e1a779bf3bca157d",
+    "apps/musitu_forge_client/lib/runtime_app_v3.dart": "f7bf1c9c5e85f187ce6b2ce767b1c9ca10383d1c",
+    "apps/musitu_forge_client/lib/main.dart": "922537967f23a0babb8979156a3a96e897682807",
+    "apps/musitu_forge_client/test/review_status_api_test.dart": "0d112ab6da5b015dac77c92c3e1d1342b6c15bf9",
+    "apps/musitu_forge_custody_server/review_projection.py": "71b64ac711a06aafb49143b716deb0f389f6f666",
+    "apps/musitu_forge_custody_server/http_api.py": "ae556ef0124796d8af781ff3ff97a8606ef8d9cc",
+    "apps/musitu_forge_custody_server/server_main.py": "4f536260aebc4bdcaaa1ad55c9c76ab9945214da",
+    "apps/musitu_forge_custody_server/test_review_projection.py": "bab6d0eba7c8b1896aab8059d2dd9619afaba97f",
+    "apps/musitu_forge_custody_server/test_http_api.py": "b39f64118191f86242a9f1af379ead67f09ac85e"
+  },
+  "executed_review_projection_regression": {
+    "result": "PASS",
+    "environment": {
+      "python": "3.13.5",
+      "platform_family": "Linux x86_64"
+    },
+    "qualified_v9_core_used": true,
+    "fixtures": "SYNTHETIC_TEST_ONLY",
+    "observations": {
+      "empty_valid_credential_custody_active_record_count": 0,
+      "empty_episode_consensus_reason": "no_episode_expert_reviews",
+      "empty_episode_consensus_accepted": false,
+      "synthetic_cross_organization_reviewers": 2,
+      "synthetic_cross_organization_count": 2,
+      "synthetic_consensus_reason": "cross_organization_episode_consensus",
+      "synthetic_consensus_accepted": true
+    },
+    "real_evidence_effect": "NONE",
+    "claim_boundary": "CUSTODY_MECHANICS_REGRESSION_ONLY"
+  },
+  "private_flutter_test_state": {
+    "review_status_signature_parser_tests_authored": true,
+    "review_status_unconfigured_fail_closed_test_authored": true,
+    "review_status_consensus_minimum_organization_test_authored": true,
+    "review_status_digest_tamper_test_authored": true,
+    "private_flutter_test_execution_observed": false,
+    "private_flutter_compile_observed": false
+  },
+  "private_client_ci": {
+    "latest_relevant_run_id": 34699233103,
+    "head_sha": "55bfc0a8bd9e5ddbb1fa2d867e97ed5a99ff1724",
+    "conclusion": "failure",
+    "jobs": [
+      "linux-desktop",
+      "web-android-analysis",
+      "windows-desktop",
+      "apple"
+    ],
+    "inspected_job": "web-android-analysis",
+    "inspected_job_id": 103567927340,
+    "inspected_job_step_count": 0,
+    "observed_runner_state": "failure_before_executable_steps",
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_verified_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f"
+  },
+  "claim_boundary": {
+    "signed_review_status_server_source_implemented": true,
+    "signed_review_status_client_verification_source_implemented": true,
+    "live_read_only_review_surface_source_implemented": true,
+    "qualified_v9_review_custody_mechanics_synthetic_regression_passed": true,
+    "private_review_client_compile_qualified": false,
+    "private_review_client_test_qualified": false,
+    "real_external_expert_credentials_present": false,
+    "real_episode_expert_consensus_present": false,
+    "real_field_evaluation_receipt_present": false
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "authority_revocation_backend_controller_regression_passed_locally": true,
+    "live_v2_authority_gating_source_implemented": true,
+    "read_only_review_projection_source_implemented": true,
+    "qualified_v9_review_custody_mechanics_synthetic_regression_passed": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}
