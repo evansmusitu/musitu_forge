@@ -9,7 +9,7 @@ COMMIT = "a" * 40
 RUN = {"id": 42, "workflow_id": 77, "head_sha": COMMIT, "head_branch": "main",
        "head_repository": {"id": 1475546994}, "status": "completed", "conclusion": "success", "event": "push"}
 ARTIFACT = {"id": 55, "name": "forge-installable", "expired": False, "size_in_bytes": 1234,
-            "digest": "sha256:" + "b" * 64, "workflow_run": {"id": 42, "head_sha": COMMIT}}
+            "digest": "sha256:" + "b" * 64, "workflow_run": {"id": 42, "head_sha": COMMIT, "repository_id": 1475546994, "head_repository_id": 1475546994, "head_branch": "main"}}
 ORIGIN = "https://store-test.mftintelligence.com"
 class ClientTests(unittest.TestCase):
     def test_exact_qualified_build_only(self):
@@ -163,6 +163,28 @@ class ClientTests(unittest.TestCase):
             return {**review,"status":"approved"}
         with self.assertRaises(ValueError):
             request_review(ORIGIN,COMMIT,package,pending,artifact,lambda:"fixture-assertion",bad_response)
+
+    def test_non_distributable_build_archive_is_never_a_store_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = pathlib.Path(tmp)/"artifact.zip"
+            output = pathlib.Path(tmp)/"private.bin"
+            for marker in ["artifact/NON_DISTRIBUTABLE_QUALIFICATION_BUILD.txt", "NON_DISTRIBUTABLE_QUALIFICATION_BUILD.txt",
+                           "nested/non_distributable_qualification_build.TXT"]:
+                with zipfile.ZipFile(archive,"w") as z:
+                    z.writestr("artifact/flutter-apk/app-debug.apk", b"fixture")
+                    z.writestr(marker, "NON_DISTRIBUTABLE_QUALIFICATION_BUILD production_authorized=false signed=false")
+                digest = "sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest()
+                with self.assertRaises(ValueError):
+                    measure_package(archive,digest,"artifact/flutter-apk/app-debug.apk",destination=output)
+                self.assertFalse(output.exists())
+
+    def test_artifact_repository_and_branch_provenance_is_mandatory(self):
+        good = {**ARTIFACT,"workflow_run":{**ARTIFACT["workflow_run"],"repository_id":1475546994,
+                        "head_repository_id":1475546994,"head_branch":"main"}}
+        self.assertEqual(choose_artifact({"artifacts":[good]},good["name"],42,COMMIT),good)
+        for change in [{"repository_id":9},{"head_repository_id":9},{"head_branch":"integration/forge-continuation-20261130"}]:
+            with self.assertRaises(ValueError):
+                choose_artifact({"artifacts":[{**good,"workflow_run":{**good["workflow_run"],**change}}]},good["name"],42,COMMIT)
 
 if __name__ == "__main__":
     unittest.main()
