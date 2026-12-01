@@ -50,10 +50,16 @@ def safe(name):
 def rows(root):
     out={}
     for path in sorted(root.rglob("*")):
-        if path.is_symlink():raise ValueError("UNSUPPORTED_SYMLINK_IN_METADATA_SCOPE")
-        if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".pyc",".pyo"}:continue
+        if "__pycache__" in path.parts or path.suffix in {".pyc",".pyo"}:continue
         name=path.relative_to(root).as_posix();safe(name)
+        link=None
+        if path.is_symlink():
+            link=os.readlink(path)
+            resolved=path.resolve(strict=True)
+            require(not Path(link).is_absolute() and resolved.is_relative_to(root.resolve()),"EXTERNAL_SYMLINK_DENIED:"+name)
+        if not path.is_file():continue
         out[name]={"path":name,"bytes":path.stat().st_size,"sha256":exact.sha(path),"executable":bool(path.stat().st_mode&0o111)}
+        if link is not None:out[name]["link_target"]=link
     return out
 def index(items):
     out={}
@@ -200,6 +206,7 @@ def main():
     root,tool=exact.verify_lineage(a.restored,a.work,receipt)
     canonical_tree=exact.load_canonical_tree(tool)
     require(canonical_tree(root)==(PARENT_TREE,PARENT_ENTRIES),"V9_PARENT_TREE_DENIED")
+    print('V9_SYMLINK_COUNT='+str(sum(1 for p in root.rglob('*') if p.is_symlink())))
     result=emit(root,a.restored/"assets",a.out/"overlay")
     # Prove all original bytes and modes remain unchanged.
     require(canonical_tree(root)==(PARENT_TREE,PARENT_ENTRIES),"V9_PARENT_MUTATED")
