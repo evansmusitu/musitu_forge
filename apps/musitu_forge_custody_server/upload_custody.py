@@ -362,7 +362,7 @@ class UploadCustodyStore:
         record["next_chunk_index"] = index + 1
         _write_private_json(self._session_path(session_id), record, replace=True)
 
-    def _existing_image_receipt(self, record: Mapping[str, Any]) -> dict[str, Any]:
+    def _existing_bound_receipt(self, record: Mapping[str, Any]) -> dict[str, Any]:
         import base64
         from cryptography.exceptions import InvalidSignature
 
@@ -373,7 +373,7 @@ class UploadCustodyStore:
         signature = response.get("signature")
         if not isinstance(payload, dict) or not isinstance(signature, dict):
             raise ValueError("existing_receipt_format_invalid")
-        if record.get("media_kind") != "image" or payload.get("schema") != "musitu.forge.custody_receipt.v1" or payload.get("custody_status") != "SERVER_SEALED":
+        if record.get("media_kind") not in ("image", "video") or payload.get("schema") != "musitu.forge.custody_receipt.v1" or payload.get("custody_status") != "SERVER_SEALED":
             raise ValueError("existing_receipt_state_mismatch")
         for field in ("evidence_id", "asset_sha256", "envelope_sha256", "manifest_sha256"):
             if payload.get(field) != record[field]:
@@ -403,7 +403,7 @@ class UploadCustodyStore:
             if str(request.get(field) or "") != str(record[field]):
                 raise ValueError(f"commit_{field}_mismatch")
         if record.get("state") == "SERVER_SEALED":
-            return self._existing_image_receipt(record)
+            return self._existing_bound_receipt(record)
         if record.get("state") != "UPLOADING":
             raise ValueError("upload_session_not_committable")
         if int(record["next_chunk_index"]) != int(record["chunk_count"]):
@@ -444,7 +444,7 @@ class UploadCustodyStore:
         except FileExistsError:
             # A previous attempt may have sealed the receipt before updating
             # the session. Reuse only the original, authenticated exact binding.
-            response = self._existing_image_receipt(record)
+            response = self._existing_bound_receipt(record)
         record["state"] = "SERVER_SEALED"
         record["receipt_id"] = response["receipt"]["receipt_id"]
         _write_private_json(self._session_path(session_id), record, replace=True)

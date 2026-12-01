@@ -56,11 +56,7 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
             if str(request.get(field) or "") != str(record[field]):
                 raise ValueError(f"commit_{field}_mismatch")
 
-        if record.get("state") == "SERVER_SEALED":
-            return _read_private_json(
-                self._receipt_path(str(record["evidence_id"]))
-            )
-        if record.get("state") != "UPLOADING":
+        if record.get("state") not in ("UPLOADING", "SERVER_SEALED"):
             raise ValueError("upload_session_not_committable")
         if int(record["next_chunk_index"]) != int(record["chunk_count"]):
             raise ValueError("upload_incomplete")
@@ -87,6 +83,13 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
                 chunk_root=str(self._chunk_root(session_id)),
             )
             self._validate_derivation(record, derivation)
+
+        # Revalidate the derivation from the qualified runtime before
+        # recovering any previously signed video receipt. Do not accept
+        # a merely present file as proof of custody.
+        receipt_path = self._receipt_path(str(record["evidence_id"]))
+        if receipt_path.exists() or record.get("state") == "SERVER_SEALED":
+            return self._recover_video_receipt(record, derivation)
 
         receipt: dict[str, Any] = {
             "schema": "musitu.forge.custody_receipt.v1",
@@ -128,10 +131,10 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
             "receipt": signed["payload"],
             "signature": signed["signature"],
         }
-        _write_private_json(
-            self._receipt_path(str(record["evidence_id"])),
-            response,
-        )
+        try:
+            _write_private_json(receipt_path, response)
+        except FileExistsError:
+            return self._recover_video_receipt(record, derivation)
         record["state"] = "SERVER_SEALED"
         record["receipt_id"] = receipt["receipt_id"]
         if derivation is not None:
@@ -143,6 +146,34 @@ class DerivedUploadCustodyStore(UploadCustodyStore):
             record,
             replace=True,
         )
+        return response
+
+    def _recover_video_receipt(
+        self, record: dict[str, Any], derivation: Mapping[str, Any] | None,
+    ) -> dict[str, Any]:
+        if record.get("media_kind") != "video" or derivation is None:
+            raise ValueError("video_receipt_recovery_requires_derivation")
+        response = self._existing_bound_receipt(record)
+        payload = response["receipt"]
+        fields = {
+            "video_sequence_plan_sha256": derivation["video_sequence_plan_sha256"],
+            "video_sequence_derivation_status": derivation["derivation_status"],
+            "derived_frame_count": derivation["derived_frame_count"],
+            "derived_frames_manifest_sha256": derivation["manifest_sha256"],
+            "video_derivation_runtime": derivation["runtime"],
+            "v9_temporal_span_seconds": derivation["v9_temporal_span_seconds"],
+        }
+        for name, value in fields.items():
+            if payload.get(name) != value:
+                raise ValueError("existing_video_receipt_derivation_mismatch:" + name)
+        if record.get("state") == "SERVER_SEALED":
+            if record.get("derived_frames_manifest_sha256") != derivation["manifest_sha256"]:
+                raise ValueError("sealed_video_session_derivation_mismatch")
+            return response
+        record["state"] = "SERVER_SEALED"
+        record["receipt_id"] = payload["receipt_id"]
+        record["derived_frames_manifest_sha256"] = derivation["manifest_sha256"]
+        _write_private_json(self._session_path(str(record["session_id"])), record, replace=True)
         return response
 
     def _validate_derivation(
