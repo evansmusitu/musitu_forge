@@ -4,6 +4,9 @@ import hashlib
 import json
 import os
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -257,6 +260,59 @@ class FieldDatasetAdmissionTests(unittest.TestCase):
             )
             with self.assertRaises(PermissionError):
                 store.admit(evidence_id="evidence-1", technician_id="tech-1")
+
+    def test_concurrent_distinct_admissions_keep_both_assets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, bridge = _custody(root)
+            signer = _signer(root)
+            upload, _ = _sealed_upload(root, signer)
+            # Construct a second genuine, separately signed fixture from the
+            # existing test helper without changing the first receipt.
+            record = json.loads((upload / "sessions" / "session.json").read_text())
+            new_id = "evidence-2"
+            new_sid = "T" * 24
+            raw = b"\x89PNG\r\n\x1a\nMUSITU-SECOND-SYNTHETIC-IMAGE"
+            asset_sha = hashlib.sha256(raw).hexdigest()
+            m = record["manifest"]
+            m.update(evidence_id=new_id, asset_sha256=asset_sha, byte_length=len(raw), envelope_sha256="f"*64, view="label_closeup")
+            m["privacy_review"]["sanitized_sha256"] = asset_sha
+            m.pop("manifest_sha256")
+            m_sha = hashlib.sha256(json.dumps(m, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            m["manifest_sha256"] = m_sha
+            record.update(session_id=new_sid, evidence_id=new_id, asset_sha256=asset_sha, byte_length=len(raw), envelope_sha256="f"*64, manifest_sha256=m_sha, receipt_id="receipt-2")
+            _write600(upload / "sessions" / "session-2.json", record)
+            chunk = upload / "sessions" / (new_sid+".chunks")
+            chunk.mkdir(mode=0o700)
+            _write600(chunk / "00000000.bin", raw)
+            signed = signer.sign_envelope(dict(schema="musitu.forge.custody_receipt.v1", receipt_id="receipt-2", evidence_id=new_id, asset_sha256=asset_sha, envelope_sha256="f"*64, manifest_sha256=m_sha, custody_status="SERVER_SEALED", committed_at="2026-09-12T12:13:00+00:00"), schema="musitu.forge.signed_custody_receipt.v1")
+            _write600(upload / "receipts" / (hashlib.sha256(new_id.encode()).hexdigest()+".json"), dict(schema=signed["schema"], receipt=signed["payload"], signature=signed["signature"]))
+            a = FieldDatasetAdmissionStore(root=root/"dataset", upload_root=upload, bridge=bridge, receipt_signer=signer)
+            b = FieldDatasetAdmissionStore(root=root/"dataset", upload_root=upload, bridge=bridge, receipt_signer=signer)
+            first_loaded = threading.Event()
+            second_loaded = threading.Event()
+            orig_a, orig_b = a._load_manifest, b._load_manifest
+            def load_a():
+                value = orig_a()
+                first_loaded.set()
+                # Old code permits b to read the same stale manifest.
+                # Fixed code serializes this section; timeout releases a.
+                second_loaded.wait(timeout=1.5)
+                return value
+            def load_b():
+                value = orig_b()
+                second_loaded.set()
+                return value
+            with patch.object(a, "_load_manifest", side_effect=load_a), patch.object(b, "_load_manifest", side_effect=load_b):
+                with ThreadPoolExecutor(max_workers=2) as executor:
+                    x = executor.submit(a.admit, evidence_id="evidence-1", technician_id="tech-1")
+                    self.assertTrue(first_loaded.wait(5))
+                    y = executor.submit(b.admit, evidence_id=new_id, technician_id="tech-1")
+                    self.assertEqual(x.result(timeout=10)["status"], "ADMITTED_EXTERNAL_PROBE")
+                    self.assertEqual(y.result(timeout=10)["status"], "ADMITTED_EXTERNAL_PROBE")
+            final = load_field_manifest(a.manifest_path)
+            self.assertEqual({row.asset_id for row in final.assets}, {"evidence-1", new_id})
+            self.assertEqual(final.version, "admission-00000002")
 
     def test_tampered_signed_receipt_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
