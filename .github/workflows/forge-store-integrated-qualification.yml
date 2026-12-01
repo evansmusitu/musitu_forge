@@ -1,0 +1,33 @@
+name: FORGE reconciled Store trust qualification
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'handoff/store/**'
+      - '.github/workflows/forge-store-integrated-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  offline-trust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify reconciled admission client
+        run: python3 -m unittest discover -s handoff/store -p test_forge_store_admission.py -v
+      - name: Verify existing signed catalog trust
+        run: node --test handoff/store/signed-registry-v2.test.mjs
+      - name: Assert no activation of private admission workflow
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text=Path('.github/workflows/forge-store-admission.yml').read_text()
+          assert "github.ref == 'refs/heads/main'" in text
+          assert "github.ref_protected" in text
+          assert "vars.FORGE_STORE_ADMISSION_ENABLED == 'true'" in text
+          assert "FORGE_STORE_BINARY_UPLOAD_ENABLED: 'false'" in text
+          assert "FORGE_STORE_REVIEW_REQUEST_ENABLED: 'false'" in text
+          print('PRIVATE_ADMISSION_ACTIVATION_GUARDS_PRESENT')
+          PY
