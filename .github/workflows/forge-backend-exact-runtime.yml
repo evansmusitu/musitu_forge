@@ -7,7 +7,7 @@ name: FORGE backend exact-runtime regression
 
 on:
   push:
-    branches: [integration/forge-continuation-20261130]
+    branches: [integration/forge-continuation-20261130, integration/forge-store-product-qualification-20261201]
     paths:
       - 'apps/musitu_forge_custody_server/**'
       - 'qualification/backend/**'
