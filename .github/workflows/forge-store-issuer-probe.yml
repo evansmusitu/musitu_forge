@@ -48,7 +48,7 @@ jobs:
           rules=e.get('protection_rules',[])
           reviewers=[r for r in rules if r.get('type')=='required_reviewers']
           policy=e.get('deployment_branch_policy')
-          print(json.dumps({'environment_exists':True,'main_protected':main.get('protected') is True,
+          print(json.dumps({'environment_exists':True,'environment_node_id':e.get('node_id'),'main_protected':main.get('protected') is True,
            'protection_rule_types':[r.get('type') for r in rules],
            'required_reviewer_count':sum(len(r.get('reviewers',[])) for r in reviewers),
            'prevent_self_review':any(r.get('prevent_self_review') is True for r in reviewers),
