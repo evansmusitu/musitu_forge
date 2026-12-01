@@ -203,6 +203,9 @@ def quarantine(origin, commit, package, pending, path, fresh_assertion, transpor
     require(uploaded is None or uploaded == readback)
     return readback
 
+def request_review(*args):
+    raise ValueError("not implemented")
+
 def http_binary(url, path, length, bearer):
     parsed = urllib.parse.urlsplit(url)
     require(validate_origin(parsed.scheme + "://" + parsed.netloc) == parsed.scheme + "://" + parsed.netloc and

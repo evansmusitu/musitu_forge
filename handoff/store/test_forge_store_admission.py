@@ -3,7 +3,7 @@ import pathlib
 import tempfile
 import unittest
 import zipfile
-from forge_store_admission import validate_run, choose_artifact, measure_package, validate_origin, admit, quarantine
+from forge_store_admission import validate_run, choose_artifact, measure_package, validate_origin, admit, quarantine, request_review
 
 COMMIT = "a" * 40
 RUN = {"id": 42, "workflow_id": 77, "head_sha": COMMIT, "head_branch": "main",
@@ -134,6 +134,35 @@ class ClientTests(unittest.TestCase):
                 return {**receipt,"status":"approved"}
             with self.assertRaises(ValueError):
                 quarantine(ORIGIN, COMMIT, package, pending, path, fresh, wrong, upload)
+
+    def test_review_request_requires_exact_quarantined_receipt_and_readback(self):
+        package = {"artifactSha256": "c"*64, "artifactBytes": 17}
+        pending = {"id": "12345678-1234-4234-9234-123456789abc", "productId": "musitu-foundry-forge",
+                   "sourceCommit": COMMIT, **package, "status": "pending_artifact_verification"}
+        artifact = {**pending, "id": "87654321-4321-4321-8321-cba987654321", "admissionId": pending["id"],
+                    "status": "quarantined_unscanned"}
+        review = {**artifact, "id": "11111111-2222-4333-8444-555555555555", "artifactReceiptId": artifact["id"],
+                  "status": "requested_unreviewed"}
+        calls = []
+        def transport(method, url, body=None, bearer=None):
+            calls.append((method, url, body, bearer))
+            if url.endswith("/token"):return {"access_token":"fixture.signed.token","token_type":"Bearer"}
+            return review
+        self.assertEqual(request_review(ORIGIN, COMMIT, package, pending, artifact, lambda:"fixture-assertion", transport), review)
+        url = ORIGIN+"/v1/forge/admissions/"+pending["id"]+"/review-request"
+        self.assertEqual(calls,[("POST",ORIGIN+"/v1/forge/token",{"assertion":"fixture-assertion"},None),
+                                ("POST",url,{"artifactReceiptId":artifact["id"]},"fixture.signed.token"),
+                                ("GET",url,None,"fixture.signed.token")])
+        calls.clear()
+        for wrong in [{**artifact,"status":"approved"},{**artifact,"admissionId":artifact["id"]},{**artifact,"sourceCommit":"b"*40}]:
+            with self.assertRaises(ValueError):
+                request_review(ORIGIN, COMMIT, package, pending, wrong, lambda:"fixture-assertion", transport)
+        self.assertEqual(calls,[])
+        def bad_response(method,url,body=None,bearer=None):
+            if url.endswith("/token"):return {"access_token":"fixture.signed.token","token_type":"Bearer"}
+            return {**review,"status":"approved"}
+        with self.assertRaises(ValueError):
+            request_review(ORIGIN,COMMIT,package,pending,artifact,lambda:"fixture-assertion",bad_response)
 
 if __name__ == "__main__":
     unittest.main()
