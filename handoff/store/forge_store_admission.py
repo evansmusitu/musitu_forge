@@ -48,7 +48,10 @@ def choose_artifact(doc, name, run_id, commit):
             positive(a.get("size_in_bytes")) and a["size_in_bytes"] <= MAX_BYTES and
             isinstance(a.get("digest"), str) and re.fullmatch(r"sha256:[a-f0-9]{64}", a["digest"]))
     require(isinstance(a.get("workflow_run"), dict) and a["workflow_run"].get("id") == run_id and
-            a["workflow_run"].get("head_sha") == commit)
+            a["workflow_run"].get("head_sha") == commit and
+            a["workflow_run"].get("repository_id") == REPO_ID and
+            a["workflow_run"].get("head_repository_id") == REPO_ID and
+            a["workflow_run"].get("head_branch") == "main")
     return a
 def safe_member(name):
     if not isinstance(name, str) or not name or len(name) > 512 or "\\" in name or "\0" in name or ":" in name:
@@ -85,6 +88,8 @@ def measure_package(path, expected_digest, member, destination=None):
             chosen = None
             for info in infos:
                 require(safe_member(info.filename) and info.filename not in names)
+                require(pathlib.PurePosixPath(info.filename).name.casefold() !=
+                        "non_distributable_qualification_build.txt")
                 names.add(info.filename)
                 mode = stat.S_IFMT(info.external_attr >> 16)
                 require(mode in (0, stat.S_IFREG, stat.S_IFDIR) and not (info.flag_bits & 1))
