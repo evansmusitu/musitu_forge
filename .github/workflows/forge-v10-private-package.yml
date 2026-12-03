@@ -1,0 +1,19 @@
+name: FORGE V10 private Linux package qualification
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'qualification/package/**'
+      - '.github/workflows/forge-v10-private-package.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test actual installable customer runtime
+        run: sudo python3 qualification/package/test_installed_v10.py
