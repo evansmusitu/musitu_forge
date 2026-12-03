@@ -6,6 +6,7 @@ on:
       - 'qualification/backend/v10_registry_candidate.py'
       - 'qualification/backend/v10_fresh_mastery.py'
       - 'qualification/backend/v10_successor_ci.py'
+      - 'qualification/backend/v10_candidate_gate.py'
       - '.github/workflows/forge-v10-successor.yml'
 permissions:
   contents: read
@@ -25,7 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
-      - name: Append registry successor and run fresh internal mastery
+      - name: Verify registry, fresh mastery and explicit V10 runtime gate
         run: |
           sudo python3 qualification/backend/v10_successor_ci.py --restored "$RUNNER_TEMP/forge-restored" --app "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/forge-work" --out "$RUNNER_TEMP/forge-evidence"
       - name: Retain only aggregate evidence
