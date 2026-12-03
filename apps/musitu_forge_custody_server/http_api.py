@@ -572,10 +572,17 @@ class ForgeMobileAuthorityHandler(BaseHTTPRequestHandler):
     def _handle_failure(self, exc: Exception) -> None:
         if isinstance(exc, VideoDerivationPending):
             self._error(HTTPStatus.TOO_EARLY, str(exc))
-        elif isinstance(exc, PermissionError):
-            self._error(HTTPStatus.UNAUTHORIZED, str(exc))
         elif isinstance(exc, FileExistsError):
             self._error(HTTPStatus.CONFLICT, "upload_chunk_already_exists")
+        elif isinstance(exc, OSError) and exc.errno is not None:
+            # An operating-system failure (for example EPERM from a filesystem
+            # that cannot create hard links) is a server fault, not an
+            # authorization decision, even when Python raises it as
+            # PermissionError. Its text carries internal paths and identifiers,
+            # so it is never echoed to the client.
+            self._error(HTTPStatus.INTERNAL_SERVER_ERROR, "internal_server_error")
+        elif isinstance(exc, PermissionError):
+            self._error(HTTPStatus.UNAUTHORIZED, str(exc))
         elif isinstance(exc, RuntimeError) and str(exc) in {
             "custody_upload_store_not_configured",
             "review_status_signer_not_configured",
