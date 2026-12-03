@@ -1,0 +1,36 @@
+name: FORGE continuation public source snapshot
+on:
+  push:
+    branches: [handoff/forge-source-export-20261203]
+    paths: ['.github/workflows/forge-continuation-source-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5bb94f2cf17fcc13b4b5ea789038a4787d618174
+          persist-credentials: false
+      - name: Export existing public tracked source only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "5bb94f2cf17fcc13b4b5ea789038a4787d618174"
+          mkdir -p "$RUNNER_TEMP/handoff"
+          git archive --format=tar.gz --prefix=forge-source/ -o "$RUNNER_TEMP/handoff/forge-source-5bb94f2cf17fcc13b4b5ea789038a4787d618174.tar.gz" HEAD
+          git ls-tree -r HEAD > "$RUNNER_TEMP/handoff/FORGE_GIT_TREE.txt"
+          git init -q "$RUNNER_TEMP/store"
+          git -C "$RUNNER_TEMP/store" fetch --depth=1 https://github.com/evansmusitu/mft-axiom-build.git c071f8fad05c6a848df30a77d0cafdbe0bfebba3
+          test "$(git -C "$RUNNER_TEMP/store" rev-parse FETCH_HEAD)" = "c071f8fad05c6a848df30a77d0cafdbe0bfebba3"
+          git -C "$RUNNER_TEMP/store" archive --format=tar.gz --prefix=store-source/ -o "$RUNNER_TEMP/handoff/store-forge-source-c071f8fad05c6a848df30a77d0cafdbe0bfebba3.tar.gz" FETCH_HEAD store/phase1 evidence/musitu-store
+          git -C "$RUNNER_TEMP/store" ls-tree -r FETCH_HEAD -- store/phase1 evidence/musitu-store > "$RUNNER_TEMP/handoff/STORE_GIT_TREE.txt"
+          cd "$RUNNER_TEMP/handoff"
+          sha256sum *.tar.gz *_GIT_TREE.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-continuation-public-source
+          path: ${{ runner.temp }}/handoff/
+          retention-days: 7
+          if-no-files-found: error
