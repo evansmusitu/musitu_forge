@@ -1,0 +1,33 @@
+name: FORGE authenticated private package readback
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Exact successful private delivery run on protected main
+        required: true
+        type: string
+      expected_commit:
+        description: Exact protected main source commit
+        required: true
+        type: string
+permissions: {}
+jobs:
+  readback:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.sha == inputs.expected_commit
+    environment: forge-store
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write # Draft-release read requires push access; this code only issues GET requests.
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retrieve and verify private draft bytes; no admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          DELIVERY_RUN: ${{ inputs.build_run_id }}
+        run: python3 handoff/store/private_admission_preflight.py --run-id "$DELIVERY_RUN" --commit "$EXPECTED_COMMIT"

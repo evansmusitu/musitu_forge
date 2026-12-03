@@ -1,0 +1,133 @@
+"""Verify owner-only draft bytes before a separately authorized metadata admission.
+
+This module has no token exchange, enrollment, publication or admission writes.
+Its result is package identity, not distribution authorization.
+"""
+import argparse,json,os,re,resource,stat,subprocess,sys,tempfile,urllib.parse,zipfile
+from pathlib import Path
+from forge_store_admission import validate_run,choose_artifact,gh_json,hash_stream,require,positive,DIGEST
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from qualification.package import private_delivery as delivery
+
+WORKFLOW_PATH=".github/workflows/forge-v10-private-main-delivery.yml"
+NAMES={"PACKAGE_BUILD_RECEIPT.json","PRIVATE_DELIVERY_RECEIPT.json"}
+MAX_RECEIPT=65536
+
+def strict_object(items):
+    result={}
+    for key,value in items:
+        require(key not in result)
+        result[key]=value
+    return result
+
+def read_receipts(archive,expected_digest):
+    require(archive.is_file() and not archive.is_symlink() and 0<archive.stat().st_size<=2*MAX_RECEIPT)
+    with archive.open("rb") as f:digest,_=hash_stream(f)
+    require(expected_digest=="sha256:"+digest)
+    try:
+        with zipfile.ZipFile(archive) as z:
+            entries=z.infolist()
+            require(len(entries)==2 and {x.filename for x in entries}==NAMES)
+            documents={}
+            for item in entries:
+                require(not item.is_dir() and not item.flag_bits&1 and stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG) and 0<item.file_size<=MAX_RECEIPT)
+                with z.open(item) as stream:raw=stream.read(MAX_RECEIPT+1)
+                require(len(raw)==item.file_size)
+                value=json.loads(raw,object_pairs_hook=strict_object)
+                require(isinstance(value,dict))
+                documents[item.filename]=value
+            return documents["PACKAGE_BUILD_RECEIPT.json"],documents["PRIVATE_DELIVERY_RECEIPT.json"]
+    except (OSError,RuntimeError,zipfile.BadZipFile,UnicodeError,TypeError):
+        raise ValueError("PRIVATE_PREFLIGHT_RECEIPT_DENIED") from None
+
+def verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied):
+    require(proof.get("schema")=="musitu.forge.v10.private_delivery.v1" and proof.get("source_commit")==commit and type(proof.get("build_run_id")) is int and proof["build_run_id"]==run_id)
+    require(positive(proof.get("release_id")) and positive(proof.get("asset_id")))
+    require(proof.get("authenticated_byte_readback") is True and proof.get("anonymous_access_denied") is True and proof.get("draft") is True and proof.get("production_authorized") is False and proof.get("public_distribution_authorized") is False)
+    require(build.get("package")==proof.get("package")==delivery.NAME and isinstance(build.get("package_sha256"),str) and DIGEST.fullmatch(build["package_sha256"]) and build["package_sha256"]==proof.get("package_sha256"))
+    require(positive(build.get("package_bytes")) and build["package_bytes"]<=delivery.MAX_BYTES and type(proof.get("package_bytes")) is int and build["package_bytes"]==proof["package_bytes"])
+    delivery.verify_draft(release,"forge-v10-private-"+commit+"-"+str(run_id),commit)
+    require(release["id"]==proof["release_id"])
+    assets=release.get("assets")
+    require(isinstance(assets,list) and len(assets)==1 and isinstance(assets[0],dict))
+    a=assets[0]
+    require(type(a.get("id")) is int and a["id"]==proof["asset_id"] and a.get("name")==delivery.NAME and a.get("state")=="uploaded" and type(a.get("size")) is int and a["size"]==build["package_bytes"] and a.get("digest")=="sha256:"+build["package_sha256"])
+    require(anonymous_denied(f"repos/{delivery.REPO}/releases/{release['id']}") is True and anonymous_denied(f"repos/{delivery.REPO}/releases/assets/{a['id']}") is True)
+    return a
+
+def verify_candidate(run,run_id,workflow_id,commit,archive,expected_digest,release,package,*,anonymous_denied):
+    validate_run(run,run_id,workflow_id,commit)
+    require(run.get("event")=="workflow_dispatch" and run.get("path")==WORKFLOW_PATH)
+    build,proof=read_receipts(archive,expected_digest)
+    verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied)
+    with tempfile.TemporaryDirectory(prefix="forge-preflight-receipt-") as temp:
+        receipt=Path(temp)/"PACKAGE_BUILD_RECEIPT.json"
+        receipt.write_text(json.dumps(build))
+        delivery.verify_package(package,receipt,commit)
+    return {"artifactSha256":build["package_sha256"],"artifactBytes":build["package_bytes"]}
+
+def retrieve_candidate(run_id,workflow_id,commit,*,provider,download,anonymous_denied):
+    prefix="repos/"+delivery.REPO+"/"
+    def current_main():
+        branch=provider(prefix+"branches/main")
+        require(branch.get("protected") is True and branch.get("commit",{}).get("sha")==commit)
+    current_main()
+    run=provider(prefix+"actions/runs/"+str(run_id))
+    validate_run(run,run_id,workflow_id,commit)
+    require(run.get("event")=="workflow_dispatch" and run.get("path")==WORKFLOW_PATH)
+    name="forge-private-main-package-receipt"
+    artifacts=provider(prefix+"actions/runs/"+str(run_id)+"/artifacts?"+urllib.parse.urlencode({"name":name,"per_page":100}))
+    artifact=choose_artifact(artifacts,name,run_id,commit)
+    require(artifact["size_in_bytes"]<=2*MAX_RECEIPT)
+    with tempfile.TemporaryDirectory(prefix="forge-private-preflight-") as temp:
+        root=Path(temp);archive=root/"receipt.zip"
+        download(prefix+"actions/artifacts/"+str(artifact["id"])+"/zip",archive,2*MAX_RECEIPT)
+        require(archive.is_file() and not archive.is_symlink() and archive.stat().st_size==artifact["size_in_bytes"])
+        build,proof=read_receipts(archive,artifact["digest"])
+        require(positive(proof.get("release_id")))
+        endpoint=prefix+"releases/"+str(proof["release_id"])
+        release=provider(endpoint)
+        asset=verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied)
+        current_main()
+        package=root/delivery.NAME
+        download(prefix+"releases/assets/"+str(asset["id"]),package,build["package_bytes"])
+        # Re-read the draft after downloading; a publication or replacement during
+        # retrieval is not an acceptable private candidate.
+        result=verify_candidate(run,run_id,workflow_id,commit,archive,artifact["digest"],provider(endpoint),package,anonymous_denied=anonymous_denied)
+        current_main()
+        return result
+
+def download_authenticated(endpoint,destination,limit):
+    # Only exact GitHub repository asset endpoints are allowed. No external
+    # URLs, credential logging, retries, or package publication.
+    require(re.fullmatch(r"repos/evansmusitu/musitu_forge/(actions/artifacts/[1-9][0-9]{0,19}/zip|releases/assets/[1-9][0-9]{0,19})",endpoint) is not None)
+    require(positive(limit) and limit<=delivery.MAX_BYTES)
+    def cap_file():
+        resource.setrlimit(resource.RLIMIT_FSIZE,(limit,limit))
+    fd=os.open(destination,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,"wb") as out:
+            p=subprocess.run(["gh","api","-H","Accept: application/octet-stream",endpoint],stdout=out,stderr=subprocess.DEVNULL,timeout=900,check=False,preexec_fn=cap_file)
+            require(p.returncode==0)
+        require(0<destination.stat().st_size<=limit)
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise ValueError("PRIVATE_PREFLIGHT_DOWNLOAD_DENIED") from None
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--run-id",type=int,required=True)
+    p.add_argument("--commit",required=True)
+    a=p.parse_args()
+    try:
+        require(os.environ.get("GITHUB_REPOSITORY")==delivery.REPO and os.environ.get("GITHUB_REPOSITORY_ID")==delivery.REPO_ID and os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_REF_PROTECTED")=="true" and os.environ.get("GITHUB_SHA")==a.commit and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
+        workflow=gh_json("repos/"+delivery.REPO+"/actions/workflows/forge-v10-private-main-delivery.yml")
+        require(workflow.get("path")==WORKFLOW_PATH and workflow.get("state")=="active" and positive(workflow.get("id")))
+        delivery.verify_owner_access()
+        result=retrieve_candidate(a.run_id,workflow["id"],a.commit,provider=gh_json,download=download_authenticated,anonymous_denied=delivery.anonymous_denied)
+        print("FORGE_PRIVATE_RETRIEVAL_VERIFIED="+json.dumps(result,sort_keys=True))
+        return 0
+    except Exception:
+        print("FORGE_PRIVATE_RETRIEVAL_DENIED",file=sys.stderr)
+        return 1
+if __name__=="__main__":raise SystemExit(main())
