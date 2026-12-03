@@ -66,35 +66,64 @@ def verify_candidate(run,run_id,workflow_id,commit,archive,expected_digest,relea
         delivery.verify_package(package,receipt,commit)
     return {"artifactSha256":build["package_sha256"],"artifactBytes":build["package_bytes"]}
 
-def retrieve_candidate(run_id,workflow_id,commit,*,provider,download,anonymous_denied):
+class ReadbackFailure(ValueError):
+    """Only constant stage labels may reach public workflow logs."""
+
+def checked(stage, operation):
+    try:
+        return operation()
+    except ReadbackFailure:
+        raise
+    except Exception:
+        raise ReadbackFailure(stage) from None
+
+def retrieve_candidate(run_id,workflow_id,commit,*,provider,download,anonymous_denied,verifier_commit=None):
     prefix="repos/"+delivery.REPO+"/"
+    verifier=commit if verifier_commit is None else verifier_commit
+    require(re.fullmatch(r"[a-f0-9]{40}",commit) and re.fullmatch(r"[a-f0-9]{40}",verifier))
     def current_main():
         branch=provider(prefix+"branches/main")
-        require(branch.get("protected") is True and branch.get("commit",{}).get("sha")==commit)
-    current_main()
-    run=provider(prefix+"actions/runs/"+str(run_id))
-    validate_run(run,run_id,workflow_id,commit)
-    require(run.get("event")=="workflow_dispatch" and run.get("path")==WORKFLOW_PATH)
+        require(branch.get("protected") is True and branch.get("commit",{}).get("sha")==verifier)
+    checked("PROTECTED_MAIN",current_main)
+    if verifier!=commit:
+        # A readback-only verifier may advance after a delivery. The exact
+        # historical delivery must be an ancestor of the exact protected verifier.
+        # No admission or publication authority is created by this exception.
+        def ancestry():
+            comparison=provider(prefix+"compare/"+commit+"..."+verifier)
+            require(comparison.get("status")=="ahead" and comparison.get("behind_by")==0 and positive(comparison.get("ahead_by")) and comparison.get("base_commit",{}).get("sha")==commit and comparison.get("merge_base_commit",{}).get("sha")==commit)
+        checked("DELIVERY_ANCESTRY",ancestry)
+    def qualified_run():
+        run=provider(prefix+"actions/runs/"+str(run_id))
+        validate_run(run,run_id,workflow_id,commit)
+        require(run.get("event")=="workflow_dispatch" and run.get("path")==WORKFLOW_PATH)
+        return run
+    run=checked("DELIVERY_RUN_METADATA",qualified_run)
     name="forge-private-main-package-receipt"
-    artifacts=provider(prefix+"actions/runs/"+str(run_id)+"/artifacts?"+urllib.parse.urlencode({"name":name,"per_page":100}))
-    artifact=choose_artifact(artifacts,name,run_id,commit)
-    require(artifact["size_in_bytes"]<=2*MAX_RECEIPT)
+    def qualified_artifact():
+        artifacts=provider(prefix+"actions/runs/"+str(run_id)+"/artifacts?"+urllib.parse.urlencode({"name":name,"per_page":100}))
+        artifact=choose_artifact(artifacts,name,run_id,commit)
+        require(artifact["size_in_bytes"]<=2*MAX_RECEIPT)
+        return artifact
+    artifact=checked("RECEIPT_METADATA",qualified_artifact)
     with tempfile.TemporaryDirectory(prefix="forge-private-preflight-") as temp:
         root=Path(temp);archive=root/"receipt.zip"
-        download(prefix+"actions/artifacts/"+str(artifact["id"])+"/zip",archive,2*MAX_RECEIPT)
-        require(archive.is_file() and not archive.is_symlink() and archive.stat().st_size==artifact["size_in_bytes"])
-        build,proof=read_receipts(archive,artifact["digest"])
-        require(positive(proof.get("release_id")))
+        checked("RECEIPT_DOWNLOAD",lambda:download(prefix+"actions/artifacts/"+str(artifact["id"])+"/zip",archive,2*MAX_RECEIPT))
+        def qualified_receipts():
+            require(archive.is_file() and not archive.is_symlink() and archive.stat().st_size==artifact["size_in_bytes"])
+            build,proof=read_receipts(archive,artifact["digest"])
+            require(positive(proof.get("release_id")))
+            return build,proof
+        build,proof=checked("RECEIPT_ARCHIVE",qualified_receipts)
         endpoint=prefix+"releases/"+str(proof["release_id"])
-        release=provider(endpoint)
-        asset=verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied)
-        current_main()
+        release=checked("RELEASE_METADATA",lambda:provider(endpoint))
+        asset=checked("PRIVATE_METADATA",lambda:verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied))
+        checked("PROTECTED_MAIN",current_main)
         package=root/delivery.NAME
-        download(prefix+"releases/assets/"+str(asset["id"]),package,build["package_bytes"])
-        # Re-read the draft after downloading; a publication or replacement during
-        # retrieval is not an acceptable private candidate.
-        result=verify_candidate(run,run_id,workflow_id,commit,archive,artifact["digest"],provider(endpoint),package,anonymous_denied=anonymous_denied)
-        current_main()
+        checked("PACKAGE_DOWNLOAD",lambda:download(prefix+"releases/assets/"+str(asset["id"]),package,build["package_bytes"]))
+        final_release=checked("FINAL_RELEASE_METADATA",lambda:provider(endpoint))
+        result=checked("PACKAGE_VERIFICATION",lambda:verify_candidate(run,run_id,workflow_id,commit,archive,artifact["digest"],final_release,package,anonymous_denied=anonymous_denied))
+        checked("PROTECTED_MAIN",current_main)
         return result
 
 def download_authenticated(endpoint,destination,limit):
@@ -118,16 +147,27 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--run-id",type=int,required=True)
     p.add_argument("--commit",required=True)
+    p.add_argument("--verifier-commit")
     a=p.parse_args()
+    verifier=a.commit if a.verifier_commit is None else a.verifier_commit
     try:
-        require(os.environ.get("GITHUB_REPOSITORY")==delivery.REPO and os.environ.get("GITHUB_REPOSITORY_ID")==delivery.REPO_ID and os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_REF_PROTECTED")=="true" and os.environ.get("GITHUB_SHA")==a.commit and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
-        workflow=gh_json("repos/"+delivery.REPO+"/actions/workflows/forge-v10-private-main-delivery.yml")
-        require(workflow.get("path")==WORKFLOW_PATH and workflow.get("state")=="active" and positive(workflow.get("id")))
-        delivery.verify_owner_access()
-        result=retrieve_candidate(a.run_id,workflow["id"],a.commit,provider=gh_json,download=download_authenticated,anonymous_denied=delivery.anonymous_denied)
+        def authority():
+            require(re.fullmatch(r"[a-f0-9]{40}",a.commit) and re.fullmatch(r"[a-f0-9]{40}",verifier))
+            require(os.environ.get("GITHUB_REPOSITORY")==delivery.REPO and os.environ.get("GITHUB_REPOSITORY_ID")==delivery.REPO_ID and os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_REF_PROTECTED")=="true" and os.environ.get("GITHUB_SHA")==verifier and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
+        checked("VERIFIER_AUTHORITY",authority)
+        def qualified_workflow():
+            workflow=gh_json("repos/"+delivery.REPO+"/actions/workflows/forge-v10-private-main-delivery.yml")
+            require(workflow.get("path")==WORKFLOW_PATH and workflow.get("state")=="active" and positive(workflow.get("id")))
+            return workflow
+        workflow=checked("WORKFLOW_METADATA",qualified_workflow)
+        checked("OWNER_ACCESS",delivery.verify_owner_access)
+        result=retrieve_candidate(a.run_id,workflow["id"],a.commit,provider=gh_json,download=download_authenticated,anonymous_denied=delivery.anonymous_denied,verifier_commit=verifier)
         print("FORGE_PRIVATE_RETRIEVAL_VERIFIED="+json.dumps(result,sort_keys=True))
         return 0
+    except ReadbackFailure as e:
+        print("FORGE_PRIVATE_RETRIEVAL_DENIED: "+str(e),file=sys.stderr)
+        return 1
     except Exception:
-        print("FORGE_PRIVATE_RETRIEVAL_DENIED",file=sys.stderr)
+        print("FORGE_PRIVATE_RETRIEVAL_DENIED: UNCLASSIFIED",file=sys.stderr)
         return 1
 if __name__=="__main__":raise SystemExit(main())
