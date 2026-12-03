@@ -3,7 +3,8 @@ on:
   push:
     branches: [integration/forge-store-product-qualification-20261201]
     paths:
-      - 'qualification/package/**'
+      - 'qualification/package/build_v10_deb.py'
+      - 'qualification/package/test_installed_v10.py'
       - 'qualification/backend/v10_*'
       - '.github/workflows/forge-v10-private-package.yml'
 permissions:

@@ -1,0 +1,16 @@
+name: FORGE private package delivery offline regression
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths: ['qualification/package/private_delivery.py','qualification/package/test_private_delivery.py','.github/workflows/forge-private-delivery-tests.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 qualification/package/test_private_delivery.py
