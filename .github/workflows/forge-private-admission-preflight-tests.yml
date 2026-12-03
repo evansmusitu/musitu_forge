@@ -1,0 +1,21 @@
+name: FORGE private admission preflight offline tests
+on:
+  push:
+    branches: [integration/forge-private-admission-preflight-20261203]
+    paths:
+      - 'handoff/store/private_admission_preflight.py'
+      - 'handoff/store/test_private_admission_preflight.py'
+      - '.github/workflows/forge-private-admission-preflight-tests.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test private draft preflight and preserve existing trust checks
+        run: |
+          python3 -m unittest discover -s handoff/store -p 'test_*admission*.py' -v

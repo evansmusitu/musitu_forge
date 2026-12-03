@@ -1,0 +1,53 @@
+"""Offline tests for private draft package preflight; actual Debian fixture bytes."""
+import hashlib,json,subprocess,tempfile,unittest,zipfile
+from pathlib import Path
+import forge_store_admission as admission
+import private_admission_preflight as preflight
+
+COMMIT="a"*40
+RUN=42
+WORKFLOW=77
+REPO_ID=1475546994
+NAME="musitu-forge-v10-private_10.0.0~private1_amd64.deb"
+class PrivatePreflight(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name);self.package=self.root/NAME
+        stage=self.root/"stage";(stage/"DEBIAN").mkdir(parents=True)
+        (stage/"DEBIAN/control").write_text("Package: musitu-forge-v10-private\nVersion: 10.0.0~private1\nArchitecture: amd64\nMaintainer: Fixture <fixture@example.invalid>\nDescription: Fixture only\n")
+        subprocess.run(["dpkg-deb","--root-owner-group","--build",str(stage),str(self.package)],check=True,capture_output=True)
+        self.sha=hashlib.sha256(self.package.read_bytes()).hexdigest();self.size=self.package.stat().st_size
+        self.build=dict(schema="musitu.forge.v10.private_package_build.v1",source_commit=COMMIT,package=NAME,package_sha256=self.sha,package_bytes=self.size,architecture="amd64",runtime_gate=True,customer_cli_tests=4,installation_verified=True,installed_regressions_passed=3,uninstall_verified=True,distribution_authorized=False,production_authorized=False,tree_audit={"complete_private_pem_scan_passed":True})
+        self.delivery=dict(schema="musitu.forge.v10.private_delivery.v1",source_commit=COMMIT,build_run_id=RUN,release_id=100,asset_id=101,package=NAME,package_sha256=self.sha,package_bytes=self.size,authenticated_byte_readback=True,anonymous_access_denied=True,draft=True,production_authorized=False,public_distribution_authorized=False)
+        self.run=dict(id=RUN,workflow_id=WORKFLOW,head_sha=COMMIT,head_branch="main",head_repository={"id":REPO_ID},status="completed",conclusion="success",event="workflow_dispatch",path=".github/workflows/forge-v10-private-main-delivery.yml")
+        self.release=dict(id=100,draft=True,published_at=None,tag_name="forge-v10-private-"+COMMIT+"-"+str(RUN),target_commitish=COMMIT,assets=[dict(id=101,name=NAME,state="uploaded",size=self.size,digest="sha256:"+self.sha)])
+        self.archive=self.root/"receipt.zip"
+    def bundle(self,extra=None):
+        with zipfile.ZipFile(self.archive,"w") as z:
+            z.writestr("PACKAGE_BUILD_RECEIPT.json",json.dumps(self.build))
+            z.writestr("PRIVATE_DELIVERY_RECEIPT.json",json.dumps(self.delivery))
+            if extra:z.writestr(extra,b"x")
+        return "sha256:"+hashlib.sha256(self.archive.read_bytes()).hexdigest()
+    def test_exact_private_draft_binds_real_package_bytes(self):
+        digest=self.bundle()
+        result=preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda endpoint:True)
+        self.assertEqual(result,{"artifactSha256":self.sha,"artifactBytes":self.size})
+    def test_public_or_mismatched_draft_is_denied(self):
+        digest=self.bundle()
+        for run,release,anonymous in [(self.run,{**self.release,"draft":False},True),(self.run,self.release,False),({**self.run,"event":"push"},self.release,True),({**self.run,"path":".github/workflows/other.yml"},self.release,True),(self.run,{**self.release,"assets":[{**self.release["assets"][0],"id":102}]},True)]:
+            with self.assertRaises(ValueError):
+                preflight.verify_candidate(run,RUN,WORKFLOW,COMMIT,self.archive,digest,release,self.package,anonymous_denied=lambda endpoint:anonymous)
+    def test_tampered_receipts_and_bytes_are_denied(self):
+        for change in [{"build_run_id":43},{"authenticated_byte_readback":False},{"package_sha256":"b"*64},{"public_distribution_authorized":True}]:
+            old=self.delivery;self.delivery={**old,**change}
+            with self.assertRaises(ValueError):
+                preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,self.bundle(),self.release,self.package,anonymous_denied=lambda _:True)
+            self.delivery=old
+        digest=self.bundle(extra="NON_DISTRIBUTABLE_QUALIFICATION_BUILD.txt")
+        with self.assertRaises(ValueError):
+            preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
+        digest=self.bundle()
+        with self.package.open("ab") as f:f.write(b"x")
+        with self.assertRaises(ValueError):
+            preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
+if __name__=="__main__":unittest.main(verbosity=2)
