@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Mapping
@@ -16,6 +17,14 @@ from .upload_custody import UploadCustodyStore, VideoDerivationPending
 
 MAX_JSON_REQUEST_BYTES = 32_768
 MAX_UPLOAD_CHUNK_BYTES = 512 * 1024
+# An error answered before the declared request body is read leaves those bytes
+# unread when the connection closes, and TCP then resets the connection. A proxy
+# in front of this origin can lose the already-sent response to that reset and
+# report a transport failure instead (the live Modal relay turned a contracted
+# 503 into HTTP 500). Before closing, discard at most the largest body any route
+# accepts, within a short deadline. Larger or unframed bodies are never drained.
+MAX_LINGERING_DRAIN_BYTES = MAX_UPLOAD_CHUNK_BYTES
+LINGERING_DRAIN_SECONDS = 2.0
 MAX_QUERY_FIELDS = 16
 _QUERY_HEX_DIGITS = frozenset("0123456789abcdefABCDEF")
 
@@ -183,9 +192,59 @@ class ForgeMobileAuthorityHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     server_version = "MUSITU-FORGE-Authority"
     sys_version = ""
+    # Declared request-body bytes of the current request that no route has read.
+    _pending_body_length = 0
 
     def log_message(self, _format: str, *_args: Any) -> None:
         return
+
+    def handle_one_request(self) -> None:
+        self._pending_body_length = 0
+        try:
+            super().handle_one_request()
+        finally:
+            if self.close_connection:
+                self._drain_unread_request_body()
+
+    def _drainable_declared_body_length(self) -> int:
+        # Only a single, canonical Content-Length within the largest accepted body
+        # is drained. Expect requests are never drained: this server does not
+        # invite their body (see handle_expect_100), so waiting for it would only
+        # hold the connection open.
+        if self.headers.get_all("Transfer-Encoding") or self.headers.get_all("Expect"):
+            return 0
+        values = self.headers.get_all("Content-Length") or []
+        if len(values) != 1:
+            return 0
+        raw = values[0].strip()
+        if not raw or len(raw) > 10 or not raw.isascii() or not raw.isdigit():
+            return 0
+        length = int(raw)
+        return length if 0 < length <= MAX_LINGERING_DRAIN_BYTES else 0
+
+    def _drain_unread_request_body(self) -> None:
+        remaining = self._pending_body_length
+        self._pending_body_length = 0
+        if remaining <= 0:
+            return
+        deadline = time.monotonic() + LINGERING_DRAIN_SECONDS
+        # read1() performs at most one socket read, so each wait is bounded by
+        # the remaining budget; an unbuffered rfile is read directly.
+        read = getattr(self.rfile, "read1", None) or self.rfile.read
+        try:
+            while remaining > 0:
+                budget = deadline - time.monotonic()
+                if budget <= 0:
+                    return
+                self.connection.settimeout(budget)
+                chunk = read(min(remaining, 65_536))
+                if not chunk:
+                    return
+                remaining -= len(chunk)
+        except (OSError, ValueError):
+            # Timed out, reset or already closed: the connection is being
+            # discarded either way and the response has already been written.
+            return
 
     def send_error(
         self,
@@ -219,6 +278,7 @@ class ForgeMobileAuthorityHandler(BaseHTTPRequestHandler):
     def parse_request(self) -> bool:
         if not super().parse_request():
             return False
+        self._pending_body_length = self._drainable_declared_body_length()
         try:
             # HTTP/0.9 has no response-header model and would bypass every
             # MUSITU response-security header. Reject it before route handling.
@@ -425,6 +485,9 @@ class ForgeMobileAuthorityHandler(BaseHTTPRequestHandler):
         length = self._validated_content_length(required=True)
         if length <= 0 or length > maximum_bytes:
             raise ValueError("request_size_invalid")
+        # From here the route owns the body; a short read means the peer stopped
+        # sending, so there is nothing left to drain on close.
+        self._pending_body_length = 0
         raw = self.rfile.read(length)
         if len(raw) != length:
             raise ValueError("request_body_incomplete")
