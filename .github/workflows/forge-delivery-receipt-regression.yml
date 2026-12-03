@@ -1,0 +1,19 @@
+name: FORGE delivery receipt filesystem regression
+on:
+  push:
+    branches: [integration/forge-private-delivery-receipt-permission-20261203]
+    paths:
+      - 'qualification/package/test_delivery_receipt_permissions.py'
+      - '.github/workflows/forge-v10-private-main-delivery.yml'
+      - '.github/workflows/forge-delivery-receipt-regression.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 qualification/package/test_delivery_receipt_permissions.py
