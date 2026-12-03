@@ -1,7 +1,7 @@
 name: FORGE consolidated V10 owner candidate qualification
 on:
   push:
-    branches: [integration/forge-store-product-qualification-20261201]
+    branches: [integration/forge-store-product-qualification-20261201, main]
     paths:
       - 'qualification/package/consolidate_v10_baseline.py'
       - '.github/workflows/forge-v10-consolidated.yml'
@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   package:
+    if: github.repository == 'evansmusitu/musitu_forge' && (github.ref == 'refs/heads/integration/forge-store-product-qualification-20261201' || (github.ref == 'refs/heads/main' && github.ref_protected))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -58,6 +59,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   historical-baseline:
+    if: github.repository == 'evansmusitu/musitu_forge' && (github.ref == 'refs/heads/integration/forge-store-product-qualification-20261201' || (github.ref == 'refs/heads/main' && github.ref_protected))
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
