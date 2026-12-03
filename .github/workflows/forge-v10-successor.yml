@@ -1,0 +1,38 @@
+name: FORGE V10 registry and fresh mastery qualification
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'qualification/backend/v10_registry_candidate.py'
+      - 'qualification/backend/v10_fresh_mastery.py'
+      - 'qualification/backend/v10_successor_ci.py'
+      - '.github/workflows/forge-v10-successor.yml'
+permissions:
+  contents: read
+jobs:
+  successor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write # Required for reading existing private draft handoff assets; no provider or release writes.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install sandbox
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+      - name: Restore exact pinned authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+      - name: Append registry successor and run fresh internal mastery
+        run: |
+          sudo python3 qualification/backend/v10_successor_ci.py --restored "$RUNNER_TEMP/forge-restored" --app "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/forge-work" --out "$RUNNER_TEMP/forge-evidence"
+      - name: Retain only aggregate evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-v10-successor-receipt
+          path: ${{ runner.temp }}/forge-evidence/V10_SUCCESSOR_SUMMARY.json
+          retention-days: 30
+          if-no-files-found: error
