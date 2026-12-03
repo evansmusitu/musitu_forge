@@ -1,0 +1,67 @@
+name: FORGE protected-main private package delivery
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact qualified protected main commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.sha == inputs.expected_commit
+    environment: forge-store
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write # Existing handoff read and one unpublished owner-only draft asset. No OIDC permission.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install sandbox
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+      - name: Restore exact pinned authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+      - name: Requalify actual runtime before packaging
+        run: |
+          sudo python3 qualification/backend/v10_successor_ci.py --restored "$RUNNER_TEMP/forge-restored" --app "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/forge-work" --out "$RUNNER_TEMP/forge-evidence"
+      - name: Build actual private Debian package
+        run: |
+          sudo python3 qualification/package/build_v10_deb.py --app "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/forge-work" --evidence "$RUNNER_TEMP/forge-evidence" --out "$RUNNER_TEMP/forge-package" --commit "$GITHUB_SHA"
+      - name: Install actual package on disposable runner and run original regression
+        run: |
+          set -euo pipefail
+          test ! -e /opt/musitu/forge-v10
+          test ! -e /usr/bin/musitu-forge-v10
+          sudo dpkg -i "$RUNNER_TEMP/forge-package/musitu-forge-v10-private_10.0.0~private1_amd64.deb"
+          sudo python3 qualification/package/test_installed_v10.py
+          sudo dpkg -r musitu-forge-v10-private
+          test ! -e /usr/bin/musitu-forge-v10
+          sudo python3 - "$RUNNER_TEMP/forge-package/PACKAGE_BUILD_RECEIPT.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);d=json.loads(p.read_text());d["installation_verified"]=True;d["installed_regressions_passed"]=3;d["uninstall_verified"]=True
+          p.write_text(json.dumps(d,sort_keys=True)+"\n");p.chmod(0o644);p.parent.chmod(0o755)
+          print("V10_PACKAGE_INSTALL_RESULT="+json.dumps(d,sort_keys=True))
+          PY
+      - name: Deliver exact installed package into an authenticated unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORGE_PRIVATE_DELIVERY_AUTHORIZED: 'true'
+        run: |
+          set -euo pipefail
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_REPOSITORY_ID,GITHUB_REF,GITHUB_REF_PROTECTED,GITHUB_EVENT_NAME,GITHUB_SHA,GITHUB_RUN_ID,FORGE_PRIVATE_DELIVERY_AUTHORIZED python3 qualification/package/private_delivery.py deliver --package "$RUNNER_TEMP/forge-package/musitu-forge-v10-private_10.0.0~private1_amd64.deb" --receipt "$RUNNER_TEMP/forge-package/PACKAGE_BUILD_RECEIPT.json" --commit "$GITHUB_SHA" > "$RUNNER_TEMP/forge-package/PRIVATE_DELIVERY_RECEIPT.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["authenticated_byte_readback"] and d["anonymous_access_denied"] and d["draft"]; print("PRIVATE_DELIVERY_READBACK=PASS")' "$RUNNER_TEMP/forge-package/PRIVATE_DELIVERY_RECEIPT.json"
+      - name: Retain only non-sensitive receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-private-main-package-receipt
+          path: |
+            ${{ runner.temp }}/forge-package/PACKAGE_BUILD_RECEIPT.json
+            ${{ runner.temp }}/forge-package/PRIVATE_DELIVERY_RECEIPT.json
+          retention-days: 30
+          if-no-files-found: error
