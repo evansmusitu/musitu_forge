@@ -66,7 +66,8 @@ def check(root,bundle):
         need(Path(module.__file__).resolve().is_relative_to(vendor_root.resolve()),"IMPORT_ORIGIN_DENIED:"+name)
         actual_version=getattr(module,"__version__",None)
         if isinstance(actual_version,str):
-            need(actual_version==item["version"],"MODULE_VERSION_DENIED:"+name)
+            expected_module_version="3.00" if name=="pycparser" and item["version"]=="3.0" else item["version"]
+            need(actual_version==expected_module_version,"MODULE_VERSION_DENIED:"+name)
         versions[name]=item["version"]
     for name in NATIVE:
         module=importlib.import_module(name)
