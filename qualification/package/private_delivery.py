@@ -6,6 +6,9 @@ from pathlib import Path
 REPO="evansmusitu/musitu_forge"
 REPO_ID="1475546994"
 NAME="musitu-forge-v10-private_10.0.0~private1_amd64.deb"
+# GitHub normalizes "~" to "." in this release asset name. Accept only
+# the two exact provider representations of this one package, never a glob.
+PROVIDER_ASSET_NAMES=frozenset((NAME,"musitu-forge-v10-private_10.0.0.private1_amd64.deb"))
 MAX_BYTES=1073741824
 
 def require(ok,code):
@@ -79,7 +82,7 @@ def deliver(package,d,commit):
     assets=r.get("assets")
     require(isinstance(assets,list) and len(assets)==1,"DELIVERY_ASSET_COUNT_DENIED")
     a=assets[0];aid=a.get("id")
-    require(type(aid) is int and aid>0 and a.get("name")==NAME and a.get("state")=="uploaded" and a.get("size")==d["package_bytes"] and a.get("digest")=="sha256:"+d["package_sha256"],"DELIVERY_ASSET_METADATA_DENIED")
+    require(type(aid) is int and aid>0 and a.get("name") in PROVIDER_ASSET_NAMES and a.get("state")=="uploaded" and a.get("size")==d["package_bytes"] and a.get("digest")=="sha256:"+d["package_sha256"],"DELIVERY_ASSET_METADATA_DENIED")
     asset_endpoint=f"repos/{REPO}/releases/assets/{aid}"
     require(anonymous_denied(endpoint) and anonymous_denied(asset_endpoint),"DELIVERY_ANONYMOUS_ASSET_DENIAL_NOT_PROVEN")
     with tempfile.TemporaryDirectory(prefix="forge-private-readback-") as t:
