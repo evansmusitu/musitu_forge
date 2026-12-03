@@ -51,8 +51,9 @@ Run 47061607182 covered, through the edge Worker with a 0% canary version overri
 | D-06 | Each re-baseline left one more live pilot proxy token. The workspace hit its token limit, the cleanup could not re-baseline, and a dead 0% canary stayed in the deployment as the latest version | mft-axiom-build `998496f`. Hygiene run 47059523285 retired the 4 tokens it had minted (49 to 46) and restored the edge. No other token was touched |
 
 Every app-layer fix has a regression test that fails on the unfixed tree. The full custody suite
-passes locally (148 tests, CPython 3.12.13, V9 core). Exact-runtime CI on `43a710d` (run
-47056608466): custody 138/138, historical subset 111/111, regression script OK.
+passes locally (148 tests, CPython 3.12.13, V9 core). Exact-runtime CI (attached CPython 3.12.13 /
+glibc 2.39 rootfs, no network): run 47061620273 on `e24d844` passed custody 148/148, the historical
+subset 111/111 and the regression script; run 47056608466 on `43a710d` passed custody 138/138.
 
 ## Pre-existing gate failure (not caused by this branch)
 
