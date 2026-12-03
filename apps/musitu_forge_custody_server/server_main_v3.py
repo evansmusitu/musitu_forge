@@ -3,11 +3,33 @@ from __future__ import annotations
 import hashlib
 import importlib
 import os
+import sys
 from pathlib import Path
 
 from . import server_main as base_server_main
 from . import server_main_v2
-from .fault_http_api import FaultAwareForgeMobileAuthorityHandler
+
+
+def _current_fault_aware_handler(server):
+    """Return the V3 handler bound to the adapter modules the server actually uses.
+
+    base_server_main.build_server() evicts and re-imports http_api/upload_custody so
+    the adapters bind to the hash-verified core. A fault_http_api imported before
+    that would subclass the evicted handler, whose failure mapping checks a stale
+    VideoDerivationPending class: every raw-video commit would then surface as HTTP
+    500 instead of the contracted 425. Re-import it now and fail closed unless its
+    failure mapping recognizes the exception class the live upload store raises.
+    """
+    package = __package__ or "apps.musitu_forge_custody_server"
+    sys.modules.pop(f"{package}.fault_http_api", None)
+    handler = importlib.import_module(f"{package}.fault_http_api").FaultAwareForgeMobileAuthorityHandler
+    uploads = server.runtime.uploads
+    if uploads is not None:
+        raised = getattr(sys.modules[type(uploads).__module__], "VideoDerivationPending", None)
+        caught = handler._handle_failure.__globals__.get("VideoDerivationPending")  # noqa: SLF001
+        if raised is None or caught is not raised:
+            raise RuntimeError("handler_failure_mapping_provenance_mismatch")
+    return handler
 
 
 def _qualified_fault_classes(qualified_core_root: Path):
@@ -33,7 +55,11 @@ def _qualified_fault_classes(qualified_core_root: Path):
 
 def build_server():
     server = server_main_v2.build_server()
-    server.RequestHandlerClass = FaultAwareForgeMobileAuthorityHandler
+    try:
+        server.RequestHandlerClass = _current_fault_aware_handler(server)
+    except Exception:
+        server.server_close()
+        raise
     server.runtime.fault_episode_submission = None
     root_raw = os.environ.get("FORGE_FAULT_EPISODE_ROOT", "").strip()
     if not root_raw:
