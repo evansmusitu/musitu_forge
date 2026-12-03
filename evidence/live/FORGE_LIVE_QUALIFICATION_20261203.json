@@ -1,0 +1,214 @@
+{
+  "schema": "musitu.forge.evidence.live_qualification_summary.v1",
+  "date": "2026-12-03",
+  "production_authorized": false,
+  "field_evidence": false,
+  "commercial_seal": false,
+  "superiority_claimed": false,
+  "synthetic_identities_only": true,
+  "operations_repository": "evansmusitu/mft-axiom-build",
+  "operations_branch": "forge/edge-canary-20261203",
+  "edge": {
+    "host": "forge.mftintelligence.com",
+    "worker": "musitu-forge-edge",
+    "worker_source_sha256": "94ec9a7980ffae28820c853f26fc38d21dd7910408291c5626a666d7d48e3f41",
+    "worker_source_commit": "ada9ba523e3d0ae2778ce7f6be70aa903bfca73c",
+    "hardened_rollout": {
+      "run": 47046392113,
+      "zero_percent_smoke": "12/12",
+      "post_promote": "12/12",
+      "rollback_drill_seconds": 11.3,
+      "result": "PASS"
+    },
+    "independent_boundary_probe": "13/13",
+    "serving_version_history": [
+      "bd0c7c1d",
+      "0dec2b5e",
+      "65f5ea0b",
+      "fc641515",
+      "4039658f",
+      "f3b8546f",
+      "4236fa02",
+      "582446dc"
+    ],
+    "serving_version_now": "582446dc-6fb3-4c37-a219-71cb30fa01b4",
+    "latest_uploaded_equals_deployed": true
+  },
+  "authenticated_e2e_runs": [
+    {
+      "run": 47048801638,
+      "passed": 7,
+      "total": 36,
+      "result": "FAIL",
+      "finding": "RBAC workspace: new proxy tokens need proxy-tokens allow in the pilot environment"
+    },
+    {
+      "run": 47050465281,
+      "passed": 34,
+      "total": 37,
+      "result": "FAIL",
+      "finding": "D-01, D-03; restart checks withdrawn (D-04)"
+    },
+    {
+      "run": 47051105433,
+      "passed": 33,
+      "total": 37,
+      "result": "FAIL",
+      "finding": "D-02; revoke-then-recreate failed (D-04)"
+    },
+    {
+      "run": 47052680547,
+      "passed": 33,
+      "total": 37,
+      "result": "FAIL",
+      "finding": "reproduced D-01, D-02, D-03"
+    },
+    {
+      "run": 47058302755,
+      "passed": 23,
+      "total": 39,
+      "result": "FAIL",
+      "app_layer_commit": "43a710d8479c37e56693311d0e5d5c3599002403",
+      "finding": "single-writer revocation 4/4 and two real restarts proven; D-05, D-06"
+    },
+    {
+      "run": 47061607182,
+      "passed": 39,
+      "total": 39,
+      "result": "PASS",
+      "app_layer_commit": "e24d844b5e6618ac869f6f4392209d5c8887a5df",
+      "phases": {
+        "pre": "30/30",
+        "post_after_real_restart": "5/5",
+        "revoked_in_serving_container": "2/2",
+        "revoked_after_second_real_restart": "2/2"
+      },
+      "restarts_proven": [
+        true,
+        true
+      ],
+      "cleanup_rebaseline": "PASS",
+      "edge_version_after": "582446dc-6fb3-4c37-a219-71cb30fa01b4"
+    }
+  ],
+  "defects": [
+    {
+      "id": "D-01",
+      "status": "FIXED",
+      "fix": "37a987d",
+      "summary": "raw-video commit returned 500 instead of 425 (stale VideoDerivationPending class after adapter re-import)"
+    },
+    {
+      "id": "D-02",
+      "status": "FIXED",
+      "fix": "43a710d",
+      "summary": "early error responses lost to a TCP reset on unread request bodies; relay returned 500"
+    },
+    {
+      "id": "D-03",
+      "status": "FIXED_IN_QUALIFICATION_BACKEND_ONLY",
+      "fix": "mft-axiom-build 60c1ef6",
+      "summary": "custody changes from another Modal container invisible to a running backend; pilot V4 still affected"
+    },
+    {
+      "id": "D-04",
+      "status": "FIXED",
+      "fix": "mft-axiom-build 60c1ef6",
+      "summary": "modal deploy --strategy recreate did not replace the serving container; earlier restart-persistence passes withdrawn"
+    },
+    {
+      "id": "D-05",
+      "status": "FIXED",
+      "fix": [
+        "e24d844",
+        "0caa2ba"
+      ],
+      "summary": "hard-link no-clobber publication fails on Modal Volume v1 (EPERM); OS errors were reported as 401 with internal paths",
+      "probe_run": 47060979797,
+      "volume_v1": {
+        "hard_link": "EPERM",
+        "renameat2_noreplace": "EINVAL",
+        "o_excl": "ok",
+        "flock": "ok"
+      },
+      "volume_v2": {
+        "hard_link": "ok",
+        "renameat2_noreplace": "EINVAL"
+      }
+    },
+    {
+      "id": "D-06",
+      "status": "FIXED",
+      "fix": "mft-axiom-build 998496f",
+      "summary": "re-baselines accumulated live pilot proxy tokens until the workspace limit; failed cleanup left a dead 0% canary as latest",
+      "hygiene_run": 47059523285,
+      "tokens_retired": 4,
+      "workspace_tokens": {
+        "before": 49,
+        "after": 46
+      },
+      "other_tokens_touched": 0
+    }
+  ],
+  "regression_tests": {
+    "local_custody_suite": {
+      "tests": 148,
+      "result": "PASS",
+      "python": "3.12.13",
+      "v9_core_tree": "2f636e5c"
+    },
+    "exact_runtime_ci": [
+      {
+        "run": 47056608466,
+        "commit": "43a710d",
+        "custody": "138/138",
+        "historical_subset": "111/111",
+        "regression_script": "PASS",
+        "v9": "335/338",
+        "gate": "FAIL_PREEXISTING"
+      },
+      {
+        "run": 47061620273,
+        "commit": "e24d844",
+        "custody": "148/148",
+        "historical_subset": "111/111",
+        "regression_script": "PASS",
+        "v9": "335/338",
+        "gate": "FAIL_PREEXISTING"
+      }
+    ]
+  },
+  "preexisting_gate_failure": {
+    "also_on_base_run": 47048794115,
+    "failing_test": "core.tests.test_foundry_customer_runtime.FoundryCustomerRuntimeTests.test_self_check_verifies_bundled_runtime",
+    "self_check_invalid": [
+      "source_manifest (71 problems)",
+      "vendor_manifest (277 problems)",
+      "dependency_origins (cryptography, cffi, pycparser pins)"
+    ],
+    "forge_mastery_status": "source_inventory_freeze_mismatch",
+    "owner_lane": "V10 metadata overlay; must reproduce evidence, not re-freeze"
+  },
+  "pilot_backend": {
+    "app": "musitu-forge-private-staging",
+    "version": "pilot V4",
+    "app_layer_matches": "ada9ba5 (V46)",
+    "affected_by": [
+      "D-01",
+      "D-02",
+      "D-03"
+    ],
+    "enrolled_technicians": 0,
+    "status": "NOT_UPDATED",
+    "next_action": "pilot V5: single-writer class plus app layer at a pinned commit, same state volume and keys, 0% edge canary, promote, keep V4 for rollback, re-baseline"
+  },
+  "owner_inputs": {
+    "presence_probe_run": 47058467790,
+    "musitu_forge_repository_secrets_present": false,
+    "protected_environments_main_only": [
+      "forge-store",
+      "forge-payments-test",
+      "forge-deployment"
+    ]
+  }
+}

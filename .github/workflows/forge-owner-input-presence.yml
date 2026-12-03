@@ -1,0 +1,52 @@
+name: FORGE owner credential presence (names only, no values)
+
+# Reports only whether each owner-supplied repository secret is set (true/false).
+# Values are never read into a step, printed or uploaded. Environment-scoped secrets
+# (forge-store, forge-payments-test, forge-deployment) are only reachable from main
+# under their branch policies, so they are not probed here.
+
+on:
+  push:
+    branches: [integration/forge-live-qualification-20261203]
+    paths: ['.github/workflows/forge-owner-input-presence.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  presence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Repository secret presence
+        env:
+          PAYNOW_INTEGRATION_ID: ${{ secrets.PAYNOW_INTEGRATION_ID != '' }}
+          PAYNOW_INTEGRATION_KEY: ${{ secrets.PAYNOW_INTEGRATION_KEY != '' }}
+          PAYNOW_MERCHANT_EMAIL: ${{ secrets.PAYNOW_MERCHANT_EMAIL != '' }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME != '' }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY != '' }}
+          MUSITU_STORE_CATALOG_SIGNING_KEY_PEM: ${{ secrets.MUSITU_STORE_CATALOG_SIGNING_KEY_PEM != '' }}
+          MUSITU_RELEASE_PUBLISHER_ED25519_KEY_PEM: ${{ secrets.MUSITU_RELEASE_PUBLISHER_ED25519_KEY_PEM != '' }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD != '' }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS != '' }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD != '' }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID != '' }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET != '' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          FORGE_MODAL_PROXY_KEY: ${{ secrets.FORGE_MODAL_PROXY_KEY != '' }}
+          FORGE_MODAL_PROXY_SECRET: ${{ secrets.FORGE_MODAL_PROXY_SECRET != '' }}
+          FORGE_MODAL_ORIGIN: ${{ secrets.FORGE_MODAL_ORIGIN != '' }}
+          FORGE_RUNTIME_TRANSPORT_SECRET: ${{ secrets.FORGE_RUNTIME_TRANSPORT_SECRET != '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          names = ['PAYNOW_INTEGRATION_ID', 'PAYNOW_INTEGRATION_KEY', 'PAYNOW_MERCHANT_EMAIL', 'KAGGLE_USERNAME', 'KAGGLE_KEY',
+                   'MUSITU_STORE_CATALOG_SIGNING_KEY_PEM', 'MUSITU_RELEASE_PUBLISHER_ED25519_KEY_PEM', 'ANDROID_KEYSTORE_B64',
+                   'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD', 'MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET',
+                   'CLOUDFLARE_API_TOKEN', 'FORGE_MODAL_PROXY_KEY', 'FORGE_MODAL_PROXY_SECRET', 'FORGE_MODAL_ORIGIN',
+                   'FORGE_RUNTIME_TRANSPORT_SECRET']
+          print(json.dumps({'schema': 'musitu.forge.owner_secret_presence.v1', 'repository_secrets_present':
+                            {n: os.environ.get(n) == 'true' for n in names}}, indent=2))
+          PY
