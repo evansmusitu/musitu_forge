@@ -91,4 +91,44 @@ class PrivatePreflight(unittest.TestCase):
         with self.assertRaises(ValueError):
             preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
 
+
+    def test_failed_provider_request_reports_safe_stage_without_exception_text(self):
+        import contextlib,io,os
+        from unittest.mock import patch
+        err=io.StringIO()
+        env={"GITHUB_REPOSITORY":"evansmusitu/musitu_forge","GITHUB_REPOSITORY_ID":"1475546994","GITHUB_REF":"refs/heads/main","GITHUB_REF_PROTECTED":"true","GITHUB_SHA":COMMIT,"GITHUB_EVENT_NAME":"workflow_dispatch"}
+        with patch.dict(os.environ,env,clear=True),patch("sys.argv",["preflight","--run-id",str(RUN),"--commit",COMMIT]),patch.object(preflight,"gh_json",side_effect=RuntimeError("SECRET_SHOULD_NOT_APPEAR")),contextlib.redirect_stderr(err):
+            self.assertEqual(preflight.main(),1)
+        self.assertIn("FORGE_PRIVATE_RETRIEVAL_DENIED: WORKFLOW_METADATA",err.getvalue())
+        self.assertNotIn("SECRET_SHOULD_NOT_APPEAR",err.getvalue())
+
+    def test_historical_delivery_requires_exact_protected_verifier_and_ancestor(self):
+        verifier="b"*40
+        digest=self.bundle()
+        artifact={"id":55,"name":"forge-private-main-package-receipt","expired":False,"size_in_bytes":self.archive.stat().st_size,"digest":digest,"workflow_run":{"id":RUN,"head_sha":COMMIT,"repository_id":REPO_ID,"head_repository_id":REPO_ID,"head_branch":"main"}}
+        prefix="repos/evansmusitu/musitu_forge/"
+        main_sha=verifier
+        ancestor={"status":"ahead","behind_by":0,"ahead_by":1,"merge_base_commit":{"sha":COMMIT},"base_commit":{"sha":COMMIT}}
+        downloads=[]
+        def provider(path):
+            if path==prefix+"branches/main":return {"protected":True,"commit":{"sha":main_sha}}
+            if path==prefix+"compare/"+COMMIT+"..."+verifier:return ancestor
+            if path==prefix+"actions/runs/42":return self.run
+            if path.startswith(prefix+"actions/runs/42/artifacts?"):return {"total_count":1,"artifacts":[artifact]}
+            if path==prefix+"releases/100":return self.release
+            self.fail("Unexpected provider request: "+path)
+        def download(path,dest,limit):
+            downloads.append(path)
+            dest.write_bytes(self.archive.read_bytes() if path==prefix+"actions/artifacts/55/zip" else self.package.read_bytes())
+        kwargs=dict(provider=provider,download=download,anonymous_denied=lambda _:True,verifier_commit=verifier)
+        self.assertEqual(preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,**kwargs),{"artifactSha256":self.sha,"artifactBytes":self.size})
+        downloads.clear()
+        ancestor["status"]="diverged"
+        with self.assertRaises(ValueError):preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,**kwargs)
+        self.assertEqual(downloads,[])
+        ancestor["status"]="ahead"
+        main_sha="c"*40
+        with self.assertRaises(ValueError):preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,**kwargs)
+        self.assertEqual(downloads,[])
+
 if __name__=="__main__":unittest.main(verbosity=2)
