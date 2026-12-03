@@ -1,0 +1,75 @@
+{
+  "schema": "musitu.foundry_forge.v9_replay_transport_recovery.v1",
+  "date": "2026-09-11",
+  "product_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "v8_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "v8_patch_sha256": "f4494b346815b0c69154eebee4397011fe81f9c545759120af9109f344fa4ba5",
+    "v8_overlay_manifest_sha256": "8f6498ff5bf9d596fc9c0d52ea71573944bea1a1bfd9b71690c6a6f0bc6d0340",
+    "v8_product_tree_digest": "ff3c7667122ff2fa80d37172dacc17693788b4ca913005e3640893d5d7948650"
+  },
+  "authoritative_handoff_transport": {
+    "folder": "/Google Drive/MUSITU_FOUNDRY_FORGE_HANDOFFS",
+    "archive_name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip",
+    "archive_bytes": 169182871,
+    "archive_sha256": "24e428a5b170bad96d1daee24d8a0b8ffc9f7ca62d64aed94581f8270eeb6301",
+    "transport_manifest_drive_file_id": "1qpoh8XKlMmWP0AxbVF3zyG-4ugqVEcUs",
+    "sibling_checksum_drive_file_id": "1XqEriPZ0SPhTbEXiMZ6YVgUQgVUfoeAJ",
+    "parts": [
+      {"index":0,"drive_file_id":"1XubGE5ov0s9VaGoDlyJN3jL1a66udVfq","bytes":33554432,"sha256":"5aa349e032bf7c5dfa2daa95e04707f758181e20df2a6d581d7e86c097535121"},
+      {"index":1,"drive_file_id":"1tXa04bK1-p3iC0m24VFRELABUDZdgtj6","bytes":33554432,"sha256":"ab0ec6358ec1a4c604d1c0d4fc60b46f73de0a088504151db391a79c601f80e7"},
+      {"index":2,"drive_file_id":"1Fz0eAi1n8t6o0a0Dd3C-wMCR8DHA00Px","bytes":33554432,"sha256":"23d0b4720e76940f2283c2466108422847836cd6dccf0093ca133d0084e5aab3"},
+      {"index":3,"drive_file_id":"1EBheNMZcw0gZzRrUg4xzMMtBFJkNHdOQ","bytes":33554432,"sha256":"4c462a70d521ceda0128b830694a726e896bff392dfd8e4194e2372089701c97"},
+      {"index":4,"drive_file_id":"1dyaJjMgGjXDUZdOICQ3u0mGEhUYXFexN","bytes":33554432,"sha256":"0d4fc0e983d7a8b7325a1e200b7880c9365d57d518a9526a0aa1f1633f92940e"},
+      {"index":5,"drive_file_id":"1uAizgfHHHCDdyY5BXkepVSUwsz7t0JDv","bytes":1410711,"sha256":"1ea2f747cf4ca51cdddb76bddb33585abfec9fdaab7fd119c223d06968bc3d3d"}
+    ]
+  },
+  "current_recovery_execution": {
+    "exact_drive_part_ids_resolved": true,
+    "all_six_parts_authenticated_streamed_into_chat_file_layer": true,
+    "streamed_sizes_match_transport_manifest": true,
+    "drive_sharing_changed": false,
+    "anonymous_public_access_enabled": false,
+    "anonymous_probe": {
+      "repository": "evansmusitu/aurora.com",
+      "workflow_run_id": 34630673329,
+      "workflow_job_id": 103366444778,
+      "requested_part": 0,
+      "received_bytes": 914583,
+      "received_sha256": "f31051598ca5a844c6182c46fc100ab3f9d97c4dd5b6596207f50d2dbe07ea42",
+      "expected_bytes": 33554432,
+      "expected_sha256": "5aa349e032bf7c5dfa2daa95e04707f758181e20df2a6d581d7e86c097535121",
+      "conclusion": "ANONYMOUS_GOOGLE_DRIVE_INTERSTITIAL_NOT_AUTHORITATIVE_BYTES"
+    },
+    "local_container_execution": "UNAVAILABLE_TRANSPORT_TIMEOUT",
+    "python_execution_surface": "UNAVAILABLE_TRANSPORT_TIMEOUT",
+    "current_session_rehash_of_staged_parts": false,
+    "current_session_reassembly": false,
+    "current_session_clean_v9_replay": false
+  },
+  "prior_verified_handoff_state": {
+    "all_part_hashes_passed": true,
+    "reassembled_archive_sha256_passed": true,
+    "verify_handoff_passed": true,
+    "handoff_files_verified": 4624,
+    "product_files_verified": 4586,
+    "product_tree_digest": "ff3c7667122ff2fa80d37172dacc17693788b4ca913005e3640893d5d7948650"
+  },
+  "earned_dependency_state": {
+    "python_dependency_target_runtime_qualified": true,
+    "tesseract_5_5_3_runtime_independently_qualified": true,
+    "v9_product_ocr_path_qualified_on_cpython_3_12_13": true,
+    "v9_final_cumulative_replay_complete": false
+  },
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "baseline": {
+    "historical_release_immutable": true,
+    "release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "date": "2026-09-11",
+  "dependency_targets": {
+    "cryptography": {"bytes_acquired": false, "runtime_qualified": false, "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239", "version": "50.0.1"},
+    "pypdf": {"bytes_acquired": false, "runtime_qualified": false, "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b", "version": "6.18.0"},
+    "pypdfium2": {"bytes_acquired": false, "runtime_qualified": false, "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8", "version": "5.13.0"},
+    "tesseract": {"binary_bytes_acquired": false, "runtime_qualified": false, "version": "5.5.3"}
+  },
+  "focused_regression": {
+    "clean_overlay_replay": {
+      "baseline_zip_modes_restored_from_stored_unix_metadata": true,
+      "errors": 0,
+      "failed": 0,
+      "fresh_baseline_zip_sha256_verified": true,
+      "log_sha256": "3cedd184912b8bbba103707bbcf7c335ef8108499e0d0595dfb3ceb720017490",
+      "overlay_manifest_verified_before_execution": true,
+      "passed": 179,
+      "post_apply_payload_hash_verification": true,
+      "pre_execution_verification_sha256": "c4b4e18c24641d85d3e86f89babf9e4f20a7778801767b01985f2fc1520c181a",
+      "tests": 179
+    },
+    "source_tree": {"errors": 0, "failed": 0, "log_sha256": "906bfbcade008b187292cfebfb3340c47efa23395d363a0de4d9805155c7e61e", "passed": 179, "tests": 179}
+  },
+  "implemented_hardening": {
+    "F02_hidden_module_cli_surfaces_closed": true,
+    "F03_complete_audit_export": true,
+    "F04_bearer_redirect_and_target_fail_closed": true,
+    "F05_external_trust_root_signature_verification_gate": true,
+    "F06_private_atomic_state_and_symlink_rejection": true,
+    "bounded_diagram_primitive_observation": true,
+    "bounded_ocr_evidence_layer": true,
+    "bounded_pdf_ingestion": true,
+    "cross_organization_consensus_binds_exact_review_records": true,
+    "evaluation_receipt_binds_checkpoint_suite_manifest_and_evaluator": true,
+    "evaluation_receipt_requires_no_holdout_training_access_attestation": true,
+    "expert_credential_append_only_revocation": true,
+    "expert_credential_document_sha256_binding": true,
+    "expert_review_bound_to_persistent_credential_authority": true,
+    "expert_review_owner_only_tamper_evident_custody": true,
+    "fault_episode_owner_only_tamper_evident_storage": true,
+    "field_pilot_capture_assignment_custody": true,
+    "field_pilot_partner_and_technician_custody": true,
+    "human_reviewed_diagram_relation_ledger": true,
+    "locked_fault_temporal_suite_owner_only_custody": true,
+    "manual_knowledge_rights_and_source_grounding": true,
+    "persistent_expert_credential_custody": true,
+    "persistent_field_evaluation_receipt_custody": true,
+    "persistent_hash_verified_manual_corpus": true,
+    "production_promotion_requires_exact_evaluation_receipt_custody": true,
+    "production_promotion_requires_persistent_expert_credential_custody": true
+  },
+  "open_gates": [
+    "Acquire exact qualified dependency bytes and complete clean CPython 3.12/Linux x86_64 qualification.",
+    "Perform the external MUSITU production signing act with an externally controlled production private key.",
+    "Admit rights-cleared real manufacturer manuals and qualified OCR/diagram runtimes where required.",
+    "Enroll real partner organizations, technicians and independent qualified experts under evidence-bound agreements and credentials.",
+    "Collect verified real fault episodes and seal a real locked holdout suite excluded from training.",
+    "Produce exact evaluation receipts for the real challenger/champion run against the real sealed holdout.",
+    "Resolve the independent D12 artifact identity without assuming equivalence to S2 R12/R14."
+  ],
+  "overlay": {
+    "bytes": 120694,
+    "deleted_path_count": 4,
+    "filename": "MFT_D10_COMMERCIAL_HARDENING_V8_OVERLAY_2026-09-11.zip",
+    "manifest_sha256": "8f6498ff5bf9d596fc9c0d52ea71573944bea1a1bfd9b71690c6a6f0bc6d0340",
+    "payload_file_count": 42,
+    "sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "twin_deterministic_builds_byte_identical": true,
+    "zip_crc_valid": true
+  },
+  "patch": {"bytes": 381831, "filename": "MFT_D10_COMMERCIAL_HARDENING_V8.patch", "sha256": "f4494b346815b0c69154eebee4397011fe81f9c545759120af9109f344fa4ba5"},
+  "real_world_evidence": {
+    "field_evidence_complete": false,
+    "real_authorized_capture_assignments_present": false,
+    "real_enrolled_technicians_present": false,
+    "real_external_expert_consensus_present": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_locked_holdout_suite_present": false,
+    "real_manufacturer_manual_corpus_present": false,
+    "real_partner_enrollments_present": false,
+    "real_verified_fault_episodes_present": false
+  },
+  "schema": "musitu.foundry_forge.d10_commercial_hardening_focused_evidence.v8",
+  "truth_boundary": {
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "production_authorized": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": false
+  }
+}

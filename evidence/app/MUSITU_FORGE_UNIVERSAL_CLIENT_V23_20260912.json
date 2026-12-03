@@ -1,0 +1,128 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v23_http_authority_form_frontier.v1",
+  "recorded_at": "2026-09-12T18:01:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "f7adb61d7f32522751f1f160c32e8ea91546873b",
+  "source_tree_before_evidence_record": "a35f063059046f0956fd284cc16131f5f37c3725",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 199,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "bf7ecf6569f0e7ac79b1c408355e8b2b58c6c3bc",
+      "sha256": "49458f9794ff1f9c241131ad9882397c1de36584f611e953e0c2f47c0c5b576f",
+      "exact_local_blob_match_before_execution": true
+    },
+    "authority_form_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_authority_form.py",
+      "git_blob_sha1": "7957bea46f0223b8b36871de6b0a12b6660bf449",
+      "sha256": "f2db058ca004dbb6ffa20bd87768cb2150ef2f179d629fce2300d7f0f30b371a",
+      "exact_local_blob_match_before_execution": true
+    }
+  },
+  "http_authority_form_policy": {
+    "http11_missing_host_accepted": false,
+    "http11_empty_host_accepted": false,
+    "http11_duplicate_host_accepted": false,
+    "absolute_form_request_target_accepted": false,
+    "single_host_origin_form_preserved": true,
+    "authority_failures_close_connection": true,
+    "network_path_behavior": {
+      "musitu_new_control_claimed": false,
+      "observed_behavior": "BaseHTTPRequestHandler normalizes leading double slash before handler routing; probe did not alias /v1/health and returned unauthorized",
+      "health_alias_observed": false
+    },
+    "unsupported_method_behavior": {
+      "musitu_new_control_claimed": false,
+      "observed_behavior": "BaseHTTPRequestHandler returned 501 and closed the connection; a pipelined hidden request was not executed",
+      "source_change_required": false
+    }
+  },
+  "local_exact_backend_execution": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "tests_run": 40,
+    "tests_passed": 40,
+    "result": "PASS",
+    "suites": [
+      "test_session_revocation",
+      "test_http_server_resource_bounds",
+      "test_http_error_connection_policy",
+      "test_v3_health_contract",
+      "test_http_request_framing",
+      "test_http_security_header_cardinality",
+      "test_http_query_cardinality",
+      "test_http_authority_form"
+    ],
+    "missing_host_rejected": true,
+    "duplicate_host_rejected": true,
+    "empty_host_rejected": true,
+    "absolute_form_target_rejected_before_health_route": true,
+    "single_host_origin_form_health_preserved": true,
+    "v22_query_cardinality_preserved": true,
+    "v21_header_cardinality_preserved": true,
+    "v20_strict_framing_preserved": true,
+    "v19_error_desynchronization_preserved": true,
+    "v18_resource_bounds_preserved": true,
+    "session_security_regressions_preserved": true
+  },
+  "private_client_ci": {
+    "latest_observed_run_id": 34707676240,
+    "head_sha": "9b9d7a75712cdb3256a9848ff8de2b375f6d5492",
+    "conclusion": "failure",
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_http_authority_form_regression_passed": true,
+    "local_security_query_cardinality_regression_passed": true,
+    "local_security_header_cardinality_regression_passed": true,
+    "local_strict_http_request_framing_regression_passed": true,
+    "local_http_error_desynchronization_regression_passed": true,
+    "local_bounded_http_resource_regression_passed": true,
+    "local_activation_single_use_concurrency_regression_passed": true,
+    "local_device_session_revocation_backend_regression_passed": true,
+    "local_v3_cors_compatibility_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": false,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "The 40/40 PASS used exact committed source/test blobs in a local CPython 3.13.5 harness; it is not target CPython 3.12.13 product qualification.",
+    "New MUSITU controls are limited to HTTP/1.1 Host cardinality/non-emptiness and absolute-form request-target rejection before routing.",
+    "Network-path normalization and unsupported-method connection closure were observed inherited Python runtime behavior and are not claimed as new MUSITU controls.",
+    "No Flutter compilation, deployment, domain provisioning, production authorization, real field evidence, external expert/evaluation evidence, commercial sealing or superiority claim is upgraded."
+  ]
+}

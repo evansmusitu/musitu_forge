@@ -1,0 +1,194 @@
+{
+  "schema": "musitu.foundry_forge.v9_dependency_delta_lock_sbom_preparatory.v1",
+  "status": "PREPARATORY_NON_SEALING",
+  "recorded_utc": "2026-09-11T17:36:00Z",
+  "purpose": "Bind the exact newly qualified dependency artifacts and qualification receipts before final V9 tree integration and deterministic clean replay. This is a delta lock/SBOM, not a replacement for the historical D10 dependency lock and not a commercial seal.",
+  "authority": {
+    "historical_d10_artifact": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "historical_d10_reconstruction_checksum_entries_verified": 4557,
+    "historical_d10_reconstruction_checksum_mismatches": 0,
+    "v8_overlay": "MFT_D10_COMMERCIAL_HARDENING_V8_OVERLAY_2026-09-11.zip",
+    "v8_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "v8_manifest_sha256": "8f6498ff5bf9d596fc9c0d52ea71573944bea1a1bfd9b71690c6a6f0bc6d0340",
+    "v8_patch_sha256": "f4494b346815b0c69154eebee4397011fe81f9c545759120af9109f344fa4ba5",
+    "v8_product_tree_digest": "ff3c7667122ff2fa80d37172dacc17693788b4ca913005e3640893d5d7948650",
+    "v9_parent": "V8 authoritative worktree",
+    "v8_mutated": false
+  },
+  "target_platform": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python_implementation": "CPython",
+    "python_version": "3.12.13",
+    "glibc_minimum": "2.34",
+    "qualification_runner_glibc": "2.39"
+  },
+  "python_delta_components": [
+    {
+      "name": "cryptography",
+      "version": "50.0.1",
+      "filename": "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239",
+      "qualification": {
+        "import": "PASS",
+        "embedded_openssl": "OpenSSL 4.0.2 25 Aug 2026",
+        "ed25519_sign_verify": "PASS"
+      }
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "role": "cryptography transitive runtime dependency"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "filename": "pycparser-3.0-py3-none-any.whl",
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+      "role": "cffi transitive runtime dependency"
+    },
+    {
+      "name": "pypdf",
+      "version": "6.18.0",
+      "filename": "pypdf-6.18.0-py3-none-any.whl",
+      "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+      "qualification": {
+        "pdf_read_write": "PASS"
+      }
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.13.0",
+      "filename": "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+      "qualification": {
+        "pdfium_render_smoke": "PASS",
+        "real_v9_product_renderer_path": "PASS"
+      }
+    },
+    {
+      "name": "Pillow",
+      "version": "12.3.0",
+      "filename": "pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91",
+      "role": "existing D10-declared renderer runtime dependency; exact CPython 3.12 wheel requalified for V9 product OCR path",
+      "qualification": {
+        "real_pdfium_bitmap_to_pil_path": "PASS"
+      }
+    }
+  ],
+  "native_delta_component": {
+    "name": "Tesseract OCR self-contained runtime",
+    "version": "5.5.3",
+    "source_repository": "tesseract-ocr/tesseract",
+    "tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+    "source_commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "producer_artifact_id": 10273751092,
+    "producer_artifact_sha256": "d981762ce2055012f6784d7c9fcaed88601234901c2f84a61d225862a81fab17",
+    "runtime_tar_sha256": "f8e1aa0d4b7b68ca2ec0e3517ffdef160ad4f7e3ed9b44211d38492ba38f83f8",
+    "binary_sha256": "8d20fd20945b9080b6c797d08e64b9e0437e16d21f47714a840a4d514d08276c",
+    "language_data": {
+      "repository": "tesseract-ocr/tessdata_fast",
+      "commit_sha": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "language": "eng",
+      "git_blob_sha1": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "qualification": {
+      "exact_version": "PASS",
+      "eng_language_discovery": "PASS",
+      "bundled_non_glibc_shared_library_closure": "PASS",
+      "producer_real_ocr_probe": "PASS",
+      "independent_second_runner_relocation": "PASS",
+      "independent_second_runner_dependency_closure": "PASS",
+      "independent_second_runner_ocr_probe": "PASS",
+      "v9_product_pdfium_to_tesseract_path": "PASS"
+    }
+  },
+  "qualification_receipts": {
+    "python_dependency": {
+      "run_id": 34619641679,
+      "job_id": 103330114866,
+      "artifact_id": 10271702106,
+      "artifact_sha256": "89a02fdee6c2b05e55f04e1acc4b89659c4ebca44ae827a387af049ede3ad4f8"
+    },
+    "tesseract_producer": {
+      "run_id": 34624062699,
+      "job_id": 103344764433,
+      "artifact_id": 10273751092,
+      "artifact_sha256": "d981762ce2055012f6784d7c9fcaed88601234901c2f84a61d225862a81fab17"
+    },
+    "tesseract_independent_verification": {
+      "run_id": 34626979390,
+      "job_id": 103354338112,
+      "artifact_id": 10274810571,
+      "artifact_sha256": "1acc8e943d0cadda0bbfcd9360595a7025aa02648ea2f29bb7c8c6a63af41e72"
+    },
+    "v9_product_ocr_path": {
+      "run_id": 34627808073,
+      "job_id": 103357043254,
+      "artifact_id": 10274891804,
+      "artifact_sha256": "70e2299523e6e3530e84a97381b0e5e6d9033e82f823a6f7ed9356e42e4a9507",
+      "ocr_mean_confidence": 95.5775,
+      "status": "PASS"
+    },
+    "v9_focused_regression": {
+      "tests": 179,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "process_exit_code": 0,
+      "log_sha256": "59460b41d5072e0fc0ba04d1bfc8956a88c6a444dc48beded4961bbbb9b35f8",
+      "status": "PASS",
+      "note": "in-place V9 descendant target-runtime pass; final clean cumulative replay remains required"
+    }
+  },
+  "custody": {
+    "python_qualification_drive_folder": "/Google Drive/MUSITU_FOUNDRY_FORGE/commercial_hardening",
+    "tesseract_independent_verification_drive_file_id": "external-gdrive:file:1tYP0F3dQAktu0hbg09UhnEXpp9uRBgCr",
+    "v9_product_ocr_receipt_drive_file_id": "external-gdrive:file:1AEZX5GaSfvUGosHK9Xl-zdA5ckEOREGf",
+    "final_tesseract_v2_full_artifact_drive_copy": "UPLOAD_TRANSPORT_FAILED_TWICE; authoritative GitHub Actions artifact 10273751092 remains available",
+    "no_private_signing_material_included": true
+  },
+  "required_finalization_before_sealing": [
+    "bind this delta lock into the final V9 integrated tree",
+    "generate the final full V9 dependency lock and full SBOM from that integrated tree",
+    "build the cumulative V9 overlay twice and prove byte-identical output",
+    "apply the cumulative V9 overlay to the independently checksum-verified 4557-file D10 reconstruction",
+    "verify post-apply payload/tree digests",
+    "rerun the exact 179-test suite under CPython 3.12.13 on the clean replay",
+    "rerun the product PdfiumRenderer -> Pillow -> TesseractCliEngine OCR qualification on the clean replay"
+  ],
+  "current_blocker": {
+    "code": "V9_CLEAN_REPLAY_BYTE_SOURCE_UNAVAILABLE_ON_CURRENT_CONNECTED_SURFACES",
+    "details": [
+      "actual historical D10 ZIP not found in connected Library, Drive, GitHub contents/releases or public web search",
+      "actual V8 overlay ZIP not found in connected Library, Drive, GitHub contents/releases or public web search",
+      "local execution container remains unavailable with TransportTimeoutError even for trivial commands",
+      "the previously checksum-verified D10 reconstruction and in-place V9 worktree existed only in that unavailable local execution surface and were not persisted as standalone artifacts"
+    ]
+  },
+  "truth_boundary": {
+    "python_dependency_target_runtime_qualified": true,
+    "tesseract_5_5_3_self_contained_runtime_qualified": true,
+    "native_artifact_independently_verified": true,
+    "product_ocr_path_qualified_on_target_runtime": true,
+    "v9_dependency_delta_lock_prepared": true,
+    "final_v9_full_dependency_lock_generated": false,
+    "final_v9_full_sbom_generated": false,
+    "v9_clean_cumulative_replay_completed": false,
+    "qualified_dependency_bytes_complete": false,
+    "target_cpython312_fully_qualified": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

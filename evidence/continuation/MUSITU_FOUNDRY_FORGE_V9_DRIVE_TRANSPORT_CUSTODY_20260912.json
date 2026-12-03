@@ -1,0 +1,50 @@
+{
+  "schema": "musitu.foundry_forge.v9_drive_transport_custody.v1",
+  "observed_at": "2026-09-12T06:58:00+02:00",
+  "drive_folder": {
+    "path": "/Google Drive/MUSITU_FOUNDRY_FORGE_HANDOFFS/CURRENT_20260912_V9_AUTHORITY",
+    "id": "external-gdrive:folder:1uhyoQtn5nUNLZAwaUbQFHKG5_72GcRH4"
+  },
+  "archive": {
+    "name": "MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip",
+    "bytes": 367874486,
+    "sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "overlay_manifest_sha256": "81cd4c3c5eeb51a9eb153f17293b3885dbb681c5c9733498dca253ba4e59f2a8",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "transport": {
+    "part_count": 11,
+    "part_size_bytes": 33554432,
+    "manifest_sha256": "ad45b00b5edcd10ebe4d4a23cb92e4487d6ad13497f533ae97869166c68c64e2",
+    "reassembler_sha256": "1f25cdcc8c7effe203369bdfda72b12bcb2e790c06ad0d3bb476eca20f488d94",
+    "parts": [
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part00","bytes":33554432,"sha256":"00bcf104207d1bc2049035642ef55ea6fd029178c5e559c818e0ff8c6bff4e48","drive_file_id":"external-gdrive:file:1Ny8m74YjnlAeM6PFfOzIywaEGPd44BU8"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part01","bytes":33554432,"sha256":"4b4b610e837d9accf8127d1759a884455c6994d1f14be98c523d47c8045d791a","drive_file_id":"external-gdrive:file:1TqqSzYIWsb8o9NMnvwl88IDfRXnfQ_xk"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part02","bytes":33554432,"sha256":"58a53c7bcc47fe3980d9b44b583db2d0d302700bcb9177b1c6ea952feadef07a","drive_file_id":"external-gdrive:file:1zK6xTRphcZqymp2KVEJvmPrtAX-LZ-ZR"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part03","bytes":33554432,"sha256":"73514e8dffb617a684c5180624cc21e25bcb861742d1544d4c6dcdbc1dc51b8a","drive_file_id":"external-gdrive:file:1X7-psv3spS_QGli0ax6UXHgQtRmtfPUI"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part04","bytes":33554432,"sha256":"76e0c12aaa42b990940814398ea707419b19c831619cda750021e4c347810e82","drive_file_id":"external-gdrive:file:18Z18nkiajESJVyxviRMBC2pEtgrWfDvI"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part05","bytes":33554432,"sha256":"b49e3415d79b8428e70785e03f02808e0ed823720940135487e897f5cc494789","drive_file_id":"external-gdrive:file:14sBANecj3GlMDY2LoPrc6H18amtGp7P2"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part06","bytes":33554432,"sha256":"e067a381c27e6fe32093afd8b0a6ebba24ad71b828a624bb1eda3bf1b0d22035","drive_file_id":"external-gdrive:file:1U_EC5I10WpIZ-WhZM_NR7MHrSBJ2bYg5"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part07","bytes":33554432,"sha256":"fe68fa7f21435a2205996103b8cd5d2217b60cc7aadcc1e020ddcc37f7bf7aae","drive_file_id":"external-gdrive:file:1JnfWaMCVCRSMuSO6sTbtQQyeqiv8wtf6"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part08","bytes":33554432,"sha256":"870f8dd5b7809c88dc69c25861616f1378baf217a227c5953f30fcf17778aeb0","drive_file_id":"external-gdrive:file:179Mj9-Y5o8XPWcz2eICfCMqYaCWmECb4"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part09","bytes":33554432,"sha256":"3e96fe35a6c16e154975f05b1ad4b556a15de120086c999411e1ad27f849b0fb","drive_file_id":"external-gdrive:file:1Q73mHMpLWW3OXitzgtiA8RmlMcLs7xfg"},
+      {"name":"MUSITU_FOUNDRY_FORGE_V9_DETERMINISTIC_OVERLAY_20260912.zip.part10","bytes":32330166,"sha256":"181b72f05dcec53c58f0007163d2009b42775e2d5277622bc5a7a11f6dab02c1","drive_file_id":"external-gdrive:file:1XiUUHfpyUq6uuvZv9MPB77KLKWzT2iVb"}
+    ]
+  },
+  "round_trip_verification": {
+    "all_part_sizes_match": true,
+    "all_part_sha256_match": true,
+    "reconstructed_archive_size_match": true,
+    "reconstructed_archive_sha256_match": true,
+    "reconstructed_archive_byte_identical_to_qualified_source": true,
+    "status": "PASS"
+  },
+  "supporting_drive_files": {
+    "transport_manifest": "external-gdrive:file:1H2og3qoD4MBYVDIIo0xOmtx78GJbuqkD",
+    "archive_sha256": "external-gdrive:file:1bUdvIdn6cUAqLXpTj4jXS2mobiTW3kan",
+    "reassembler": "external-gdrive:file:1L5ieKgALkkd-dwoswWC22gdAb2MRt75h",
+    "post_build_qualification": "external-gdrive:file:1rLnHSyF8DbpGYrWfyhDEPH4wMCu5CR0R",
+    "current_v9_authority": "external-gdrive:file:1RqAL5FIQ74ibQwMOwoArUsSk8o5kguq_"
+  }
+}

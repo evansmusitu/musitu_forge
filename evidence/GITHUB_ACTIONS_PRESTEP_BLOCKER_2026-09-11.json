@@ -1,0 +1,27 @@
+{
+  "schema": "musitu.foundry_forge.github_actions_prestep_blocker.v1",
+  "observed_date": "2026-09-11",
+  "branch": "integration/d10-r14-research-intelligence-20260911",
+  "purpose": "qualify exact cryptography 50.0.1 wheel under CPython 3.12",
+  "runs": [
+    {"run_id": 34573579766, "head_sha": "16b481d9e7b64864af014c6ccbc5df26685a3acf", "conclusion": "failure", "job_id": 103180877896, "executed_steps": 0, "runner_id": 0},
+    {"run_id": 34575567862, "head_sha": "da81a8f42c0963c2864c67c44e470ad071c5d54c", "conclusion": "failure", "job_id": 103187129232, "executed_steps": 0, "runner_id": 0},
+    {"run_id": 34575614934, "head_sha": "b15efaaa33182a4feb3745becdeaf0084fc5fa15", "conclusion": "failure", "executed_steps": 0, "runner_id": 0}
+  ],
+  "material_changes_attempted": [
+    "removed dependency on checkout/setup-python/upload-artifact by reducing workflow to a native shell step",
+    "corrected cryptography 50.0.1 embedded OpenSSL expectation to 4.0.2",
+    "changed runner label from ubuntu-24.04 to ubuntu-latest"
+  ],
+  "local_environment": {
+    "python": "3.13.5",
+    "uv_python_3_12_install_attempted": true,
+    "uv_python_3_12_install_result": "DNS failure before download"
+  },
+  "conclusion": "ENVIRONMENT_OR_REPOSITORY_ACTIONS_SCHEDULING_BLOCKER",
+  "truth_boundary": {
+    "cryptography_50_0_1_target_runtime_qualified": false,
+    "no_workflow_step_executed": true,
+    "dependency_security_fix_claimed_complete": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "musitu.foundry_forge.recovery_targets.v2",
+  "targets": {
+    "gospel_archival_pointer_unrecovered": {
+      "filename": "MFT_GOSPEL_CONTINUITY_CAPSULE_2026-08-31.zip",
+      "sha256": "05a82fb5a2da52b87336195c1665d9717ac77acb7bc68fed56282b7244152c81",
+      "size_bytes": 362280470,
+      "state": "HISTORICAL_POINTER_NOT_RECOVERED"
+    },
+    "gospel_freshchat_continuity": {
+      "filename": "MFT_GOSPEL_FRESHCHAT_CONTINUITY_2026-08-31.zip",
+      "sha256": "c81f3f6a869aeaa8ba824d702a72ceb918ce995f3ede633072ce9a81d91ee33d",
+      "size_bytes": 51229981,
+      "state": "RECOVERED_AND_VERIFIED",
+      "drive_file_id": "1FTqGDbiyCO7oVlNFAIU11Bxg7RGbN6tM"
+    },
+    "s2_r13": {
+      "filename": "MFT_S2_RESEARCH_DESCENDANT_R13_2026-08-26.zip",
+      "sha256": "88f408b73a361fa86c006459a23666a1df8a64a6bb52348ab63b29a816262e26",
+      "size_bytes": 745539,
+      "state": "SEALED_BYTES_RECOVERED_AND_REQUALIFIED"
+    },
+    "s2_r12_parent": {
+      "filename": "MFT_S2_RESEARCH_DESCENDANT_R12_2026-08-26.zip",
+      "sha256": "118fcb03aedef837e9b0da6cdd552dc4162ae1ee55ae48bc8cd05d2cde53b356",
+      "size_bytes": 659940,
+      "state": "SEALED_BYTES_RECOVERED"
+    },
+    "s2_r14_reconstructed": {
+      "filename": "MFT_S2_RESEARCH_DESCENDANT_R14_RECONSTRUCTED_2026-09-11.zip",
+      "sha256": "51ba3f03d57b59ebec76eb6cf17c27dfffa769f1507008091617ebe28890570d",
+      "size_bytes": 821070,
+      "state": "SEALED_RESEARCH_DESCENDANT_RECONSTRUCTED",
+      "semantic_campaign_sha256": "41cdb277d9ea492223ec217459b0c4ee25b17ba6690ea5614f12497af84230a8",
+      "external_final_seal_sha256": "1c47627bd040e2304cf5237951398b1ee44a1cd9af87867bc88d5cb0ec9f64c7",
+      "production_authorized": false,
+      "mft_s2_intelligence_manufacturing_mastered": false
+    },
+    "d12": {
+      "filename": null,
+      "sha256": null,
+      "state": "IDENTITY_UNRESOLVED"
+    },
+    "d10": {
+      "filename": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+      "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+      "state": "RECOVERED_LIBRARY"
+    },
+    "d8": {
+      "filename": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_D8_2026-08-22.zip",
+      "sha256": "519cc7aee084c0afdcfd8515fdbe39730c9a7c58d78a8948c29222bf25377f90",
+      "state": "RECOVERED_LIBRARY_HISTORICAL"
+    }
+  },
+  "rules": [
+    "Never substitute a same-named file whose SHA-256 does not match.",
+    "Never reconstruct a missing sealed artifact and label it original.",
+    "Never equate D12 with S2 R12 or R14 without exact evidence.",
+    "R14 reconstructed lineage must descend from exact verified sealed R13 bytes.",
+    "Production authority, mastery, or superiority are never inferred from an internal research seal."
+  ]
+}

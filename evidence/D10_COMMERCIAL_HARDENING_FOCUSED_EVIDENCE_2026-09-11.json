@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "date": "2026-09-11",
+  "focused_tests": {
+    "errors": 0,
+    "failed": 0,
+    "log_sha256": "bc555839ed1c33f0c19889e62a81ad2a16dc0a391ff0254e3d5b114fbcc654ed",
+    "passed": 87,
+    "suites": [
+      "core.tests.test_foundry_release_signature",
+      "core.tests.test_foundry_trust_ledger",
+      "core.tests.test_foundry_external_certification",
+      "core.tests.test_foundry_control_room",
+      "core.tests.test_forge_production_hardening",
+      "core.tests.test_foundry_sequential_research"
+    ],
+    "total": 87
+  },
+  "forensic_findings": {
+    "F-01": {
+      "detail": "cryptography 50.0.1 exact wheel identified and pinned; GitHub Actions jobs fail before steps, so target-runtime qualification has not executed",
+      "state": "OPEN_EXTERNAL_QUALIFICATION"
+    },
+    "F-02": {
+      "detail": "undeclared python -m surfaces removed; operation surface audit closes",
+      "state": "IMPLEMENTED_AND_TESTED"
+    },
+    "F-03": {
+      "detail": "audit export is complete beyond the 1000-record interactive limit",
+      "state": "IMPLEMENTED_AND_TESTED"
+    },
+    "F-04": {
+      "detail": "Bearer JSON client rejects redirects and unsafe targets and caps responses",
+      "state": "IMPLEMENTED_AND_TESTED"
+    },
+    "F-05": {
+      "detail": "detached Ed25519 publisher-signature gate requires external trusted public key and never accepts a production private key",
+      "state": "GATE_IMPLEMENTED_EXTERNAL_SIGNATURE_PENDING"
+    },
+    "F-06": {
+      "detail": "owner-only state/outbox permissions and symlink rejection",
+      "state": "IMPLEMENTED_AND_TESTED"
+    }
+  },
+  "patch": {
+    "bytes": 98401,
+    "filename": "MFT_D10_COMMERCIAL_HARDENING.patch",
+    "sha256": "1d8bb9d9858017c0e3c4c736af438315f1f7b44c4e4becfa08492dbf8ec418ab"
+  },
+  "release_signature_gate": {
+    "algorithm": "Ed25519",
+    "artifact_sha256_and_size_bound": true,
+    "authority_scope": "release.publisher",
+    "candidate_self_signature_counts_as_authority": false,
+    "external_trusted_public_key_required": true,
+    "manifest_and_sbom_hash_bindings_supported": true,
+    "private_key_accepted_by_gate": false,
+    "tests_passed": 8
+  },
+  "schema": "musitu.foundry_forge.d10_commercial_hardening.focused_evidence.v1",
+  "truth_boundary": {
+    "external_publisher_signature_present": false,
+    "full_clean_cpython312_suite_complete": false,
+    "patched_cryptography_bytes_vendored": false,
+    "production_authorized": false,
+    "superiority_certified": false
+  }
+}

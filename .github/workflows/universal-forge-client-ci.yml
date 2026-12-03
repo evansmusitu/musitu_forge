@@ -1,0 +1,89 @@
+name: MUSITU FORGE universal client CI
+
+on:
+  push:
+    branches:
+      - app/universal-forge-client-20260912
+    paths:
+      - 'apps/musitu_forge_client/**'
+      - '.github/workflows/universal-forge-client-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: universal-forge-client-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-android-analysis:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/musitu_forge_client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+      - name: Generate Android and web shells
+        run: flutter create --org com.musitu --project-name musitu_forge_client --platforms=android,web .
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release
+      - run: flutter build apk --debug
+
+  linux-desktop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/musitu_forge_client
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux desktop, secure-storage and playback build dependencies
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev libjsoncpp-dev libmpv-dev mpv
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+      - run: flutter create --org com.musitu --project-name musitu_forge_client --platforms=linux .
+      - run: flutter pub get
+      - run: flutter build linux --debug
+
+  windows-desktop:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/musitu_forge_client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+      - run: flutter create --org com.musitu --project-name musitu_forge_client --platforms=windows .
+      - run: flutter pub get
+      - run: flutter build windows --debug
+
+  apple:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: apps/musitu_forge_client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+      - run: flutter create --org com.musitu --project-name musitu_forge_client --platforms=ios,macos .
+      - run: flutter pub get
+      - run: flutter build ios --simulator --debug
+      - run: flutter build macos --debug

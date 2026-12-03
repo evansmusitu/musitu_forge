@@ -1,0 +1,92 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v5_frontier.v1",
+  "recorded_at": "2026-09-12T12:06:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "supersedes_current_app_authority": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V4_20260912.json",
+  "source_commit_before_authority_record": "c4ee05cd13be944e8f96395ccfc45a8876431bf2",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "overlay_size_bytes": 367874486,
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "targets": [
+    "android",
+    "ios_ipados",
+    "web_pwa",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "earned_application_state": {
+    "universal_flutter_source_targets_all_six_platform_families": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "authenticated_device_activation_implemented": true,
+    "ed25519_signed_assignment_verification_implemented": true,
+    "aes256_gcm_offline_custody_implemented": true,
+    "human_privacy_review_and_pixel_redaction_implemented": true,
+    "resumable_chunk_transport_implemented": true,
+    "idempotent_server_sealing_implemented": true,
+    "qualified_v9_core_transport_regression_passed_locally": true,
+    "strict_clean_replay_bootstrap_provenance_passed_locally": true,
+    "revocation_rechecked_during_transfer": true,
+    "wrong_qualified_core_sha_rejected": true,
+    "shadow_core_import_rejected_or_replaced_with_qualified_root": true,
+    "non_loopback_plaintext_rejected": true,
+    "server_bootstrap_external_configuration_only": true
+  },
+  "strict_bootstrap_evidence": {
+    "receipt": "evidence/app/MUSITU_FORGE_STRICT_BOOTSTRAP_PROVENANCE_REGRESSION_20260912.json",
+    "bootstrap_commit": "bc512b133b856765e891e305612a280fe6d68e7d",
+    "replay_harness_commit": "ce00a707926ef9f624346c571c67ae952a3f1b06",
+    "qualified_field_pilot_custody_sha256": "70e87784d402ca8ecbb1d34dd82bd5ad8f041612f30fec7e697da8e6bcfa3ca0"
+  },
+  "public_toolchain_qualification": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-flutter-toolchain-20260912",
+    "run_id": 34682073828,
+    "result": "SUCCESS",
+    "targets": {
+      "android": "SUCCESS",
+      "ios_simulator": "SUCCESS",
+      "web_pwa": "SUCCESS",
+      "windows": "SUCCESS",
+      "macos": "SUCCESS",
+      "linux": "SUCCESS"
+    },
+    "claim_boundary": "PUBLIC_PACKAGE_AND_TOOLCHAIN_COMPATIBILITY_ONLY"
+  },
+  "not_yet_earned": {
+    "private_client_compile_qualified": true,
+    "private_device_build_matrix_qualified": true,
+    "deployed_backend_custody_transport_qualified": true,
+    "production_receipt_signing_authority_connected": true,
+    "qualified_video_derivation_runtime_admitted": true,
+    "video_frame_evidence_server_sealing_enabled": true,
+    "real_partner_field_evidence_complete": true,
+    "real_external_expert_credentials_present": true,
+    "real_field_evaluation_receipt_present": true,
+    "production_store_signing": true,
+    "commercial_candidate_sealed": true,
+    "production_authorized": true
+  },
+  "truth_boundary": {
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "backend_deployed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "qualified_video_derivation_runtime_available": false,
+    "field_evidence_admission_enabled": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "store_release_ready": false,
+    "superiority_certified": false
+  }
+}

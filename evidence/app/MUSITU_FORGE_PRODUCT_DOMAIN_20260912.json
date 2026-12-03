@@ -1,0 +1,30 @@
+{
+  "schema": "musitu.foundry_forge.product_domain_authority.v1",
+  "recorded_at": "2026-09-12T15:58:51Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "branch": "app/universal-forge-client-20260912",
+  "canonical_product_domain": "mftintelligence.com",
+  "canonical_https_origin": "https://mftintelligence.com",
+  "runtime_binding": {
+    "environment_define": "FORGE_API_BASE_URL",
+    "required_value_for_production_domain": "https://mftintelligence.com",
+    "https_required_by_client_config": true,
+    "localhost_http_exception_retained_for_controlled_development": true
+  },
+  "authority": {
+    "product_owner_selected_domain": true,
+    "selection_source": "current continuation instruction"
+  },
+  "external_observation": {
+    "public_web_fetch_verified": false,
+    "public_search_index_verified": false,
+    "note": "The current external browsing environment did not independently resolve or fetch the domain. This record therefore establishes the selected canonical product domain, not a deployment-success claim."
+  },
+  "truth_boundary": {
+    "canonical_product_domain_selected": true,
+    "domain_deployment_verified": false,
+    "backend_deployed": false,
+    "production_authorized": false,
+    "production_signing_authority_connected": false
+  }
+}

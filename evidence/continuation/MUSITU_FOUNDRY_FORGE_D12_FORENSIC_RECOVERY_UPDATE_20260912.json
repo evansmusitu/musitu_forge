@@ -1,0 +1,50 @@
+{
+  "schema": "musitu.foundry_forge.d12_forensic_recovery_update.v1",
+  "observed_at": "2026-09-12T06:50:00+02:00",
+  "recovery_pack": {
+    "filename": "MFT_FOUNDRY_FORGE_D12_RECOVERY_LIBRARY_PACK_2026-09-11.zip",
+    "bytes": 164713036,
+    "sha256": "340bc3b082f6914ae9f9b3e5d840500b4fd698e3e73cba59f2495b355c765484",
+    "sibling_sha256_match": true,
+    "zip_entry_count": 13,
+    "zip_crc_structure": "PASS"
+  },
+  "verified_contents": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "d11_stage4_submission_source_sha256": "7ab6c9061ea9806d902d51d5c9a39a213c8233be33ba265950626e4f95255674",
+    "d11_stage4_private_kernel": "tallyvans/mft-d11-qwen3-5-4b-training-stage-4",
+    "d11_completed_lineage_reference_present": true,
+    "d11_final_private_output_bytes_present": false,
+    "explicit_d12_release_bytes_present": false
+  },
+  "connected_source_search": {
+    "google_drive_explicit_d12_artifact_found": false,
+    "chatgpt_library_explicit_d12_artifact_found": false,
+    "kaggle_plugin_available": false,
+    "private_kaggle_output_retrieval_possible_in_current_chat": false
+  },
+  "required_remote_chain_before_d12_resolution": [
+    "MFT_D11_QWEN35_4B_ROUTED_SPECIALIST_STAGE_04_20260831.zip",
+    "MFT_D11_QWEN35_4B_ROUTED_SPECIALIST_STAGE_04_20260831.archive.json",
+    "D11_STATUS.json",
+    "D11_TRAINING_CAMPAIGN.json",
+    "D11_TRAINED_HELDOUT_LOSS.json",
+    "D11_RELEASE_MANIFEST.json",
+    "D11_CONTINUATION_MANIFEST.json",
+    "then trace immediate descendants from exact verified hashes rather than naming convention"
+  ],
+  "rules_preserved": {
+    "d10_not_relabelled_d12": true,
+    "d11_not_relabelled_d12": true,
+    "s2_r12_not_relabelled_d12": true,
+    "s2_r14_not_relabelled_d12": true,
+    "missing_private_output_not_fabricated": true
+  },
+  "truth_boundary": {
+    "d12_identity_resolved": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "superiority_certified": false
+  },
+  "status": "IDENTITY_UNRESOLVED_EXTERNAL_PRIVATE_SOURCE_REQUIRED"
+}

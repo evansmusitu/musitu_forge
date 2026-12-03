@@ -1,0 +1,26 @@
+{
+  "schema": "musitu.foundry_forge.patch_pointer.v1",
+  "baseline_release_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+  "patch_filename": "MFT_D10_COMMERCIAL_HARDENING_V2.patch",
+  "patch_sha256": "c13235f93369c6de3263cc7ffd68beaddbb8c0752e63ba09b1e924097123d454",
+  "patch_bytes": 121079,
+  "chatgpt_library_path": "/MUSITU_FOUNDRY_FORGE/commercial_hardening/MFT_D10_COMMERCIAL_HARDENING_V2.patch",
+  "google_drive_path": "/Google Drive/MUSITU_FOUNDRY_FORGE/commercial_hardening/MFT_D10_COMMERCIAL_HARDENING_V2.patch",
+  "google_drive_file_id": "1fJ2KCBUVyjD6a50pXOssOnJeoFGlrJRo",
+  "includes": [
+    "F-02 hidden-surface closure",
+    "F-03 complete audit export",
+    "F-04 Bearer transport hardening",
+    "F-05 detached publisher signature gate",
+    "F-06 private production state hardening",
+    "R14 bounded sequential research allocator",
+    "FORGE rights-gated page-cited manual knowledge index"
+  ],
+  "truth_boundary": {
+    "patch_is_descendant_not_historical_d10": true,
+    "production_authorized": false,
+    "external_publisher_signature_present": false,
+    "cryptography_50_0_1_vendored": false,
+    "pdf_parser_or_ocr_included": false
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v29_canonical_runtime_json_numeric_policy_frontier.v1",
+  "recorded_at": "2026-09-12T21:29:04.024803Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V28",
+    "record_commit": "dd93536884596183b42c224c2ef1bcc11c64612e",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V28_20260912.json",
+    "evidence_git_blob_sha1": "cb62b04ad8d4b234973feb85cc46508a4e491300"
+  },
+  "source": {
+    "commit": "340d71d3472a2f296efe640db80e4d0159c3ad4d",
+    "tree": "024af3b0f406fc21de25d174c7d0422cdfe016e1",
+    "v9_base": "767e4045710b42ad5514decf69137f22ba92524f",
+    "ahead": 210,
+    "behind": 0,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_pre_fix": {
+    "handler_blob": "a4e46b198d5d11b4f1430356e6ecb0180a930291",
+    "nan_status": 201,
+    "nan_reached_fault_submission": true,
+    "infinity_status": 201,
+    "infinity_reached_fault_submission": true,
+    "integer_digits": 5000,
+    "integer_status": 400,
+    "cpython_parser_detail_leaked": true
+  },
+  "implemented_control": {
+    "surface": "FaultAwareForgeMobileAuthorityHandler._read_json",
+    "scope": "canonical server_main_v3 runtime handler only",
+    "reject_nonfinite": [
+      "NaN",
+      "Infinity",
+      "-Infinity"
+    ],
+    "nonfinite_error": "request_json_nonfinite_number",
+    "normalize_numeric_parser_value_error": "request_json_invalid",
+    "duplicate_key_policy_preserved": true,
+    "finite_number_behavior_preserved": true
+  },
+  "exact_source_bindings": {
+    "fault_http_api": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "blob": "e868948694bb03712450f3d04a2d1f21f4a20d04",
+      "sha256": "f984910e44e881dbf1c6d89cd35a82bedb78bc719eedcec4dd73cceb97414189",
+      "bytes": 7244
+    },
+    "regression": {
+      "path": "apps/musitu_forge_custody_server/test_fault_http_json_duplicate_keys.py",
+      "blob": "e780ee46728a692752665714965197a233e18007",
+      "sha256": "00c3b6c25df60b8c3905690cf7a02e117d5022d7e8c77a3a5aae53e6a460e21d",
+      "bytes": 6747
+    }
+  },
+  "execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "arch": "x86_64",
+    "glibc": "2.41",
+    "tests_run": 27,
+    "tests_passed": 27,
+    "result": "PASS"
+  },
+  "scope_boundary": {
+    "canonical_runtime_json_numeric_policy_earned": true,
+    "base_handler_json_numeric_policy_earned": false,
+    "full_v23_40_test_backend_suite_replayed_after_v29": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr4_state": "open",
+    "pr4_draft": true,
+    "pr4_merged": false,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "modified": false
+  },
+  "truth_boundary": {
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}

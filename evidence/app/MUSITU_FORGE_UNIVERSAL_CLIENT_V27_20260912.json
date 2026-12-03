@@ -1,0 +1,136 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v27_http_query_resource_bounds_frontier.v1",
+  "recorded_at": "2026-09-12T21:03:44.510361Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "evidence_only_record": true,
+  "prior_frontier": {
+    "version": "V26",
+    "record_commit": "e16d4d6049dad51b0567c6e87226fb6b0165e244",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V26_20260912.json",
+    "evidence_git_blob_sha1": "c635cff2dc56ee3c91098dbd509d85c358c52c0d"
+  },
+  "source_commit_before_evidence_record": "8f324233c199e81ef8b8101135bb494f29e18636",
+  "source_tree_before_evidence_record": "274b91483020e6ee5d49140dc4c98e3e9ac12141",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 206,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "confirmed_gap_probe": {
+    "pre_fix_query_fields": 5000,
+    "pre_fix_query_characters": 38889,
+    "pre_fix_request_reached_normal_authentication_after_query_parse": true,
+    "gap": "unauthenticated_query_field_parse_work_was_not_explicitly_bounded_within_request_line_limit"
+  },
+  "implemented_control": {
+    "max_query_fields": 16,
+    "count_guard_runs_before_percent_decoding_and_parse_qs_allocation": true,
+    "error_code": "query_field_count_exceeded",
+    "error_status": 400
+  },
+  "exact_source_bindings": {
+    "http_api": {
+      "path": "apps/musitu_forge_custody_server/http_api.py",
+      "git_blob_sha1": "c02fd81f31381a7be71722dc2b9b48bbbb0b2070",
+      "sha256": "2d13cc19d6c5f78eeaeb76ed449dba2a6e6af37c9eb11ea53afac53f5e71e20c",
+      "bytes": 22270,
+      "exact_local_blob_match_before_and_after_commit": true
+    },
+    "authority_form_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_authority_form.py",
+      "git_blob_sha1": "7957bea46f0223b8b36871de6b0a12b6660bf449",
+      "sha256": "f2db058ca004dbb6ffa20bd87768cb2150ef2f179d629fce2300d7f0f30b371a"
+    },
+    "target_canonicalization_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_target_canonicalization.py",
+      "git_blob_sha1": "00c4e0099382e87c3f8c60758e54c384f1bdf7fd",
+      "sha256": "cf40a963844415d94ebd2bf42fa737cdd89f95f0c2081a5e284fa997143295ca"
+    },
+    "expectation_policy_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_expectation_policy.py",
+      "git_blob_sha1": "269b0c85046e3a1f2cee6bdbc60e24aff1e1f886",
+      "sha256": "92bbc3f147e34b21afb28383883d557813d56a264c8655abb4bfb7f727ca8cfb"
+    },
+    "query_cardinality_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_query_cardinality.py",
+      "git_blob_sha1": "174312c29e32049f14e7ea0a366941780d5742aa",
+      "sha256": "91f9db191e6238076648bfdf6f3af6f7daa98586295545b4d5a98cb495b2016a"
+    },
+    "query_resource_bounds_regression": {
+      "path": "apps/musitu_forge_custody_server/test_http_query_resource_bounds.py",
+      "git_blob_sha1": "12c9eb68a88428511016fac69d9bb5e0be976c9c",
+      "sha256": "374ac334588f29226e9e0f9009111e3ecf3dae807b66336629f7476ce35bb0bd",
+      "bytes": 3260,
+      "exact_local_blob_match_before_and_after_commit": true
+    }
+  },
+  "local_exact_focused_execution": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "architecture": "x86_64",
+    "command": "python -m unittest -v apps.musitu_forge_custody_server.test_http_authority_form apps.musitu_forge_custody_server.test_http_target_canonicalization apps.musitu_forge_custody_server.test_http_expectation_policy apps.musitu_forge_custody_server.test_http_query_cardinality apps.musitu_forge_custody_server.test_http_query_resource_bounds",
+    "tests_run": 21,
+    "tests_passed": 21,
+    "result": "PASS",
+    "verified_behaviors": {
+      "v25_origin_target_controls_preserved": true,
+      "v26_expectation_controls_preserved": true,
+      "existing_duplicate_query_semantics_preserved": true,
+      "excessive_query_field_count_rejected_before_authentication": true,
+      "query_field_limit_boundary_reaches_normal_authentication_path": true,
+      "health_without_query_preserved": true
+    }
+  },
+  "scope_boundary": {
+    "focused_v25_v26_v27_suite_replayed_after_commit": true,
+    "full_v23_40_test_backend_suite_replayed_after_v27": false,
+    "client_device_session_revocation_tests_executed": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "pr_4_head_sha": "767e4045710b42ad5514decf69137f22ba92524f",
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "local_http_query_resource_bound_regression_passed": true,
+    "local_http_query_cardinality_regression_passed": true,
+    "local_http_expectation_policy_regression_passed": true,
+    "local_http_target_canonicalization_regression_passed": true,
+    "server_bootstrap_policy_tests_executed_locally": true,
+    "local_bootstrap_transport_policy_regression_passed": true,
+    "client_device_session_revocation_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "target_cpython312_fully_qualified": false,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V27 closes only the confirmed unbounded query-field parsing work within the HTTP request-line cap by rejecting more than 16 query fields before parse_qs percent-decoding/allocation.",
+    "The exact committed V27 source and regression bytes were replayed locally with the existing V25/V26 and query-cardinality suites for 21/21 PASS.",
+    "The broader prior 40-test backend suite has not yet been replayed after V27 and is not claimed by this record.",
+    "This does not constitute CPython 3.12.13 full-product qualification, backend deployment, FORGE domain provisioning, Flutter/private-client compilation, device-matrix qualification, production signing or authorization, commercial sealing, real field/expert/evaluation evidence, D12 identity resolution, or superiority certification."
+  ]
+}

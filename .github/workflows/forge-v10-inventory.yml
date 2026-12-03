@@ -1,0 +1,30 @@
+name: FORGE pinned V9 metadata and real-core concurrency qualification
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'qualification/backend/v10_inventory_ci.py'
+      - 'apps/musitu_forge_custody_server/test_field_dataset_admission.py'
+      - 'apps/musitu_forge_custody_server/field_dataset_admission.py'
+      - '.github/workflows/forge-v10-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  real-core:
+    permissions:
+      contents: write # Existing draft handoff asset read requires push-capable token; no write operations.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install existing sandbox prerequisite
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+      - name: Restore hash-pinned private handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+      - name: Inventory exact metadata and test actual concurrency
+        run: |
+          sudo python3 qualification/backend/v10_inventory_ci.py --restored "$RUNNER_TEMP/forge-restored" --app "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/forge-work" --out "$RUNNER_TEMP/forge-evidence"

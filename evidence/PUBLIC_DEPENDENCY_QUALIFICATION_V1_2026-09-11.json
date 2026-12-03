@@ -1,0 +1,140 @@
+{
+  "schema": "musitu.foundry_forge.public_dependency_qualification_admission.v1",
+  "observed_date": "2026-09-11",
+  "admission_scope": "PUBLIC_DEPENDENCY_STACK_ONLY",
+  "source_qualification": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-qualification-20260911",
+    "workflow": ".github/workflows/foundry-forge-public-dependency-qualification.yml",
+    "qualification_commit_sha": "53eb063edc504785d8bf1fb173c724ddd35623ab",
+    "workflow_run_id": 34638537263,
+    "workflow_job_id": 103392280096,
+    "runner": {
+      "image": "ubuntu-24.04",
+      "runner_id": 1000008899,
+      "platform": "Linux",
+      "machine": "x86_64",
+      "python": "3.12.13",
+      "glibc": "2.39"
+    },
+    "conclusion": "SUCCESS"
+  },
+  "superseded_prior_assumption": {
+    "cryptography_cp39_assumption_superseded": true,
+    "prior_filename": "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+    "prior_sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239",
+    "observed_exact_target_filename": "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+    "observed_exact_target_sha256": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a",
+    "reason": "Exact CPython 3.12.13 Linux x86_64 resolution selected the cp311-abi3 manylinux_2_34 wheel; the old cp39 filename/hash assumption did not match the acquired target bytes."
+  },
+  "qualified_python_wheels": [
+    {
+      "distribution": "cryptography",
+      "version": "50.0.1",
+      "filename": "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 4746230,
+      "sha256": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a"
+    },
+    {
+      "distribution": "pypdf",
+      "version": "6.18.0",
+      "filename": "pypdf-6.18.0-py3-none-any.whl",
+      "bytes": 393848,
+      "sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b"
+    },
+    {
+      "distribution": "pypdfium2",
+      "version": "5.13.0",
+      "filename": "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 3730077,
+      "sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8"
+    },
+    {
+      "distribution": "cffi",
+      "version": "2.1.1",
+      "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 221822,
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+    },
+    {
+      "distribution": "pycparser",
+      "version": "3.0",
+      "filename": "pycparser-3.0-py3-none-any.whl",
+      "bytes": 48172,
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+    }
+  ],
+  "python_runtime_smoke": {
+    "cryptography_version": "50.0.1",
+    "pypdf_version": "6.18.0",
+    "pypdfium2_version": "5.13.0",
+    "cffi_version": "2.1.1",
+    "pycparser_version": "3.0",
+    "embedded_openssl": "OpenSSL 4.0.2 25 Aug 2026",
+    "ed25519_sign_verify": "PASS",
+    "pypdf_write_pypdfium2_read": "PASS",
+    "pdf_page_size": [72.0, 72.0]
+  },
+  "tesseract_qualification": {
+    "version": "5.5.3",
+    "source_tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+    "source_commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "built_binary_sha256": "6ad0afbf020337487c0d103421e430f5e22ed8eefc0eb7420af002a850d1a1e8",
+    "tessdata_fast_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "language_data": {
+      "eng.traineddata": {
+        "bytes": 4113088,
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      },
+      "osd.traineddata": {
+        "bytes": 10562727,
+        "sha256": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+      }
+    },
+    "ocr_smoke_output": "MUSITU 123",
+    "ocr_smoke": "PASS"
+  },
+  "artifact_custody": {
+    "github_artifact_id": 10279850017,
+    "github_artifact_name": "foundry-forge-public-dependency-qualification",
+    "github_artifact_size_bytes": 88462564,
+    "github_artifact_zip_sha256": "7c7ef782d0a40b166bd966145bedb04a9e34aa4ad338a19d341ead3b3e07259f",
+    "internal_tgz_sha256": "031edc6ae21d545c7a7e9801ed55dad8b3ace89aeb7f4cf9a1e5f51837f02fa2",
+    "private_library_path": "/MUSITU_FOUNDRY_FORGE_QUALIFICATION_EVIDENCE_20260911/MUSITU_FOUNDRY_FORGE_PUBLIC_DEPENDENCY_QUALIFICATION_RUN_34638537263.zip",
+    "private_library_file_id": "libfile_c10aa2545d9481918ef703986ed4cf8f"
+  },
+  "earned_checks": {
+    "exact_cpython_3_12_13_environment": true,
+    "linux_x86_64_glibc_ge_2_34": true,
+    "exact_public_python_wheel_bytes_qualified": true,
+    "python_dependency_runtime_smoke": true,
+    "cryptography_ed25519": true,
+    "cryptography_embedded_openssl_4_0_2": true,
+    "tesseract_5_5_3_built_from_pinned_source": true,
+    "tessdata_language_bytes_pinned": true,
+    "tesseract_ocr_smoke": true
+  },
+  "remaining_before_project_target_qualification": [
+    "Admit/vendor the qualified dependency bytes into the authoritative V8/D10 product descendant without changing product identity outside the governed overlay.",
+    "Regenerate and verify dependency lock, SBOM, manifests and any vendor-cache evidence against the exact admitted bytes.",
+    "Reconstruct the authoritative product worktree from verified handoff bytes in a clean Linux x86_64 CPython 3.12.13 runtime.",
+    "Run the complete V8 product regression suite and OCR/manual pipeline against the admitted dependency set and preserve the exact product replay receipt.",
+    "Keep private handoff/product bytes out of the public qualification repository."
+  ],
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "cryptography_50_0_1_target_runtime_qualified": true,
+    "pypdf_6_18_0_target_runtime_qualified": true,
+    "pypdfium2_5_13_0_target_runtime_qualified": true,
+    "tesseract_5_5_3_target_runtime_qualified": true,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

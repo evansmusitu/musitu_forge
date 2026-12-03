@@ -1,0 +1,75 @@
+{
+  "schema": "musitu.foundry_forge.custody_transport_qualified_core_regression.v1",
+  "recorded_at": "2026-09-12T11:47:00Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "branch": "app/universal-forge-client-20260912",
+  "execution_surface": "chatgpt_execution_container",
+  "independent_external_validation": false,
+  "result": "PASS",
+  "v9_authority": {
+    "drive_folder": "MUSITU_FOUNDRY_FORGE_HANDOFFS/CURRENT_20260912_V9_AUTHORITY",
+    "overlay_size_bytes": 367874486,
+    "expected_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "observed_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "zip_integrity": "PASS",
+    "authority_whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "authority_original_exact_target_regression": "179/179 PASS",
+    "field_protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "field_pilot_custody_sha256": "70e87784d402ca8ecbb1d34dd82bd5ad8f041612f30fec7e697da8e6bcfa3ca0"
+  },
+  "executed_current_branch_source": {
+    "authority_bridge.py": {
+      "git_blob_sha": "27ece844c9704b0983454dd6fd2165d5a8e4f734",
+      "sha256": "0a92c065972f9594c87f2e54a2fbeff5140c9c49ad7ffa4953f60ca4e68a901a",
+      "byte_identical_to_git_branch": true
+    },
+    "session_authority.py": {
+      "git_blob_sha": "f8b9c7eba818076ebb4998b4757a7af57463ddce",
+      "sha256": "7fb87a8cbe190132cbe24f479fca718ccf8edfbcfa913cfabd2b29c16325878d",
+      "byte_identical_to_git_branch": true
+    },
+    "http_api.py": {
+      "git_blob_sha": "5c804f46125740fce201d01dd28afeb7b484a6dd",
+      "sha256": "70f98c6fc0e5a9e99bd161c0da543491fa55cd2e105a81d39712f52c11e9927e",
+      "byte_identical_to_git_branch": true
+    },
+    "upload_custody.py": {
+      "git_blob_sha": "dfc21f13e5f9fa981f157aa083db8c32cc19b232",
+      "sha256": "e422b145bc463d21ffbe360481524e95bb8d89b70257a6e79baef6834f078d11",
+      "byte_identical_to_git_branch": true
+    }
+  },
+  "executed_runner": {
+    "name": "test_upload_realcore.py",
+    "sha256": "74779165d97f4129816dc8942831d8554ea6ab537c3574d83a871a0cb2efb18d",
+    "committed_verbatim": false
+  },
+  "committed_replay_test": {
+    "path": "apps/musitu_forge_custody_server/test_qualified_core_upload_http_regression.py",
+    "commit": "4f61162dfeff4c4dcb67e96dacde7ab967537506",
+    "git_blob_sha": "db5ed79219b02d3cdc1b43f8f7d2039beeddb443",
+    "executed_in_this_exact_run": false,
+    "purpose": "clean repository replay form of the same qualified-core transport assertions"
+  },
+  "assertions_passed": [
+    "verified V9 custody chain accepts explicit partner technician and assignment evidence",
+    "signed assignment projection returns the active protocol-bound assignment",
+    "still-image upload initiation recomputes and accepts the canonical privacy-bound manifest",
+    "upload session resume returns server-authoritative cursor",
+    "chunk upload validates exact size and SHA-256",
+    "exact duplicate chunk retry is idempotent",
+    "still-image commit reassembles and revalidates whole-asset SHA-256",
+    "SERVER_SEALED receipt is externally Ed25519 signed and signature verifies",
+    "exact duplicate commit returns the identical previously signed receipt",
+    "unsafe externally supplied upload session identifier is rejected",
+    "raw video can upload but commit returns HTTP 425 video_derivation_runtime_not_qualified",
+    "partner revocation preserves custody-chain validity and immediately causes subsequent authenticated upload access to return HTTP 401"
+  ],
+  "observed_final_custody_snapshot_sha256": "c7c67505e201ccb4fc555606a8714b4ad0a99c941d193ac8ed1d276e4c02e475",
+  "observed_final_ledger_event_count": 4,
+  "claim_boundary": "LOCAL_QUALIFIED_V9_CORE_PLUS_CURRENT_BRANCH_BACKEND_TRANSPORT_REGRESSION_PASS_NOT_DEPLOYMENT_NOT_PRODUCTION_AUTHORIZATION",
+  "production_authorized": false,
+  "backend_deployed": false,
+  "production_signing_connected": false,
+  "video_derivation_qualified": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "musitu.foundry_forge.tesseract_qualification_evidence.v1",
+  "date": "2026-09-11",
+  "product_authority": {
+    "current_overlay": "MFT_D10_COMMERCIAL_HARDENING_V8_OVERLAY_2026-09-11.zip",
+    "current_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4"
+  },
+  "qualification_surface": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-qualification-20260911",
+    "workflow_commit": "d12af51acf8349a1cf7bfac549416f6f43028fba",
+    "workflow_run_id": 34620067922,
+    "workflow_job_id": 103331525302,
+    "runner": "GitHub-hosted Ubuntu 24.04",
+    "role": "isolated qualification runner only; not product authority"
+  },
+  "source": {
+    "repository": "tesseract-ocr/tesseract",
+    "tag": "5.5.3",
+    "tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+    "commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef"
+  },
+  "runtime": {
+    "version": "5.5.3",
+    "binary_sha256": "d3b1fb19b9fe99c81162829049004c4508f43b65bb507a5c845964fe516f7ccc",
+    "binary_bytes": 1654912,
+    "machine": "x86_64",
+    "libc": "glibc",
+    "libc_version": "2.39",
+    "leptonica_version": "1.82.0"
+  },
+  "language_data": {
+    "repository": "tesseract-ocr/tessdata_fast",
+    "commit_sha": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "language": "eng",
+    "git_blob_sha1": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "checks": {
+    "source_tag_identity": "PASS",
+    "source_commit_identity": "PASS",
+    "eng_git_blob_identity": "PASS",
+    "exact_version": "PASS",
+    "eng_language_discovery": "PASS",
+    "real_ocr_probe": "PASS",
+    "probe_text": "MUSITU FORGE OCR QUALIFICATION PROBE"
+  },
+  "artifact": {
+    "github_artifact_id": 10271878720,
+    "github_artifact_sha256": "a6e7b85e770d2cee489e823fa4f6797f51f06de501297c40b75e4af7071a918f",
+    "zip_crc": "PASS",
+    "runtime_tar_sha256": "0dc3600592419bc2da2530e2a3487ad35719822c8433e221189a86a224ada424",
+    "qualification_receipt_sha256": "efc7a057f3d327488da3daa1ae19b9c25a0fbc26d31087bc1f38b6bf57a267c1"
+  },
+  "drive_custody": {
+    "runtime_file_id": "external-gdrive:file:1Tnc2CKpcGRFFpPxCNkJXjWI0HQm6qYEg",
+    "receipt_file_id": "external-gdrive:file:1e8nxutPRFBDqokyskOtILh8xW0STYcEs",
+    "evidence_file_id": "external-gdrive:file:1xLxlRxgTuPQkuIoXQf_rod2KP5Aim77G",
+    "folder": "/Google Drive/MUSITU_FOUNDRY_FORGE/commercial_hardening"
+  },
+  "earned_boundary": {
+    "tesseract_5_5_3_binary_bytes_acquired": true,
+    "tesseract_5_5_3_qualified": true,
+    "eng_traineddata_acquired_and_hash_bound": true
+  },
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

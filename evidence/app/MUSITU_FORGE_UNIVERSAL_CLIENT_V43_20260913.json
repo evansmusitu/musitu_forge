@@ -1,0 +1,203 @@
+{
+  "app_branch": "app/universal-forge-client-20260912",
+  "claim_boundary_notes": [
+    "V43 reconciles the current application frontier with the stronger already-earned V9 post-build clean-replay authority rather than inheriting stale false target-runtime flags from V42.",
+    "The exact GitHub runtime, compatibility-closure and dependency-qualification artifacts were retrieved again and their governed SHA-256 values reverified before replay.",
+    "The current hardened backend passed 111/111 on exact CPython 3.12.13 / Linux x86_64 / glibc 2.39 and 111/111 on the host runtime.",
+    "A target-runtime-only regression failure was traced to an interpreter-specific HTTP reason phrase in two tests; product status/error semantics were correct. The tests now bind status code instead and pass on both runtimes.",
+    "No client/device, deployment/domain, production signing/authorization, commercial sealing, real field/expert/evaluation, D12 identity, or superiority claim is upgraded."
+  ],
+  "confirmed_portability_gap": {
+    "fix": "parser error regressions now bind HTTP status code rather than non-contractual reason phrase",
+    "product_behavior_defect": false,
+    "runtime_difference": "CPython 3.12 uses HTTP reason phrase 'Request-URI Too Long' for status 414 while CPython 3.13 uses 'URI Too Long'",
+    "server_contract_error": "request_target_too_long",
+    "server_contract_status_code": 414,
+    "test_defect": true
+  },
+  "current_backend_target_runtime_replay": {
+    "fresh_python_process_per_module": true,
+    "module_counts": {
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_fault_http_json_nesting_policy": 3,
+      "test_fault_http_json_transport_policy": 7,
+      "test_fault_http_parser_error_policy": 4,
+      "test_http_authority_form": 6,
+      "test_http_error_connection_policy": 3,
+      "test_http_expectation_policy": 3,
+      "test_http_get_query_policy": 5,
+      "test_http_json_float_overflow": 3,
+      "test_http_json_nesting_policy": 3,
+      "test_http_json_policy": 5,
+      "test_http_json_unicode_policy": 5,
+      "test_http_method_policy": 5,
+      "test_http_parser_error_policy": 6,
+      "test_http_query_cardinality": 5,
+      "test_http_query_encoding_policy": 5,
+      "test_http_query_resource_bounds": 3,
+      "test_http_request_framing": 6,
+      "test_http_security_header_cardinality": 5,
+      "test_http_server_resource_bounds": 3,
+      "test_http_state_change_query_policy": 4,
+      "test_http_target_canonicalization": 4,
+      "test_session_revocation": 5,
+      "test_v3_health_contract": 7
+    },
+    "module_process_failures": 0,
+    "module_processes": 24,
+    "result": "PASS",
+    "source_commit_before_test_portability_commit": "e24a8f327947125789dbe4c22f4cf1ca45df1573",
+    "test_portability_commit": "af42dd843af2fb2f852dd5f3262052f24aea1d88",
+    "tests_passed": 111,
+    "tests_run": 111
+  },
+  "evidence_only_record": true,
+  "exact_target_runtime": {
+    "compatibility_closure_applied": true,
+    "embedded_openssl": "OpenSSL 4.0.2 25 Aug 2026",
+    "glibc": "2.39",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.12.13",
+    "system": "Linux"
+  },
+  "github_artifacts_retrieved_and_reverified": {
+    "glibc239_compatibility_closure": {
+      "artifact_id": 10291620619,
+      "repo": "evansmusitu/aurora.com",
+      "sha256": "34523a7149e9ad352306d867d0cba79bbbdc0f5224e08736973dba248cbf078d"
+    },
+    "public_dependency_qualification": {
+      "artifact_id": 10279850017,
+      "artifact_sha256": "7c7ef782d0a40b166bd966145bedb04a9e34aa4ad338a19d341ead3b3e07259f",
+      "repo": "evansmusitu/aurora.com",
+      "run_id": 34638537263,
+      "wheel_sha256": {
+        "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+        "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a",
+        "pycparser-3.0-py3-none-any.whl": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "pypdf-6.18.0-py3-none-any.whl": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+        "pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8"
+      }
+    },
+    "runtime": {
+      "artifact_id": 10291615207,
+      "internal_tgz_sha256": "5d3695da0862fb67f10bf03829f621f158c9f7c25b7f1a6015a83cc057bcdb50",
+      "repo": "evansmusitu/aurora.com",
+      "sha256": "eee641137c70a4b1a1fef35338a997299d7350b50e0092480e411c0da8de87dc"
+    }
+  },
+  "historical_product_authority": {
+    "clean_replay_target_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "earned_state": {
+      "public_dependency_stack_qualified": true,
+      "qualified_dependency_bytes_complete": true,
+      "target_cpython312_fully_qualified": true
+    },
+    "focused_regression": "179/179 PASS",
+    "git_blob_sha1": "278b9163bef12b82ddbf82b9b5e80e295b69413b",
+    "immutable_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "path": "evidence/continuation/MUSITU_FOUNDRY_FORGE_V9_POST_BUILD_CLEAN_REPLAY_QUALIFICATION_20260912.json",
+    "real_ocr": "PASS",
+    "status": "PASS",
+    "v9_overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195"
+  },
+  "host_runtime_replay": {
+    "execution_note": "full suite completed in three 8-module batches after the first 24-module command hit the command execution window after 37/37 passing tests; no test failure occurred",
+    "fresh_python_process_per_module": true,
+    "module_counts": {
+      "test_fault_http_json_duplicate_keys": 6,
+      "test_fault_http_json_nesting_policy": 3,
+      "test_fault_http_json_transport_policy": 7,
+      "test_fault_http_parser_error_policy": 4,
+      "test_http_authority_form": 6,
+      "test_http_error_connection_policy": 3,
+      "test_http_expectation_policy": 3,
+      "test_http_get_query_policy": 5,
+      "test_http_json_float_overflow": 3,
+      "test_http_json_nesting_policy": 3,
+      "test_http_json_policy": 5,
+      "test_http_json_unicode_policy": 5,
+      "test_http_method_policy": 5,
+      "test_http_parser_error_policy": 6,
+      "test_http_query_cardinality": 5,
+      "test_http_query_encoding_policy": 5,
+      "test_http_query_resource_bounds": 3,
+      "test_http_request_framing": 6,
+      "test_http_security_header_cardinality": 5,
+      "test_http_server_resource_bounds": 3,
+      "test_http_state_change_query_policy": 4,
+      "test_http_target_canonicalization": 4,
+      "test_session_revocation": 5,
+      "test_v3_health_contract": 7
+    },
+    "module_process_failures": 0,
+    "module_processes": 24,
+    "python": "3.13.5",
+    "result": "PASS",
+    "tests_passed": 111,
+    "tests_run": 111
+  },
+  "prior_frontier": {
+    "evidence_git_blob_sha1": "c04314dc166cfaaf218a812e6c4ec49303129a92",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V42_20260913.json",
+    "record_commit": "e24a8f327947125789dbe4c22f4cf1ca45df1573",
+    "version": "V42"
+  },
+  "protected_state": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "pr4_draft": true,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "pr4_merged": false,
+    "pr4_state": "open",
+    "protected_refs_modified": false,
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b"
+  },
+  "reconciled_earned_state": {
+    "current_backend_cpython312_regression_qualified": true,
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "target_cpython312_fully_qualified": true
+  },
+  "recorded_at": "2026-09-13T06:15:12.900816+00:00",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "schema": "musitu.foundry_forge.universal_client_v43_target_runtime_reconciliation_frontier.v1",
+  "test_portability_source_bindings": {
+    "changed_paths": [
+      {
+        "after_git_blob_sha1": "ed30be3a4ca24a084d2ca92021343dd40346abe5",
+        "after_sha256": "15131e5218251f29c4775d29b1c4d6869f946bc1eabf95507c75f24d4868ba7b",
+        "before_git_blob_sha1": "30c2cdf1d525b95c017b70e4629bfc06f066d0b3",
+        "path": "apps/musitu_forge_custody_server/test_fault_http_parser_error_policy.py"
+      },
+      {
+        "after_git_blob_sha1": "9ef4e0a237598f6c6638c90e8c2d62c17f4466d7",
+        "after_sha256": "dfd79f427ea48fc30c117566c759b6c01eb1e6395da746435c63cc61d62690b9",
+        "before_git_blob_sha1": "9fd15c694626d3acffe23fcb02082e62733cd03c",
+        "path": "apps/musitu_forge_custody_server/test_http_parser_error_policy.py"
+      }
+    ],
+    "commit": "af42dd843af2fb2f852dd5f3262052f24aea1d88",
+    "parent": "e24a8f327947125789dbe4c22f4cf1ca45df1573",
+    "tree": "9a8ce88d6fd650828da9d0efaf7406d7d2ba57b7"
+  },
+  "truth_boundary": {
+    "backend_deployed": false,
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "device_build_matrix_qualified": false,
+    "forge_service_domain_provisioned": false,
+    "private_client_compile_qualified": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "production_signing_authority_connected": false,
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "qualified_video_derivation_runtime_available": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": true
+  }
+}

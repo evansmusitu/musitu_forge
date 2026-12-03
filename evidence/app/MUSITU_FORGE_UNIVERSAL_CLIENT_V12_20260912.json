@@ -1,0 +1,175 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v12_full_clip_privacy_playback_frontier.v1",
+  "recorded_at": "2026-09-12T15:59:40Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "7ec99dfcb4ea3b85677111e338cb0b27261b9ea1",
+  "source_tree_before_evidence_record": "e4f6c37602b743009ddc4ee9eb47eb4e6b8612ba",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 148,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de"
+  },
+  "canonical_product_domain": {
+    "domain": "mftintelligence.com",
+    "https_origin": "https://mftintelligence.com",
+    "runtime_binding": "FORGE_API_BASE_URL",
+    "authority_record": "evidence/app/MUSITU_FORGE_PRODUCT_DOMAIN_20260912.json",
+    "domain_selected": true,
+    "domain_deployment_verified": false
+  },
+  "public_playback_dependency_qualification": {
+    "repository": "evansmusitu/aurora.com",
+    "branch": "foundry-forge-video-review-toolchain-20260912",
+    "commit": "4f63dfe54c625d0f54fc64cad65dcbca7e2529fd",
+    "workflow_run_id": 34702871510,
+    "result": "SUCCESS",
+    "flutter": "3.47.2",
+    "packages": {
+      "media_kit": "1.2.6",
+      "media_kit_video": "2.0.1",
+      "media_kit_libs_video": "1.0.7"
+    },
+    "exact_api_surface_compiled": [
+      "Media.memory(Uint8List)",
+      "Player.stream.position",
+      "Player.stream.duration",
+      "Player.stream.playing",
+      "Player.stream.completed",
+      "VideoController",
+      "Video",
+      "NoVideoControls",
+      "Player.open/play/pause/seek/dispose"
+    ],
+    "platform_results": {
+      "android": "PASS",
+      "ios_simulator": "PASS",
+      "web": "PASS",
+      "windows": "PASS",
+      "macos": "PASS",
+      "linux": "PASS"
+    },
+    "linux_native_requirements_proven": [
+      "libmpv-dev",
+      "mpv"
+    ],
+    "claim_boundary": "PUBLIC_SOURCE_FREE_PACKAGE_AND_TOOLCHAIN_COMPATIBILITY_ONLY"
+  },
+  "private_client_playback_admission": {
+    "pubspec_commit": "eccc67920d4706dc5a7c8f6c40676e24c4d37f53",
+    "pubspec_blob_sha1": "59b4da06a25e6d8ef2e6aa12ba5ab352ecbf0082",
+    "main_initialization_commit": "4862fb6cd11596df18dd492df3c3781e715db7a3",
+    "main_blob_sha1": "21cd8221f78320d06728a239a732facaa0e977f1",
+    "private_linux_ci_alignment_commit": "eba089fc872ad03b33a7cbad0ec78991f2f35d80",
+    "private_linux_ci_blob_sha1": "65d6e6a987648362703f4ac4de6ed52cad393f08",
+    "media_privacy_review_commit": "da6287a94964da9d7f85eb249cbdb5fead81b676",
+    "media_privacy_review_blob_sha1": "af4065e6b017e6a9b079ab3d3058fb788006fb45",
+    "full_clip_tracker_blob_sha1": "3fbc679caa2ddb9b06b311d4f9038112b4315ab3"
+  },
+  "full_clip_privacy_review": {
+    "implemented": true,
+    "source_bytes_played_directly_from_memory": true,
+    "additional_plaintext_review_file_created": false,
+    "native_video_seek_controls_exposed": false,
+    "review_controls": [
+      "play",
+      "pause",
+      "restart"
+    ],
+    "must_start_near_beginning": true,
+    "coverage_advances_only_during_active_playback": true,
+    "forward_gap_invalidates_pass": true,
+    "paused_seek_earns_coverage": false,
+    "backward_replay_cannot_create_future_coverage": true,
+    "explicit_player_completion_required_for_final_sampling_gap": true,
+    "sensitive_content_confirmation_enabled_only_after_complete_playback": true,
+    "playback_error_fail_closed": true,
+    "missing_duration_fail_closed": true,
+    "approval_requires_tracker_complete_and_sensitive_content_confirmation": true,
+    "automated_video_redaction_claimed": false,
+    "privacy_manifest_binds_tracker_evidence": true,
+    "review_policy": "CONTIGUOUS_FROM_START_ACTIVE_PLAYBACK_EXPLICIT_COMPLETION_V3"
+  },
+  "tracker_tests": {
+    "authored": true,
+    "latest_test_commit": "6d87ed41fb7ad595fc2b66e71ca55a87a308314d",
+    "executed_on_private_client": false,
+    "reason_not_executed": "private GitHub Actions jobs continue to fail before runner steps"
+  },
+  "custody_api_integrity_recovery": {
+    "temporary_ranged-edit_commit": "3819e93f9f183e471f8d67a74b3d4e2b6395072f",
+    "restoration_commit": "a74ab53fcdbcdcb30b6ab50abce119f32c1b7409",
+    "restored_exact_blob_sha1": "70b20a6aa28660c38fc50ff3c26880601618e7ec",
+    "restoration_verified_on_branch": true,
+    "lasting_domain_default_change_in_custody_api": false,
+    "note": "The security-critical custody API was restored to its exact pre-edit blob before further product work. The canonical domain is recorded separately and remains supplied through FORGE_API_BASE_URL."
+  },
+  "private_client_ci": {
+    "latest_relevant_run_id": 34703759740,
+    "head_sha": "da6287a94964da9d7f85eb249cbdb5fead81b676",
+    "conclusion": "failure",
+    "jobs": [
+      "web-android-analysis",
+      "linux-desktop",
+      "apple",
+      "windows-desktop"
+    ],
+    "all_jobs_have_zero_executable_steps": true,
+    "failure_classification": "pre-runner-assignment infrastructure failure",
+    "playback_client_compiled_privately": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "qualification_effect": "NONE"
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "public_source_free_playback_api_surface_qualified": true,
+    "canonical_product_domain_selected": true,
+    "domain_deployment_verified": false,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "client_field_episode_workflow_implemented": true,
+    "client_full_clip_privacy_playback_implemented": true,
+    "client_full_clip_tracker_tests_authored": true,
+    "client_full_clip_tracker_tests_executed": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "V12 admits only a source-free publicly qualified playback package/API surface into the proprietary client; it does not claim the private MUSITU client compiled because its private Actions jobs still fail before runner steps.",
+    "mftintelligence.com is the selected canonical product domain, but external browsing did not independently verify a live deployment, so deployment status remains false.",
+    "Video approval now requires observed full in-memory playback under a fail-closed anti-skip policy plus an explicit post-review sensitive-content confirmation; no automatic video-redaction claim is made.",
+    "No production signing keys, partner or technician enrollment, expert credentials, external evaluation receipt, production authorization, commercial sealing, D12 identity or superiority certification were created or inferred."
+  ]
+}

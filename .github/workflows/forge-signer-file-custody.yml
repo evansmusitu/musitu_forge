@@ -1,0 +1,26 @@
+name: FORGE signer file custody regression
+on:
+  push:
+    branches: [integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'qualification/backend/test_signer_file_custody.py'
+      - 'qualification/backend/test_upload_commit_recovery.py'
+      - 'apps/musitu_forge_custody_server/upload_custody.py'
+      - 'apps/musitu_forge_custody_server/derived_upload_custody.py'
+      - 'apps/musitu_forge_custody_server/authority_bridge.py'
+      - '.github/workflows/forge-signer-file-custody.yml'
+permissions:
+  contents: read
+jobs:
+  signer-file-custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Focused real cryptography and filesystem regression
+        run: |
+          python3 -c 'import cryptography; print(cryptography.__version__)'
+          python3 qualification/backend/test_signer_file_custody.py -v
+          python3 qualification/backend/test_upload_commit_recovery.py -v

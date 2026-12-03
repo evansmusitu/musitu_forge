@@ -1,0 +1,73 @@
+{
+  "schema": "musitu.foundry_forge.exact_current_replay_runner_blocker.v1",
+  "recorded_at_utc": "2026-09-14T09:37:19Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "authoritative_working_branch": "app/universal-forge-client-20260912",
+  "authoritative_head_before_record": "f0e805ae298b4720f9263dc15d10f4864b385669",
+  "authoritative_head_tree_before_record": "a3e9e0bece42cf0430549256b267611e0dacb8a1",
+  "custody_server_tree_at_authoritative_head": "b819997b3e921f80b754e35d37bcfc6d039960f1",
+  "existing_verified_frontier": {
+    "name": "V43",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V43_20260913.json",
+    "evidence_blob_sha1": "dcf7ab8070645ea53ba44fea228d68dceeb6b1d9",
+    "tested_source_commit": "af42dd843af2fb2f852dd5f3262052f24aea1d88",
+    "relationship_to_authoritative_head": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "only_changed_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V43_20260913.json",
+      "custody_server_source_changed": false
+    },
+    "recorded_backend_replay": {
+      "modules": 24,
+      "tests": 111,
+      "host_runtime": "CPython 3.13.5",
+      "host_result": "111/111 PASS",
+      "target_runtime": "CPython 3.12.13 / Linux x86_64 / glibc 2.39",
+      "target_result": "111/111 PASS"
+    }
+  },
+  "fresh_replay_attempt": {
+    "purpose": "Re-run the exact V43 24-module/111-test backend set without altering authoritative product source bytes.",
+    "forensic_branch": "forensic/backend-replay-f0e805-20260914",
+    "forensic_commit": "b08f70d54e26f39d10ed327bab489220a56d4402",
+    "forensic_parent": "f0e805ae298b4720f9263dc15d10f4864b385669",
+    "forensic_diff": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "only_changed_path": ".github/workflows/forensic-backend-replay.yml",
+      "custody_server_source_changed": false
+    },
+    "github_actions_run_id": 34828922172,
+    "github_actions_job_id": 103927380920,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "job_steps_present": false,
+    "job_logs_available": false,
+    "job_log_fetch_result": "404 BlobNotFound",
+    "tests_executed": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "classification": "environment_pre_runner_failure",
+    "regression_result": "NOT_EXECUTED",
+    "full_current_pass_claim_earned_by_this_attempt": false,
+    "frontier_promotion_earned_by_this_attempt": false
+  },
+  "truth_boundary": {
+    "fresh_exact_current_replay_completed_on_2026_09_14": false,
+    "existing_v43_source_bound_replay_remains_applicable_to_current_custody_server_bytes": true,
+    "backend_deployed": false,
+    "forge_service_domain_provisioned": false,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "continuation_rule": "Do not treat this environment failure as a backend test failure or pass. Preserve V43 as the last source-bound verified pass frontier until a fresh replay actually executes. Do not weaken controls to obtain a runner."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "musitu.foundry_forge.recovery_authority.v1",
+  "observed_at": "2026-09-11",
+  "working_branch": "recovery/d12-forensic-bootstrap-20260911",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "drive_continuity": {
+    "artifact": "MFT_MASTER_SYSTEM_CONTINUITY_2026-09-01.zip",
+    "drive_file_id": "1ANinZpsgvS6uhSms57_7OCHLi7YejzFR",
+    "sidecar_drive_file_id": "12NGPF9w-rGhcaeGiJ7hd6__sBWgp3k3s",
+    "sha256": "899c8609ef1eed3fde2bbdf5d6a9641ff3e565591c541e31a0c3117bb4ed2fd1",
+    "sha256_sidecar_match": true,
+    "zip_entries": 414
+  },
+  "gospel_continuity_pointer": {
+    "drive_document_id": "1qIwnnnOfX-tisjmGt_FsijpkQRi7KPkYDjcEH1fZEjo",
+    "artifact": "MFT_GOSPEL_CONTINUITY_CAPSULE_2026-08-31.zip",
+    "expected_sha256": "05a82fb5a2da52b87336195c1665d9717ac77acb7bc68fed56282b7244152c81",
+    "expected_size_bytes": 362280470,
+    "bytes_currently_recovered": false
+  },
+  "canonical_ancestry": {
+    "d8_sha256": "519cc7aee084c0afdcfd8515fdbe39730c9a7c58d78a8948c29222bf25377f90",
+    "s1_pre_laptop_sha256": "152d3634e316ef98f67e19056f209607bbb37e7aaeb7228cc9a14f5793377f7e",
+    "s2_r12_parent_sha256": "118fcb03aedef837e9b0da6cdd552dc4162ae1ee55ae48bc8cd05d2cde53b356",
+    "s2_r13_sealed_sha256": "88f408b73a361fa86c006459a23666a1df8a64a6bb52348ab63b29a816262e26"
+  },
+  "s2_r13": {
+    "state": "SEALED",
+    "tests_phase2": {"passed": 278, "run": 278},
+    "inherited_regression": {"passed": 171, "run": 171},
+    "manifest_payload_files": 144,
+    "manifest_payload_sha256": "bcf35d23e33e2f279b6b856ae995d9d02d042115cfb9e8ed7eecb650d6bd1655",
+    "research_ledger_root_r1_r13": "36bf6dce7c954f1ba2194869a8b04b31c23a49582302d1d533be07dce7c09eaf",
+    "preaudit_semantic_hash": "d83e57941bd0749624f0c5a7c564197f0f391e8a288995c1e2fb9133c655b290",
+    "final_semantic_identity": "af2933268ab01a63fbb5e62e4cc86a65a6417c22d40ee2a7eceb68a6acc7a21c",
+    "promotion_boundary": "INTERNAL_RESEARCH_VALIDATED",
+    "production_or_supremacy_certified": false
+  },
+  "s2_r14": {
+    "state": "IMPLEMENTATION_STARTED_NOT_VALIDATED",
+    "tests_run": false,
+    "sealed": false,
+    "known_blocker": "syntax error in first sequential_research_policy.py draft in fitted-Q backup expression",
+    "required_next_operation": "recover exact sealed R13 bytes, fix the R14 fitted-Q expression on a descendant working tree, run the sequential portfolio campaign and all inherited gates, and seal only if all gates pass"
+  },
+  "d12_name_resolution": {
+    "explicit_d12_artifact_found_in_library": false,
+    "explicit_d12_artifact_found_in_drive_search": false,
+    "rule": "Do not equate the user's D12 label with S2 R12 or invent a D12 release. Preserve the label as unresolved until exact bytes/evidence are recovered."
+  },
+  "kaggle": {
+    "credential_file_available_in_drive": true,
+    "private_api_retrieval_attempted": true,
+    "private_api_retrieval_completed": false,
+    "blocker": "execution container cannot resolve www.kaggle.com; no Kaggle connector is exposed in this chat"
+  },
+  "truth_boundary": "Exact sealed R13 identity and R14 pre-seal continuation state are corroborated by verified continuity evidence. R13 bytes themselves and the 362,280,470-byte Gospel continuity capsule are not yet recovered in this runtime. No D12 release is asserted."
+}

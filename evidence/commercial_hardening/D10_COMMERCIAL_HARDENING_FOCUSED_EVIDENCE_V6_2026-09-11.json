@@ -1,0 +1,92 @@
+{
+  "schema": "musitu.foundry_forge.d10_commercial_hardening_focused_evidence.v6.github_pointer",
+  "date": "2026-09-11",
+  "baseline": {
+    "release": "MFT_UNIFIED_SOVEREIGN_FOUNDRY_FORGE_CONTINUAL_CALIBRATION_D10_2026-08-29.zip",
+    "sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "historical_release_immutable": true
+  },
+  "v6": {
+    "patch": "MFT_D10_COMMERCIAL_HARDENING_V6.patch",
+    "patch_sha256": "77d2339f817d39be11d5f52dcf6070cd6a05387827cd3557438c17397f774321",
+    "overlay": "MFT_D10_COMMERCIAL_HARDENING_V6_OVERLAY_2026-09-11.zip",
+    "overlay_sha256": "f6c9879c936f33134486fc0845a8d88ea554aa3e1ffa55f387db25bdd8e5227c",
+    "overlay_manifest_sha256": "5b2429981d5cd817a70858d63e586e62edc50c4d56ed47554ae8d2c1ea8b92d7",
+    "payload_files": 36,
+    "deleted_paths": 4,
+    "deterministic_twin_overlay_builds_byte_identical": true,
+    "zip_crc_valid": true
+  },
+  "qualification": {
+    "source_focused_tests_passed": 153,
+    "source_focused_tests_total": 153,
+    "source_log_sha256": "b35e6275e503369440b934233e732a850eeed5e9e7c78676ab5a8638ad327c22",
+    "clean_overlay_replay_tests_passed": 153,
+    "clean_overlay_replay_tests_total": 153,
+    "clean_overlay_replay_log_sha256": "0078ec6f1e53d8107d88cbcc36eb3682c10ca253a197df03eb7a33fdcc3e2e1c",
+    "overlay_manifest_verified_before_replay_execution": true,
+    "post_apply_payload_hash_verification": true,
+    "target_cpython312_fully_qualified": false
+  },
+  "new_v6_surfaces": {
+    "diagram_primitive_observation_hash_bound": true,
+    "human_reviewed_diagram_relation_ledger": true,
+    "automatic_electrical_diagram_semantics": false,
+    "field_pilot_partner_technician_custody": true,
+    "field_pilot_protocol_bound_capture_assignments": true,
+    "field_pilot_tamper_evident_fault_episode_storage": true,
+    "field_pilot_readiness_can_use_verified_custody": true,
+    "real_partner_enrollment_evidence_present": false,
+    "real_verified_field_fault_episodes_present": false
+  },
+  "development_probe_evidence": {
+    "diagram_probe_sha256": "12e63629cd51aa33e7b9bb7fa3acb39764055509b23300308d6e08cd24e1afdd",
+    "diagram_observation_sha256": "d782f0bc1a26e91dfa5408946e23907ce1d51714e397ad6d85072f0f08355438",
+    "diagram_observed_line_primitives": 75,
+    "diagram_runtime_qualified": false,
+    "ocr_probe_sha256": "c5ffeb636dbb52dce4497354d7d593d7728e6812f153782b075e425084c67946",
+    "ocr_runtime_qualified": false
+  },
+  "dependency_targets": {
+    "cryptography_50_0_1": {
+      "wheel_sha256": "9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239",
+      "bytes_acquired": false,
+      "runtime_qualified": false
+    },
+    "pypdf_6_18_0": {
+      "wheel_sha256": "05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b",
+      "source_commit": "18e4c226a4c2dd7f187854015f52e87350f84161",
+      "annotated_tag_object": "d5b0192f3eace4e3d37da6ca3e5556101c26b2d8",
+      "github_tag_signature_verified": true,
+      "bytes_acquired": false,
+      "runtime_qualified": false
+    },
+    "pypdfium2_5_13_0": {
+      "wheel_sha256": "81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8",
+      "bytes_acquired": false,
+      "runtime_qualified": false
+    },
+    "tesseract_5_5_3": {
+      "source_commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+      "annotated_tag_object": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+      "github_tag_signature_verified": true,
+      "binary_bytes_acquired": false,
+      "runtime_qualified": false
+    }
+  },
+  "artifact_locations": {
+    "library": "/MUSITU_FOUNDRY_FORGE/commercial_hardening/",
+    "google_drive": "/Google Drive/MUSITU_FOUNDRY_FORGE/commercial_hardening/"
+  },
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "qualified_dependency_bytes_complete": false,
+    "external_publisher_signature_completed": false,
+    "real_manufacturer_manual_corpus_present": false,
+    "real_field_evidence_complete": false,
+    "automatic_diagram_semantics_certified": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false
+  }
+}

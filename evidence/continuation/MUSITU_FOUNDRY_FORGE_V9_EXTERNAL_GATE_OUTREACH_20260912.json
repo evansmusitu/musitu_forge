@@ -1,0 +1,93 @@
+{
+  "schema": "musitu.foundry_forge.v9.external_gate_outreach.v1",
+  "observed_at": "2026-09-12",
+  "working_branch": "integration/d10-r14-research-intelligence-20260911",
+  "purpose": "Preserve exact external-gate outreach status without treating outreach, meetings, drafts, or invitations as earned field evidence.",
+  "field_partner_outreach": [
+    {
+      "organization": "Global Solar",
+      "gmail_thread_id": "1a008002ca1ea8ab",
+      "latest_followup_message_id": "1a0940ec3f762172",
+      "state": "FOLLOW_UP_SENT_AWAITING_EXPLICIT_PARTICIPATION_SIGNED_RIGHTS_TECHNICIAN_NOMINATION",
+      "prior_external_interest": true,
+      "enrolled": false
+    },
+    {
+      "organization": "Star-Delta Electrix",
+      "gmail_thread_id": "1a00800692b6d2ae",
+      "latest_followup_message_id": "1a09419dc7a8b76f",
+      "state": "FOLLOW_UP_SENT_AWAITING_RESPONSE",
+      "enrolled": false
+    },
+    {
+      "organization": "Powervision",
+      "gmail_thread_id": "1a00800bdbade73a",
+      "latest_followup_message_id": "1a09419f6633c386",
+      "state": "FOLLOW_UP_SENT_AWAITING_RESPONSE",
+      "enrolled": false
+    },
+    {
+      "organization": "Nick Solar",
+      "gmail_thread_id": "1a008004dcf74564",
+      "latest_followup_message_id": "1a0941a12dbc9a12",
+      "state": "FOLLOW_UP_SENT_AWAITING_RESPONSE",
+      "enrolled": false
+    }
+  ],
+  "independent_reviewer_outreach": [
+    {
+      "organization": "GREEN Solar Academy Zimbabwe",
+      "gmail_message_id": "1a0941a4655a3b8c",
+      "contact_basis": "official Zimbabwe contact published by GREEN Solar Academy",
+      "state": "INVITATION_SENT_AWAITING_REVIEWER_NOMINATION_AND_CREDENTIAL_EVIDENCE",
+      "credential_admitted": false
+    },
+    {
+      "organization": "University of Zimbabwe - Electrical and Electronic Engineering",
+      "gmail_message_id": "1a0941a6d75e9a92",
+      "contact_basis": "official University of Zimbabwe staff profile for Eng. P. Siabwanda; MSc Renewable Energy Engineering; Solar PV research interest",
+      "state": "INVITATION_SENT_AWAITING_RESPONSE_AND_CREDENTIAL_EVIDENCE",
+      "credential_admitted": false
+    },
+    {
+      "organization": "Harare Institute of Technology - EMRECC",
+      "gmail_message_id": "1a0941a9c8932f54",
+      "contact_basis": "official HIT EMRECC contact page secondary direct contact",
+      "state": "INVITATION_SENT_AWAITING_RESPONSE_AND_CREDENTIAL_EVIDENCE",
+      "credential_admitted": false
+    }
+  ],
+  "manufacturer_rights_outreach": [
+    {
+      "manufacturer": "Victron Energy",
+      "gmail_message_id": "1a0941c564bb211e",
+      "contact_basis": "official Victron regional contact page for Angola, Botswana, Mozambique, Namibia, Zimbabwe, Mauritius and Seychelles",
+      "requested_scope": "internal exact-byte retention, hashing/versioning, OCR/text/diagram extraction, indexing/annotation, bounded cited retrieval, internal evaluation/calibration/product development, and commercial operation; no raw-manual redistribution or endorsement claim",
+      "state": "PERMISSION_REQUEST_SENT_AWAITING_WRITTEN_RIGHTS_BASIS",
+      "rights_admitted": false
+    }
+  ],
+  "production_signing": {
+    "canonical_request_prepared": true,
+    "request_sha256": "f6e4cb921cd25284d8a314fe5f4114008a1625cb746cc2277b9c451f80fb5d75",
+    "payload_sha256": "7dc20150a23d0daa1b02a625694a5630ac904b5e7ca5d7fbb74fb4cf2a9e8b83",
+    "connected_external_kms_hsm_signer_available": false,
+    "substitute_private_key_generated": false,
+    "publisher_signature_present": false
+  },
+  "truth_boundary": {
+    "outreach_is_enrollment": false,
+    "invitation_is_credential": false,
+    "rights_request_is_rights_grant": false,
+    "scheduled_meeting_is_attendance": false,
+    "draft_agreement_is_permission": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}

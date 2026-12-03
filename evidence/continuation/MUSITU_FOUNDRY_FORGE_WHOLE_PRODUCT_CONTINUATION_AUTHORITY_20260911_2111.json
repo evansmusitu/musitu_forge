@@ -1,0 +1,100 @@
+{
+  "schema": "musitu.foundry_forge.whole_product_continuation_authority.v1",
+  "created_at": "2026-09-11T21:11:00+02:00",
+  "project": "MUSITU FOUNDRY + FORGE",
+  "continuation_not_restart": true,
+  "authoritative_whole_product_transport": {
+    "archive_name": "MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip",
+    "archive_bytes": 169182871,
+    "archive_sha256": "24e428a5b170bad96d1daee24d8a0b8ffc9f7ca62d64aed94581f8270eeb6301",
+    "library_path": "/MUSITU_FOUNDRY_FORGE_HANDOFFS/MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip",
+    "drive_folder": "/Google Drive/MUSITU_FOUNDRY_FORGE_HANDOFFS/CURRENT_20260911_2111_AUTHORITATIVE",
+    "single_file_drive_upload": "FAILED_TWICE_DUE_TO_DRIVE_TRANSPORT_LIMIT",
+    "transport_mode": "six_exact_parts_plus_manifest_checksum_and_reassembler",
+    "parts": [
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part00","bytes":33554432,"sha256":"5aa349e032bf7c5dfa2daa95e04707f758181e20df2a6d581d7e86c097535121","drive_file_id":"1_FdOEBmgMb4J2blGD2JqfIKSx4yL6SBo"},
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part01","bytes":33554432,"sha256":"ab0ec6358ec1a4c604d1c0d4fc60b46f73de0a088504151db391a79c601f80e7","drive_file_id":"1TzvWewufu9pWTmxN7JXyRS4HymH69hvP"},
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part02","bytes":33554432,"sha256":"23d0b4720e76940f2283c2466108422847836cd6dccf0093ca133d0084e5aab3","drive_file_id":"1J0GytzJkoZaQd-tydmxguCcCkqqhs84y"},
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part03","bytes":33554432,"sha256":"4c462a70d521ceda0128b830694a726e896bff392dfd8e4194e2372089701c97","drive_file_id":"1oeNy36kJynn-OtjEP6FR68I4HUlT-v4T"},
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part04","bytes":33554432,"sha256":"0d4fc0e983d7a8b7325a1e200b7880c9365d57d518a9526a0aa1f1633f92940e","drive_file_id":"1eO-vMZr75EJ2PLIOy06lERQ2iApwtHX-"},
+      {"name":"MUSITU_FOUNDRY_FORGE_WHOLE_CONTINUATION_HANDOFF_20260911_AUTHORITATIVE.zip.part05","bytes":1410711,"sha256":"1ea2f747cf4ca51cdddb76bddb33585abfec9fdaab7fd119c223d06968bc3d3d","drive_file_id":"1AZrQykwucQ6nfSspWnOWMyFMN_zxPApX"}
+    ],
+    "manifest_drive_file_id": "1HXwRPL0OSfYSvilWvrCmZumVG6wT4Rjp",
+    "checksum_drive_file_id": "1eKSle_H8U0PnHugB-1WsdtpX5HVNTcKq",
+    "reassembler_drive_file_id": "1w-hsdEI5TJv3uH-kuTkODEQtR9i73VVK",
+    "verification_rule": "Verify every part against the transport manifest, concatenate in ascending filename order, verify the reconstructed archive SHA-256 against both this authority and the sibling checksum file, then extract. Stop on any mismatch."
+  },
+  "whole_product_snapshot": {
+    "product_authority": "V8 worktree inside the verified whole-product archive",
+    "historical_d10_baseline_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "v8_overlay_sha256": "9dcb794a0977e65353460527d5746228fbd59d1d932b74784a19225d85c6d251",
+    "v8_overlay_manifest_sha256": "8f6498ff5bf9d596fc9c0d52ea71573944bea1a1bfd9b71690c6a6f0bc6d0340",
+    "v8_patch_sha256": "f4494b346815b0c69154eebee4397011fe81f9c545759120af9109f344fa4ba5",
+    "v8_focused_regression": "179/179 PASS",
+    "clean_v8_overlay_replay": "179/179 PASS",
+    "internal_start_file": "00_START_HERE/NEW_CHAT_START_HERE.md",
+    "internal_verifier": "VERIFY_HANDOFF.py"
+  },
+  "github_authority": {
+    "repository": "evansmusitu/musitu-foundry-forge",
+    "sealed_main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_branch": "recovery/d12-forensic-bootstrap-20260911",
+    "recovery_head": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "working_branch": "integration/d10-r14-research-intelligence-20260911",
+    "minimum_working_head_before_this_authority_commit": "a4c38d2b28e9a30342002f5b7e6dfecabe194d61",
+    "pull_request": 4,
+    "pull_request_must_remain": "DRAFT_OPEN_UNMERGED",
+    "precedence": "After the archive is verified, re-read connected GitHub directly. A newer verified working-branch state overrides stale branch-state metadata embedded in the archive, but never rewrites the immutable historical D10/V8 evidence."
+  },
+  "latest_earned_state": {
+    "public_dependency_stack_qualified": true,
+    "public_qualification_repo": "evansmusitu/aurora.com",
+    "public_qualification_branch": "foundry-forge-qualification-20260911",
+    "public_qualification_commit": "53eb063edc504785d8bf1fb173c724ddd35623ab",
+    "public_qualification_run": 34638537263,
+    "public_qualification_job": 103392280096,
+    "public_qualification_result": "SUCCESS",
+    "public_qualification_target": "CPython 3.12.13 / Linux x86_64 / glibc 2.39",
+    "public_dependency_record": "evidence/PUBLIC_DEPENDENCY_QUALIFICATION_V1_2026-09-11.json",
+    "qualified_python_bytes": {
+      "cryptography_50_0_1": {"filename":"cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl","sha256":"51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a"},
+      "pypdf_6_18_0": {"filename":"pypdf-6.18.0-py3-none-any.whl","sha256":"05b762b77bcb9dcb4a7c91fcf5dded585b25bee7269ab3d3001d7c55fa1b324b"},
+      "pypdfium2_5_13_0": {"filename":"pypdfium2-5.13.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","sha256":"81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8"},
+      "cffi_2_1_1": {"filename":"cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl","sha256":"c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"},
+      "pycparser_3_0": {"filename":"pycparser-3.0-py3-none-any.whl","sha256":"b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"}
+    },
+    "qualified_tesseract": {
+      "version": "5.5.3",
+      "source_tag_object": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+      "source_commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+      "built_binary_sha256": "6ad0afbf020337487c0d103421e430f5e22ed8eefc0eb7420af002a850d1a1e8",
+      "tessdata_fast_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "ocr_smoke": "MUSITU 123 PASS"
+    },
+    "private_github_actions": "FAIL_BEFORE_RUNNER_ASSIGNMENT_ZERO_STEPS",
+    "local_execution_surfaces": "UNAVAILABLE_AT_HANDOFF_TIME"
+  },
+  "next_internal_execution_frontier": [
+    "Reconstruct and verify the whole-product archive from the six exact Drive parts.",
+    "Run python VERIFY_HANDOFF.py and require PASS before using the product worktree.",
+    "Read 00_START_HERE/NEW_CHAT_START_HERE.md first, then follow its prescribed read order.",
+    "Re-read connected GitHub working branch directly and verify it is at or beyond the handoff authority commit; sealed main and recovery must remain unchanged and PR #4 must remain draft/unmerged.",
+    "Create a V9 descendant without mutating V8 authority; vendor/admit the now-publicly-qualified dependency bytes into the product runtime, regenerate lock/SBOM/manifests/notices, preserve canonical executable modes, and run the complete V8/V9 product/OCR/manual regression under exact CPython 3.12.13 using only admitted product bytes.",
+    "Require deterministic cumulative V9 overlay twin-build and clean replay from the immutable historical D10 baseline before flipping target runtime/dependency completion flags.",
+    "Continue D12 recovery only from exact independent identity/provenance evidence; never map D10/D11/R12/R14 to D12 by assumption.",
+    "Do not fabricate or substitute production signing keys, rights-cleared manuals, partner/technician/expert evidence, real field episodes, locked holdout evidence, or external evaluation receipts."
+  ],
+  "truth_boundary": {
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": false,
+    "qualified_dependency_bytes_complete": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  }
+}

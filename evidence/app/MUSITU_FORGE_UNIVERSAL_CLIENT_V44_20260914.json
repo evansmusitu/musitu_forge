@@ -1,0 +1,207 @@
+{
+  "app_branch": "app/universal-forge-client-20260912",
+  "claim_boundary_notes": [
+    "V44 qualifies the exact current video_derivation_v2.py adapter with the exact pinned FFmpeg/ffprobe executables on the authoritative CPython 3.12.13 / Linux x86_64 / glibc 2.39 runtime.",
+    "The replay dynamic-link closure is sealed by ordered inventory digests: 207 non-glibc libraries plus four target-rootfs components resolve 211 paths with zero unresolved dependencies.",
+    "Fault derivation repeated deterministically in independent state roots; short-source, plan-tamper, source-hash-tamper, binary-pin and adapter-pin checks all failed closed as intended.",
+    "V44 does not claim a fresh backend 111-test replay on 2026-09-14; that attempt received no runner and executed zero tests. V43 remains applicable because only evidence files changed afterward.",
+    "No private client/device build, backend deployment, domain provisioning, production signing/authorization, commercial sealing, real field/expert/evaluation, D12 identity or superiority claim is upgraded."
+  ],
+  "custody_server_tree": "b819997b3e921f80b754e35d37bcfc6d039960f1",
+  "dynamic_link_closure": {
+    "LD_LIBRARY_PATH": "/opt/ffmpeg-libs",
+    "ffmpeg_and_ffprobe_resolve_same_paths": true,
+    "ffmpeg_resolved_path_inventory_sha256": "9cb93fb736ae9074b45f4ef3c85c67e1905b9034b169f0699829867fd165422c",
+    "ffprobe_resolved_path_inventory_sha256": "9cb93fb736ae9074b45f4ef3c85c67e1905b9034b169f0699829867fd165422c",
+    "manifest_file_sha256": "346cdead1e9ccdf2fa16d5776d1c152383847ad876ac479a0a955670dcb28906",
+    "manifest_sha256": "683920ab14d35838297969255ec23201974febef378a51eb13cfecef6ef1c620",
+    "non_glibc_dependency_count": 207,
+    "non_glibc_dependency_inventory_sha256": "c4ac0bf6c0b8010d80a5adf6ef9fec9b7b38d94d417d2f9c08f81faf5b0c66d3",
+    "resolved_loaded_path_count": 211,
+    "schema": "musitu.foundry_forge.video_runtime_dynamic_link_closure.v2",
+    "target_rootfs_component_inventory_sha256": "3c7dd7fee8e0124547d5a6e817f9d47516a07bc543cef70a49437c4e318979e4",
+    "target_rootfs_loaded_component_count": 4,
+    "target_rootfs_loaded_components": [
+      {
+        "path": "/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "8db37cf3f2169f59a0f07ef1fea308c35656668c64c8ff294e1860f4121eb161",
+        "size_bytes": 2125328
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "e9c4b28d340e415b8137480ec442662f981e1399386c5931dae0e886e3639e91",
+        "size_bytes": 952616
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libresolv.so.2",
+        "sha256": "4086b12d3b95ef6f02373b30b88444e7d79fb8693ed1cfeaa5162e6959878912",
+        "size_bytes": 64008
+      },
+      {
+        "path": "/lib64/ld-linux-x86-64.so.2",
+        "sha256": "cd4df4f3c7b83673d61189bf2eaebd33ca4f2853ab9772b8a25e025ef99b1e81",
+        "size_bytes": 236616
+      }
+    ],
+    "unresolved_dependencies": 0
+  },
+  "earned_state": {
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "qualified_video_derivation_runtime_available": true,
+    "target_cpython312_fully_qualified": true
+  },
+  "exact_target_runtime": {
+    "artifact_repository": "evansmusitu/aurora.com",
+    "glibc": "2.39",
+    "machine": "x86_64",
+    "python": "3.12.13",
+    "runtime_artifact_id": 10291615207,
+    "runtime_artifact_zip_sha256": "eee641137c70a4b1a1fef35338a997299d7350b50e0092480e411c0da8de87dc",
+    "runtime_internal_tgz_sha256": "5d3695da0862fb67f10bf03829f621f158c9f7c25b7f1a6015a83cc057bcdb50",
+    "system": "Linux"
+  },
+  "exact_target_runtime_video_derivation_replay": {
+    "bindings": {
+      "adapter_git_blob_sha1": "6f85e82ea447d3e9ebc4c77feaa55a6a6a684f1f",
+      "adapter_sha256": "2b72d255e314ec9091f13ecc5c7affdb7702ab5f1ec387179dfdfbbbfd017953",
+      "ffmpeg_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+      "ffprobe_sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46"
+    },
+    "deterministic_repeat_derivation": true,
+    "environment": {
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "machine": "x86_64",
+      "python": "3.12.13"
+    },
+    "fault_repeat": {
+      "derived_frame_count": 6,
+      "manifest_sha256": "bbc1fc200857487d505571bfd7cc6f71fdba1d4171d7fc13c677298e218449c2",
+      "result": "PASS",
+      "runtime": {
+        "adapter_source_sha256": "2b72d255e314ec9091f13ecc5c7affdb7702ab5f1ec387179dfdfbbbfd017953",
+        "ffmpeg_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+        "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe_sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46",
+        "ffprobe_version": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+        "schema": "musitu.forge.video_derivation_runtime.v2"
+      },
+      "source_duration_seconds": 12.0,
+      "temporal_span_seconds": 10.0
+    },
+    "intervention": {
+      "derived_frame_count": 2,
+      "manifest_sha256": "3f5c8521f422bc8649e0d46dce1df73b178faab06ff39ea3dfb3b39f06c84154",
+      "result": "PASS"
+    },
+    "negative_checks": {
+      "plan_tamper_rejected": {
+        "error": "video_sequence_plan_sha256_mismatch",
+        "result": "PASS"
+      },
+      "short_source_rejected": {
+        "error": "video_derivation_source_too_short",
+        "result": "PASS"
+      },
+      "source_sha_tamper_rejected": {
+        "error": "video_derivation_source_reassembly_mismatch",
+        "result": "PASS"
+      },
+      "wrong_adapter_pin_rejected": {
+        "error": "video_derivation_adapter_source_sha256_mismatch",
+        "result": "PASS"
+      },
+      "wrong_binary_pin_rejected": {
+        "error": "ffmpeg_sha256_mismatch",
+        "result": "PASS"
+      }
+    },
+    "result": "PASS",
+    "result_file_sha256": "8a3abf1927d65c89be010e4f4fbba30695b95fe1a648a2ad31fc17be9cbbf0a0",
+    "same_state_idempotent_replay": true
+  },
+  "fresh_backend_replay_20260914": {
+    "classification": "environment_pre_runner_failure",
+    "github_actions_job_id": 103927380920,
+    "github_actions_run_id": 34828922172,
+    "new_backend_pass_claim_earned": false,
+    "result": "NOT_EXECUTED",
+    "tests_executed": 0
+  },
+  "pinned_media_executables": {
+    "ffmpeg": {
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+      "target_rootfs_execution": "PASS",
+      "version": "7.1.5-0+deb13u1"
+    },
+    "ffprobe": {
+      "sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46",
+      "target_rootfs_execution": "PASS",
+      "version": "7.1.5-0+deb13u1"
+    }
+  },
+  "prior_frontier": {
+    "current_relation": {
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths_since_tested_source": [
+        "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V43_20260913.json",
+        "evidence/app/MUSITU_FORGE_EXACT_CURRENT_REPLAY_RUNNER_BLOCKER_20260914.json"
+      ],
+      "product_or_test_source_changed": false,
+      "status": "ahead"
+    },
+    "evidence_git_blob_sha1": "dcf7ab8070645ea53ba44fea228d68dceeb6b1d9",
+    "evidence_path": "evidence/app/MUSITU_FORGE_UNIVERSAL_CLIENT_V43_20260913.json",
+    "source_bound_backend_replay": {
+      "host_result": "111/111 PASS",
+      "host_runtime": "CPython 3.13.5",
+      "remains_applicable_to_current_backend_bytes": true,
+      "target_result": "111/111 PASS",
+      "target_runtime": "CPython 3.12.13 / Linux x86_64 / glibc 2.39"
+    },
+    "tested_source_commit": "af42dd843af2fb2f852dd5f3262052f24aea1d88",
+    "version": "V43"
+  },
+  "protected_state_before_record": {
+    "main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "pr4_draft": true,
+    "pr4_head": "767e4045710b42ad5514decf69137f22ba92524f",
+    "pr4_merged": false,
+    "pr4_state": "open",
+    "protected_refs_modified": false,
+    "recovery": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b"
+  },
+  "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+  "recorded_at": "2026-09-14T10:20:05.947169+00:00",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "schema": "musitu.foundry_forge.universal_client_v44_video_target_runtime_qualification_frontier.v1",
+  "source_commit_before_evidence_record": "e8f8d748c690c70863e7430203765ffb21b0a085",
+  "source_tree_before_evidence_record": "48e9d92708bdfdc67d64a91bd2298f90113ac62b",
+  "truth_boundary": {
+    "backend_deployed": false,
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "device_build_matrix_qualified": false,
+    "forge_service_domain_provisioned": false,
+    "private_client_compile_qualified": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "production_signing_authority_connected": false,
+    "qualified_video_derivation_runtime_available": true,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false
+  },
+  "video_derivation_source_binding": {
+    "git_blob_sha1": "6f85e82ea447d3e9ebc4c77feaa55a6a6a684f1f",
+    "path": "apps/musitu_forge_custody_server/video_derivation_v2.py",
+    "sha256": "2b72d255e314ec9091f13ecc5c7affdb7702ab5f1ec387179dfdfbbbfd017953",
+    "size_bytes": 26616,
+    "unchanged_from_v10": true
+  }
+}

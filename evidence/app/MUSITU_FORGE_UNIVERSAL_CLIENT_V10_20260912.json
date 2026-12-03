@@ -1,0 +1,206 @@
+{
+  "schema": "musitu.foundry_forge.universal_client_v10_video_derivation_dataset_fault_episode_frontier.v1",
+  "recorded_at": "2026-09-12T15:13:57Z",
+  "repository": "evansmusitu/musitu-foundry-forge",
+  "app_branch": "app/universal-forge-client-20260912",
+  "source_commit_before_evidence_record": "c1c76952927456fabcd42af6497cde79b2e6f003",
+  "source_tree_before_evidence_record": "cd46ee6fb38af009ff6094f9b03155dcc66be719",
+  "base_v9_authority_commit": "767e4045710b42ad5514decf69137f22ba92524f",
+  "branch_relation_to_v9_before_record": {
+    "status": "ahead",
+    "ahead_by": 128,
+    "behind_by": 0
+  },
+  "v9_authority": {
+    "historical_d10_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1",
+    "whole_tree_entry_count": 5277,
+    "protocol_digest": "c9fe2c0dcbc51ed7329aeea8b8d9985c0ccfc70123ac181c755285f1a0fbf3de",
+    "field_pilot_sha256": "128f6e0dc78ece85b8c001d726f14d48dc4c635afe4b4ede6575fb201fe6f695",
+    "field_dataset_sha256": "28d4e15f483080576b31474a10746fb025e94ddfa99fa77c1ed04283341c311d"
+  },
+  "exact_source_bindings": {
+    "video_derivation_v2": {
+      "path": "apps/musitu_forge_custody_server/video_derivation_v2.py",
+      "git_blob_sha1": "6f85e82ea447d3e9ebc4c77feaa55a6a6a684f1f",
+      "sha256": "2b72d255e314ec9091f13ecc5c7affdb7702ab5f1ec387179dfdfbbbfd017953"
+    },
+    "derived_upload_custody": {
+      "path": "apps/musitu_forge_custody_server/derived_upload_custody.py",
+      "git_blob_sha1": "00a36b90604c93d39ca67fdfa579393a266fd868",
+      "sha256": "e161307d56b5028113205e635a049834a5d033844ff1d5e261b6fb227a8e2617"
+    },
+    "derived_field_dataset_admission": {
+      "path": "apps/musitu_forge_custody_server/derived_field_dataset_admission.py",
+      "git_blob_sha1": "f570400ea59c8fa9426c247a4345299b6db1c020",
+      "sha256": "1efa7268395e55811f85742e6f443b0df3b0a28672bee401c9e5522c634ec394"
+    },
+    "fault_episode_submission": {
+      "path": "apps/musitu_forge_custody_server/fault_episode_submission.py",
+      "git_blob_sha1": "5988f880adefc077c6e3ed322b16739b8cc0590c",
+      "sha256": "ca68f18bd930b405b1490de0e6423895a06bcdb72424e18ec550987e0054246f"
+    },
+    "server_main_v2": {
+      "path": "apps/musitu_forge_custody_server/server_main_v2.py",
+      "git_blob_sha1": "8b98868abe828347f2b04a401ba3944841afe779",
+      "sha256": "256c6ea1b429aac37d88c67c3785c627c52b79e7111e99e7447373f8ded5a91d"
+    },
+    "server_main_v3": {
+      "path": "apps/musitu_forge_custody_server/server_main_v3.py",
+      "git_blob_sha1": "eafef682ad8ad406cda530a60f93ed320aa7f7d9",
+      "sha256": "5cfb58d7b8260ce42e31f1aa000635986f6db0dcc77bc15a0429ded04a831d92"
+    },
+    "fault_http_api": {
+      "path": "apps/musitu_forge_custody_server/fault_http_api.py",
+      "git_blob_sha1": "19fd8488fc72c3a6b9d2f7fe27bf4cb3c873525c",
+      "sha256": "2af5d8b0a52064a6d26f3d58dbdba95aae5d246b7f8b70f8f66dc239bbe05490"
+    },
+    "package_entrypoint": {
+      "path": "apps/musitu_forge_custody_server/__main__.py",
+      "git_blob_sha1": "12d32b3ad830db65c7d51648da29a8c604c0ae1a",
+      "sha256": "96b2785643640a724ca42ecbe2eedfd8b93ccbfd6273390cdf6e207d0712162e"
+    }
+  },
+  "local_execution_environment": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "glibc": "2.41",
+    "ffmpeg_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+    "ffprobe_sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46",
+    "qualification_scope": "application/backend local regression only; this is not the qualified CPython 3.12.13 / glibc 2.39 target-runtime claim"
+  },
+  "video_derivation_v2_regression": {
+    "result": "PASS",
+    "exact_committed_source_executed": true,
+    "adapter_self_sha256_pin_enforced": true,
+    "ffmpeg_sha256_pin_enforced": true,
+    "ffprobe_sha256_pin_enforced": true,
+    "deterministic_repeat_derivation_passed": true,
+    "fault_source_duration_seconds": 12,
+    "fault_derived_frame_count": 6,
+    "fault_v9_temporal_span_seconds": 10.0,
+    "fault_repeat_manifest_sha256": "bfea26062a2a3ea4ca7a326c3687dd08679741d78b1a29060f6256af2d81eb2f",
+    "short_fault_source_rejected": true,
+    "intervention_two_frame_derivation_passed": true,
+    "intervention_manifest_sha256": "0c3741a6c703d2582b3654bba8c6214833cd3f91459b84123ef6643be20ce00a",
+    "plan_tamper_rejected": true,
+    "source_sha_pin_tamper_rejected": true,
+    "persisted_relative_path_traversal_rejected": true,
+    "derived_frame_real_iso_timestamps_verified": true
+  },
+  "derived_upload_commit_regression": {
+    "result": "PASS",
+    "exact_committed_adapter_executed": true,
+    "unconfigured_runtime_preserves_http_425_semantics": true,
+    "configured_real_ffmpeg_derivation_reaches_server_sealed": true,
+    "signed_receipt_video_sequence_derivation_status": "DERIVED_AND_VALIDATED",
+    "signed_receipt_derived_frame_count": 6,
+    "signed_receipt_v9_temporal_span_seconds": 10.0,
+    "signed_receipt_derived_frames_manifest_sha256": "87cb03714b9c75a55817ed9c023cf33ca7a17481e2e3b2a6f4fce3633cbe0e5d",
+    "idempotent_receipt_replay_passed": true,
+    "bad_derivation_binding_rejected": true,
+    "still_image_sealing_semantics_unchanged": true
+  },
+  "derived_field_dataset_admission_regression": {
+    "result": "PASS",
+    "exact_committed_adapter_executed": true,
+    "raw_video_admitted": false,
+    "derived_video_frames_split": "external_probe",
+    "training_admitted": false,
+    "single_fault_sequence_derived_frame_count": 6,
+    "single_fault_sequence_v9_temporal_span_seconds": 10.0,
+    "v9_fault_video_requirement_observed": true,
+    "signed_receipt_tamper_rejected": true,
+    "full_synthetic_capture_asset_count": 20,
+    "full_synthetic_video_frame_asset_count": 14,
+    "full_synthetic_raw_video_asset_count": 0,
+    "full_synthetic_v9_capture_audit_ready": true,
+    "full_synthetic_v9_capture_missing_requirements": 0,
+    "full_synthetic_v9_capture_safety_problems": 0,
+    "full_synthetic_manifest_digest": "4c5a123387f0cff0c4d3b7e5b00fb5bec255bc7bbfc0fc47c48d220c084c8609"
+  },
+  "fault_episode_submission_regression": {
+    "result": "PASS",
+    "exact_committed_store_executed": true,
+    "v9_fault_episode_revision": 1,
+    "caller_supplied_verification_seconds_used": false,
+    "server_derived_verification_seconds": 30.0,
+    "revision_conflict_guard_passed": true,
+    "post_submit_ledger_verification_passed": true,
+    "expert_consensus_attached": false,
+    "real_external_evaluation_receipt_attached": false,
+    "fixtures_are_synthetic": true
+  },
+  "bootstrap_and_route_regression": {
+    "server_v2_no_derivation_configuration_preserves_legacy_behavior": true,
+    "server_v2_partial_derivation_configuration_rejected": true,
+    "server_v2_wrong_adapter_source_hash_rejected": true,
+    "server_v2_complete_configuration_installs_derived_upload_store": true,
+    "server_v2_complete_configuration_installs_derived_dataset_admission_store": true,
+    "server_v3_fault_submission_disabled_by_default": true,
+    "server_v3_fault_submission_without_dataset_rejected": true,
+    "server_v3_wrong_field_pilot_hash_rejected": true,
+    "server_v3_exact_field_pilot_hash_installs_fault_ledger": true,
+    "package_main_selects_server_v3": true
+  },
+  "private_client_ci": {
+    "latest_client_triggered_run_id": 34700049168,
+    "head_sha": "43b393275162eed5b3c5e780f96d81f852f1c88b",
+    "conclusion": "failure",
+    "jobs_created": [
+      "apple",
+      "web-android-analysis",
+      "linux-desktop",
+      "windows-desktop"
+    ],
+    "job_steps_observed": null,
+    "backend_only_commits_after_that_run_did_not_establish_private_flutter_compilation": true,
+    "qualification_effect": "NONE",
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false
+  },
+  "protected_repository_state_before_record": {
+    "main_sha": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "recovery_sha": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "pr_4_state": "open",
+    "pr_4_draft": true,
+    "pr_4_merged": false,
+    "protected_refs_modified": false
+  },
+  "truth_boundary": {
+    "public_dependency_stack_qualified": true,
+    "target_cpython312_fully_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "public_source_free_six_platform_toolchain_qualified": true,
+    "local_qualified_v9_core_transport_regression_qualified": true,
+    "strict_bootstrap_provenance_qualified_locally": true,
+    "backend_source_bootable_with_external_authority": true,
+    "authority_revocation_backend_controller_regression_passed_locally": true,
+    "live_v2_authority_gating_source_implemented": true,
+    "local_source_binary_pinned_video_derivation_regression_passed": true,
+    "local_derived_video_upload_sealing_regression_passed": true,
+    "local_derived_video_frame_dataset_admission_regression_passed": true,
+    "local_synthetic_full_v9_capture_audit_passed": true,
+    "local_synthetic_fault_episode_submission_regression_passed": true,
+    "private_client_compile_qualified": false,
+    "device_build_matrix_qualified": false,
+    "backend_deployed": false,
+    "qualified_video_derivation_runtime_available": false,
+    "production_signing_authority_connected": false,
+    "production_authorized": false,
+    "commercial_candidate_sealed": false,
+    "real_field_evidence_complete": false,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "d12_identity_resolved": false,
+    "superiority_certified": false,
+    "private_signing_material_included": false
+  },
+  "claim_boundary_notes": [
+    "All V10 field/video/fault execution evidence uses synthetic fixtures and does not constitute real field evidence.",
+    "The locally executed FFmpeg derivation runtime is exact-source and exact-binary pinned but is not promoted to qualified_video_derivation_runtime_available because the product target/deployment qualification boundary has not been independently closed.",
+    "Raw source video remains source custody only; V9 receives derived PNG video_frame assets, external_probe only.",
+    "A recorded synthetic V9 fault episode is mechanics evidence only and does not imply expert consensus, a real field evaluation receipt, production authorization, or superiority certification."
+  ]
+}

@@ -1,0 +1,64 @@
+name: FORGE backend exact-runtime regression
+
+# Clean-room replay on a GitHub-hosted runner: restore the draft-release handoff,
+# re-verify the 1828 -> 0456 -> 2051 lineage, rebuild V9, then run every backend
+# suite inside the attached CPython 3.12.13 / glibc 2.39 rootfs with no network.
+# No provider is contacted and no production authority is granted.
+
+on:
+  push:
+    branches: [integration/forge-continuation-20261130, integration/forge-store-product-qualification-20261201]
+    paths:
+      - 'apps/musitu_forge_custody_server/**'
+      - 'qualification/backend/**'
+      - '.github/workflows/forge-backend-exact-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write  # reading draft-release assets needs a push-capable token; this job writes nothing
+
+concurrency:
+  group: forge-backend-exact-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install bubblewrap
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+      - name: Restore and verify the handoff (bootstrap.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 handoff/bootstrap.py --out "$RUNNER_TEMP/forge-restored"
+      - name: Rebuild V9 and run all suites in the exact runtime
+        run: |
+          set -euo pipefail
+          set +e
+          sudo python3 qualification/backend/exact_runtime_ci.py \
+            --restored "$RUNNER_TEMP/forge-restored" \
+            --app "$GITHUB_WORKSPACE" \
+            --work "$RUNNER_TEMP/forge-work" \
+            --out "$RUNNER_TEMP/forge-evidence"
+          status=$?
+          set -e
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/forge-evidence"
+          echo "QUALIFICATION_EXIT=$status" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: forge-backend-exact-runtime-evidence
+          path: ${{ runner.temp }}/forge-evidence
+          retention-days: 90
+          if-no-files-found: error
+      - name: Gate
+        run: |
+          echo "qualification exit status: $QUALIFICATION_EXIT"
+          test "$QUALIFICATION_EXIT" = 0

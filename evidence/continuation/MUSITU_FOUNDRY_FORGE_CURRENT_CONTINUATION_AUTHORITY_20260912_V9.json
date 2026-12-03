@@ -1,0 +1,55 @@
+{
+  "continuation_not_restart": true,
+  "created_at": "2026-09-12T06:36:00+02:00",
+  "github": {
+    "pull_request": 4,
+    "pull_request_required_state": "DRAFT_OPEN_UNMERGED",
+    "qualification_receipt_commit": "fc9b35dbbea5bc5d303b10785691ec5d824ef392",
+    "recovery_branch": "recovery/d12-forensic-bootstrap-20260911",
+    "recovery_head": "603a3b3cdd7a4e26c1a47c1f139c6d65acbf2e5b",
+    "repository": "evansmusitu/musitu-foundry-forge",
+    "sealed_main": "9fd5394977996388f967ee5c82e49b76bf3f78ef",
+    "working_branch": "integration/d10-r14-research-intelligence-20260911"
+  },
+  "historical_evidence_immutability": "Historical D10/V8 evidence remains immutable; this authority advances only newly earned V9 descendant state.",
+  "next_frontier": [
+    "Continue D12 recovery only from exact identity/provenance bytes or direct evidence.",
+    "Acquire genuine rights-cleared commercial manual authority/evidence where available.",
+    "Acquire genuine partner/technician/expert/field/holdout/evaluation receipts where available.",
+    "Production signing and commercial sealing remain externally authorized gates and must not be fabricated."
+  ],
+  "project": "MUSITU FOUNDRY + FORGE",
+  "schema": "musitu.foundry_forge.current_continuation_authority.v2",
+  "supersedes_for_current_state": "evidence/continuation/MUSITU_FOUNDRY_FORGE_WHOLE_PRODUCT_CONTINUATION_AUTHORITY_20260911_2111.json",
+  "truth_boundary": {
+    "commercial_candidate_sealed": false,
+    "d12_identity_resolved": false,
+    "private_signing_material_included": false,
+    "production_authorized": false,
+    "public_dependency_stack_qualified": true,
+    "qualified_dependency_bytes_complete": true,
+    "real_external_expert_credentials_present": false,
+    "real_field_evaluation_receipt_present": false,
+    "real_field_evidence_complete": false,
+    "superiority_certified": false,
+    "target_cpython312_fully_qualified": true
+  },
+  "v9": {
+    "changed_files": 365,
+    "clean_replay_whole_tree_verified": true,
+    "delete_paths": 42,
+    "embedded_pre_replay_flags": "The V9 overlay embeds pre-finalization evidence with target/completeness=false. Those embedded flags are intentionally pre-replay and are superseded for current authority by the hash-bound post-build qualification receipt; the overlay bytes are not mutated after qualification.",
+    "exact_target": "CPython 3.12.13 / Linux x86_64 / glibc 2.39",
+    "focused_regression": "179/179 PASS (2 expected skips)",
+    "historical_d10_baseline_sha256": "34405cb7209b9f13f67b36d041e4206f85e2f1c787a243cb3b3ec5da3b37ffb4",
+    "overlay_bytes": 367874486,
+    "overlay_manifest_sha256": "81cd4c3c5eeb51a9eb153f17293b3885dbb681c5c9733498dca253ba4e59f2a8",
+    "overlay_sha256": "a1ea53c7d4cf3bdc03352b19a1c5bc23f32c9b9276b30014c13a14d84038a195",
+    "parent_authority": "V8",
+    "qualification_receipt": "evidence/continuation/MUSITU_FOUNDRY_FORGE_V9_POST_BUILD_CLEAN_REPLAY_QUALIFICATION_20260912.json",
+    "real_ocr": "PASS: PDFium 5.13.0 -> Pillow -> Tesseract 5.5.3; observed MUSITU 123",
+    "twin_build_byte_identical": true,
+    "whole_tree_entry_count": 5277,
+    "whole_tree_sha256": "2f636e5c7feab29216fabbdc18978e8a6d30bc1e3def3ec89a7938b60bfa68f1"
+  }
+}
