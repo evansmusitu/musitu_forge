@@ -131,4 +131,49 @@ class PrivatePreflight(unittest.TestCase):
         with self.assertRaises(ValueError):preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,**kwargs)
         self.assertEqual(downloads,[])
 
+
+    def test_receipt_transport_follows_signed_redirect_without_forwarding_token(self):
+        import io,os,urllib.error
+        from unittest.mock import patch
+        self.bundle()
+        raw=self.archive.read_bytes()
+        target=self.root/"download.zip"
+        calls=[]
+        class Response(io.BytesIO):
+            status=200
+        class Opener:
+            def open(self,req,timeout):
+                calls.append(req)
+                if len(calls)==1:
+                    raise urllib.error.HTTPError(req.full_url,302,"Found",{"Location":"https://productionresultssa.blob.core.windows.net/test.zip?sig=fixture"},io.BytesIO())
+                return Response(raw)
+        with patch.dict(os.environ,{"GH_TOKEN":"fixture-token"}),patch("urllib.request.build_opener",return_value=Opener()):
+            preflight.download_authenticated("repos/evansmusitu/musitu_forge/actions/artifacts/55/zip",target,len(raw))
+        self.assertEqual(target.read_bytes(),raw)
+        self.assertEqual(calls[0].get_header("Authorization"),"Bearer fixture-token")
+        self.assertIsNone(calls[1].get_header("Authorization"))
+        self.assertEqual(calls[0].get_header("Accept"),"application/vnd.github+json")
+        self.assertEqual(target.stat().st_mode & 0o777,0o600)
+
+    def test_receipt_transport_denies_untrusted_redirect_and_oversize(self):
+        import io,os,urllib.error
+        from unittest.mock import patch
+        target=self.root/"download.zip"
+        class Response(io.BytesIO):
+            status=200
+        class Opener:
+            def __init__(self,mode):self.mode=mode;self.calls=0
+            def open(self,req,timeout):
+                self.calls+=1
+                if self.mode=="redirect":
+                    raise urllib.error.HTTPError(req.full_url,302,"Found",{"Location":"https://example.invalid/private.zip"},io.BytesIO())
+                return Response(b"123456")
+        for mode,expected in [("redirect","REDIRECT_HOST"),("oversize","SIZE_LIMIT")]:
+            opener=Opener(mode)
+            with patch.dict(os.environ,{"GH_TOKEN":"fixture-token"}),patch("urllib.request.build_opener",return_value=opener):
+                with self.assertRaisesRegex(ValueError,expected):
+                    preflight.download_authenticated("repos/evansmusitu/musitu_forge/actions/artifacts/55/zip",target,5)
+            self.assertEqual(opener.calls,1)
+            self.assertFalse(target.exists())
+
 if __name__=="__main__":unittest.main(verbosity=2)
