@@ -3,7 +3,7 @@
 This module has no token exchange, enrollment, publication or admission writes.
 Its result is package identity, not distribution authorization.
 """
-import argparse,json,os,re,resource,stat,subprocess,sys,tempfile,urllib.parse,zipfile
+import argparse,json,os,re,resource,stat,subprocess,sys,tempfile,urllib.parse,urllib.request,urllib.error,zipfile
 from pathlib import Path
 from forge_store_admission import validate_run,choose_artifact,gh_json,hash_stream,require,positive,DIGEST
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
@@ -126,11 +126,64 @@ def retrieve_candidate(run_id,workflow_id,commit,*,provider,download,anonymous_d
         checked("PROTECTED_MAIN",current_main)
         return result
 
+def download_receipt(endpoint,destination,limit):
+    # GitHub Actions receipt archives use an authenticated API request followed
+    # by a short-lived, signed HTTPS storage URL. Never forward the API token.
+    require(limit<=2*MAX_RECEIPT)
+    token=os.environ.get("GH_TOKEN","")
+    require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+",token)))
+    opener=urllib.request.build_opener(delivery.NoRedirect)
+    url="https://api.github.com/"+endpoint
+    headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
+             "X-GitHub-Api-Version":"2022-11-28","User-Agent":"MUSITU-private-readback"}
+    fd=os.open(destination,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,"wb") as out:
+            for hop in range(5):
+                try:
+                    response=opener.open(urllib.request.Request(url,headers=headers),timeout=60)
+                except urllib.error.HTTPError as error:
+                    code=error.code
+                    location=error.headers.get("Location")
+                    error.close()
+                    if code not in (301,302,303,307,308):
+                        raise ReadbackFailure("RECEIPT_DOWNLOAD_HTTP_"+str(code)) from None
+                    if not location:
+                        raise ReadbackFailure("RECEIPT_DOWNLOAD_REDIRECT_MISSING")
+                    parsed=urllib.parse.urlsplit(location)
+                    host=parsed.hostname or ""
+                    if (parsed.scheme!="https" or parsed.username is not None or parsed.password is not None or
+                        parsed.port not in (None,443) or not (host.endswith(".blob.core.windows.net") or host.endswith(".githubusercontent.com"))):
+                        raise ReadbackFailure("RECEIPT_DOWNLOAD_REDIRECT_HOST")
+                    url=location
+                    headers={"User-Agent":"MUSITU-private-readback"}
+                    continue
+                with response:
+                    if response.status!=200:
+                        raise ReadbackFailure("RECEIPT_DOWNLOAD_STATUS")
+                    count=0
+                    while True:
+                        block=response.read(min(65536,limit-count+1))
+                        if not block:break
+                        count+=len(block)
+                        if count>limit:
+                            raise ReadbackFailure("RECEIPT_DOWNLOAD_SIZE_LIMIT")
+                        out.write(block)
+                    if not count:
+                        raise ReadbackFailure("RECEIPT_DOWNLOAD_EMPTY")
+                return
+            raise ReadbackFailure("RECEIPT_DOWNLOAD_REDIRECT_LIMIT")
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
+
 def download_authenticated(endpoint,destination,limit):
     # Only exact GitHub repository asset endpoints are allowed. No external
     # URLs, credential logging, retries, or package publication.
     require(re.fullmatch(r"repos/evansmusitu/musitu_forge/(actions/artifacts/[1-9][0-9]{0,19}/zip|releases/assets/[1-9][0-9]{0,19})",endpoint) is not None)
     require(positive(limit) and limit<=delivery.MAX_BYTES)
+    if endpoint.startswith('repos/'+delivery.REPO+'/actions/artifacts/'):
+        return download_receipt(endpoint,destination,limit)
     def cap_file():
         resource.setrlimit(resource.RLIMIT_FSIZE,(limit,limit))
     fd=os.open(destination,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
