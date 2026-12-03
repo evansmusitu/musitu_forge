@@ -51,7 +51,7 @@ def verify_private_metadata(build,proof,release,run_id,commit,anonymous_denied):
     assets=release.get("assets")
     require(isinstance(assets,list) and len(assets)==1 and isinstance(assets[0],dict))
     a=assets[0]
-    require(type(a.get("id")) is int and a["id"]==proof["asset_id"] and a.get("name")==delivery.NAME and a.get("state")=="uploaded" and type(a.get("size")) is int and a["size"]==build["package_bytes"] and a.get("digest")=="sha256:"+build["package_sha256"])
+    require(type(a.get("id")) is int and a["id"]==proof["asset_id"] and a.get("name") in delivery.PROVIDER_ASSET_NAMES and a.get("state")=="uploaded" and type(a.get("size")) is int and a["size"]==build["package_bytes"] and a.get("digest")=="sha256:"+build["package_sha256"])
     require(anonymous_denied(f"repos/{delivery.REPO}/releases/{release['id']}") is True and anonymous_denied(f"repos/{delivery.REPO}/releases/assets/{a['id']}") is True)
     return a
 

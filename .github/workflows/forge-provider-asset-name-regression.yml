@@ -1,0 +1,20 @@
+name: FORGE provider asset naming regression
+on:
+  push:
+    branches: [integration/forge-private-asset-name-20261203]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Delivery and readback regressions
+        run: |
+          result=0
+          python3 qualification/package/test_private_delivery.py || result=1
+          python3 -m unittest discover -s handoff/store -p 'test_*admission*.py' -v || result=1
+          exit "$result"
