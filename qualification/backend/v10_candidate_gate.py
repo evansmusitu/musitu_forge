@@ -143,11 +143,49 @@ def tamper_tests(root,bundle):
     baseline["tamper_cases_rejected"]=passed
     return baseline
 
+def customer_read(command):
+    # Verify the complete pinned bundle before any customer-facing result.
+    # Read-only operations use the actual descendant registry, not legacy
+    # default paths. No unqualified arbitrary dispatch or promotion.
+    proof=check(ROOT,BUNDLE)
+    identity={"registry_id":RELEASE,"release_id":"MUSITU_FOUNDRY_FORGE_V10_METADATA_CANDIDATE_20261201",
+              "ledger_sha256":proof["ledger_sha256"],"mastery_evidence_sha256":proof["mastery_evidence_sha256"],
+              "production_authorized":False,"customer_release":False}
+    ledger=BUNDLE/"v10-registry/foundry_trust_ledger.sqlite3"
+    if command=="version":
+        result={"schema":"musitu.forge.v10.customer_version.v1","platform_contract":"linux-x86_64 / CPython 3.12 / glibc 2.39"}
+    elif command=="status":
+        result=legacy.status_snapshot(ledger)
+        need(result["ledger"]["sha256"]==proof["ledger_sha256"] and result["ledger"]["unchanged_by_status"] and
+             result["ledger"]["integrity_valid"] and result["capability_genome"]["ready"] and
+             result["unified_registry"]["ready"] and result["promotion"]["ready"],"CUSTOMER_STATUS_DENIED")
+        result["historical_release_id"]=result.pop("release_id")
+        result["schema"]="musitu.forge.v10.customer_status.v1"
+    elif command=="forge-mastery-status":
+        result=audit_forge_mastery(ROOT,BUNDLE/"fresh-mastery"/SEALED_ARTIFACT_NAMES["evidence"])
+        need(result["passed"],"CUSTOMER_MASTERY_DENIED")
+    else:
+        raise ValueError("CUSTOMER_COMMAND_DENIED")
+    return {**result,**identity}
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("command",choices=("self-check","qualification-test"))
+    p.add_argument("command",choices=("self-check","qualification-test","version","status","forge-mastery-status"))
     a=p.parse_args()
-    proof=tamper_tests(ROOT,BUNDLE) if a.command=="qualification-test" else check(ROOT,BUNDLE)
-    (BUNDLE/"V10_RUNTIME_GATE_RECEIPT.json").write_text(json.dumps(proof,sort_keys=True)+"\n")
-    print("V10_RUNTIME_GATE_RESULT="+json.dumps(proof,sort_keys=True))
-if __name__=="__main__":main()
+    try:
+        if a.command=="qualification-test":
+            proof=tamper_tests(ROOT,BUNDLE)
+            (BUNDLE/"V10_RUNTIME_GATE_RECEIPT.json").write_text(json.dumps(proof,sort_keys=True)+"\n")
+            print("V10_RUNTIME_GATE_RESULT="+json.dumps(proof,sort_keys=True))
+        elif a.command=="self-check":
+            print(json.dumps(check(ROOT,BUNDLE),sort_keys=True))
+        else:
+            print(json.dumps(customer_read(a.command),sort_keys=True))
+    except (ValueError,KeyError,OSError) as exc:
+        # Error codes only. Never return partial success or leak path contents.
+        code=str(exc).split(":",1)[0]
+        if not code.replace("_","").isalnum() or len(code)>96:code="V10_CUSTOMER_RUNTIME_DENIED"
+        print(json.dumps({"passed":False,"error":code,"production_authorized":False},sort_keys=True))
+        return 1
+    return 0
+if __name__=="__main__":raise SystemExit(main())
