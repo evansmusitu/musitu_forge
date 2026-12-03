@@ -82,4 +82,13 @@ class PrivatePreflight(unittest.TestCase):
             preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,provider=provider,download=download,anonymous_denied=lambda _:False)
         self.assertNotIn(("download",prefix+"releases/assets/101"),calls)
 
+    def test_provider_normalized_asset_name_preserves_local_debian_identity(self):
+        self.release["assets"][0]["name"]="musitu-forge-v10-private_10.0.0.private1_amd64.deb"
+        digest=self.bundle()
+        result=preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
+        self.assertEqual(result,{"artifactSha256":self.sha,"artifactBytes":self.size})
+        self.release["assets"][0]["name"]="unrelated.deb"
+        with self.assertRaises(ValueError):
+            preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
+
 if __name__=="__main__":unittest.main(verbosity=2)
