@@ -4,11 +4,22 @@ Lock files are permanent for the lifetime of the store. All participating
 writers use the same filesystem and lock name. No distributed-lock claim.
 """
 from contextlib import contextmanager
+import errno
 import os
 import stat
 import tempfile
 import time
 from pathlib import Path
+
+# link(2) answers EPERM when the filesystem cannot create hard links; ENOTSUP,
+# EOPNOTSUPP and ENOSYS are the other "unsupported" answers. Observed on Modal
+# Volumes v1 (the pilot's state volume) on 2026-12-03, mft-axiom-build run
+# 47060979797, where renameat2(RENAME_NOREPLACE) is unsupported too (EINVAL).
+_HARD_LINK_UNSUPPORTED = frozenset({errno.EPERM, errno.ENOTSUP, errno.EOPNOTSUPP, errno.ENOSYS})
+# fsync(2) on a directory answers EINVAL or ENOTSUP where the filesystem has no
+# directory synchronization; the entry's durability is then the filesystem's own.
+_DIRECTORY_FSYNC_UNSUPPORTED = frozenset({errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP})
+_NO_CLOBBER_FALLBACK_LOCK = ".publish-no-clobber.lock"
 
 @contextmanager
 def private_state_lock(root: Path, name: str):
@@ -47,7 +58,11 @@ def private_state_lock(root: Path, name: str):
         os.close(root_fd)
 
 def publish_private_bytes(path: Path, data: bytes, *, replace: bool = False) -> None:
-    """Do not expose a partial destination; no-clobber is atomic for new files."""
+    """Do not expose a partial destination; no-clobber is atomic for new files.
+
+    No-clobber uses a hard link. Where the filesystem cannot create hard links it
+    uses an exclusive per-directory lock around an existence check and rename.
+    """
     if path.is_symlink():
         raise ValueError("state_file_symlink_rejected")
     fd, temporary = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
@@ -66,11 +81,27 @@ def publish_private_bytes(path: Path, data: bytes, *, replace: bool = False) -> 
         if replace:
             os.replace(temporary, path)
         else:
-            os.link(temporary, path, follow_symlinks=False)
-            os.unlink(temporary)
+            try:
+                os.link(temporary, path, follow_symlinks=False)
+            except OSError as exc:
+                if isinstance(exc, FileExistsError) or exc.errno not in _HARD_LINK_UNSUPPORTED:
+                    raise
+                # No hard links here. Claim the name under an exclusive lock held by
+                # every no-clobber publisher in this directory, then rename the
+                # complete temporary file into place: readers still never see a
+                # partial file, and a crash leaves nothing at `path`.
+                with private_state_lock(path.parent, _NO_CLOBBER_FALLBACK_LOCK):
+                    if os.path.lexists(path):
+                        raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), path.name) from None
+                    os.replace(temporary, path)
+            else:
+                os.unlink(temporary)
         parent = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             os.fsync(parent)
+        except OSError as exc:
+            if exc.errno not in _DIRECTORY_FSYNC_UNSUPPORTED:
+                raise
         finally:
             os.close(parent)
     finally:
