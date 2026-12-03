@@ -50,4 +50,36 @@ class PrivatePreflight(unittest.TestCase):
         with self.package.open("ab") as f:f.write(b"x")
         with self.assertRaises(ValueError):
             preflight.verify_candidate(self.run,RUN,WORKFLOW,COMMIT,self.archive,digest,self.release,self.package,anonymous_denied=lambda _:True)
+    def test_authenticated_retrieval_validates_before_downloading_package(self):
+        digest=self.bundle()
+        artifact={"id":55,"name":"forge-private-main-package-receipt","expired":False,"size_in_bytes":self.archive.stat().st_size,"digest":digest,"workflow_run":{"id":RUN,"head_sha":COMMIT,"repository_id":REPO_ID,"head_repository_id":REPO_ID,"head_branch":"main"}}
+        prefix="repos/evansmusitu/musitu_forge/"
+        calls=[]
+        def provider(path):
+            calls.append(("get",path))
+            if path==prefix+"branches/main":return {"protected":True,"commit":{"sha":COMMIT}}
+            if path==prefix+"actions/runs/42":return self.run
+            if path.startswith(prefix+"actions/runs/42/artifacts?"):return {"total_count":1,"artifacts":[artifact]}
+            if path==prefix+"releases/100":return self.release
+            self.fail("Unexpected provider request")
+        def download(path,dest,limit):
+            calls.append(("download",path))
+            if path==prefix+"actions/artifacts/55/zip":raw=self.archive.read_bytes()
+            elif path==prefix+"releases/assets/101":raw=self.package.read_bytes()
+            else:self.fail("Unexpected download")
+            self.assertLessEqual(len(raw),limit)
+            dest.write_bytes(raw);dest.chmod(0o600)
+        self.assertTrue(callable(getattr(preflight,"retrieve_candidate",None)),"PRIVATE_PROVIDER_RETRIEVAL_NOT_IMPLEMENTED")
+        result=preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,provider=provider,download=download,anonymous_denied=lambda _:True)
+        self.assertEqual(result,{"artifactSha256":self.sha,"artifactBytes":self.size})
+        self.assertIn(("download",prefix+"releases/assets/101"),calls)
+        calls.clear();self.release["draft"]=False
+        with self.assertRaises(ValueError):
+            preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,provider=provider,download=download,anonymous_denied=lambda _:True)
+        self.assertNotIn(("download",prefix+"releases/assets/101"),calls)
+        calls.clear();self.release["draft"]=True
+        with self.assertRaises(ValueError):
+            preflight.retrieve_candidate(RUN,WORKFLOW,COMMIT,provider=provider,download=download,anonymous_denied=lambda _:False)
+        self.assertNotIn(("download",prefix+"releases/assets/101"),calls)
+
 if __name__=="__main__":unittest.main(verbosity=2)
