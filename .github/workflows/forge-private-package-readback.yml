@@ -7,8 +7,12 @@ on:
         required: true
         type: string
       expected_commit:
-        description: Exact protected main source commit
+        description: Exact current protected main verifier commit
         required: true
+        type: string
+      delivery_commit:
+        description: Exact historical delivery commit (blank means expected_commit); readback only
+        required: false
         type: string
 permissions: {}
 jobs:
@@ -29,5 +33,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          SOURCE_COMMIT: ${{ inputs.delivery_commit || inputs.expected_commit }}
           DELIVERY_RUN: ${{ inputs.build_run_id }}
-        run: python3 handoff/store/private_admission_preflight.py --run-id "$DELIVERY_RUN" --commit "$EXPECTED_COMMIT"
+        run: python3 handoff/store/private_admission_preflight.py --run-id "$DELIVERY_RUN" --commit "$SOURCE_COMMIT" --verifier-commit "$EXPECTED_COMMIT"
