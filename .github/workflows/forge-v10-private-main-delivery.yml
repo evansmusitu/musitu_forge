@@ -54,14 +54,19 @@ jobs:
           FORGE_PRIVATE_DELIVERY_AUTHORIZED: 'true'
         run: |
           set -euo pipefail
-          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_REPOSITORY_ID,GITHUB_REF,GITHUB_REF_PROTECTED,GITHUB_EVENT_NAME,GITHUB_SHA,GITHUB_RUN_ID,FORGE_PRIVATE_DELIVERY_AUTHORIZED python3 qualification/package/private_delivery.py deliver --package "$RUNNER_TEMP/forge-package/musitu-forge-v10-private_10.0.0~private1_amd64.deb" --receipt "$RUNNER_TEMP/forge-package/PACKAGE_BUILD_RECEIPT.json" --commit "$GITHUB_SHA" > "$RUNNER_TEMP/forge-package/PRIVATE_DELIVERY_RECEIPT.json"
-          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["authenticated_byte_readback"] and d["anonymous_access_denied"] and d["draft"]; print("PRIVATE_DELIVERY_READBACK=PASS")' "$RUNNER_TEMP/forge-package/PRIVATE_DELIVERY_RECEIPT.json"
+          umask 077
+          receipt_dir="$RUNNER_TEMP/forge-delivery-receipts"
+          mkdir -m 0700 "$receipt_dir"
+          install -m 0600 "$RUNNER_TEMP/forge-package/PACKAGE_BUILD_RECEIPT.json" "$receipt_dir/PACKAGE_BUILD_RECEIPT.json"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_REPOSITORY_ID,GITHUB_REF,GITHUB_REF_PROTECTED,GITHUB_EVENT_NAME,GITHUB_SHA,GITHUB_RUN_ID,FORGE_PRIVATE_DELIVERY_AUTHORIZED python3 qualification/package/private_delivery.py deliver --package "$RUNNER_TEMP/forge-package/musitu-forge-v10-private_10.0.0~private1_amd64.deb" --receipt "$RUNNER_TEMP/forge-package/PACKAGE_BUILD_RECEIPT.json" --commit "$GITHUB_SHA" > "$receipt_dir/.PRIVATE_DELIVERY_RECEIPT.json.tmp"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["authenticated_byte_readback"] and d["anonymous_access_denied"] and d["draft"]; print("PRIVATE_DELIVERY_READBACK=PASS")' "$receipt_dir/.PRIVATE_DELIVERY_RECEIPT.json.tmp"
+          mv -- "$receipt_dir/.PRIVATE_DELIVERY_RECEIPT.json.tmp" "$receipt_dir/PRIVATE_DELIVERY_RECEIPT.json"
       - name: Retain only non-sensitive receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: forge-private-main-package-receipt
           path: |
-            ${{ runner.temp }}/forge-package/PACKAGE_BUILD_RECEIPT.json
-            ${{ runner.temp }}/forge-package/PRIVATE_DELIVERY_RECEIPT.json
+            ${{ runner.temp }}/forge-delivery-receipts/PACKAGE_BUILD_RECEIPT.json
+            ${{ runner.temp }}/forge-delivery-receipts/PRIVATE_DELIVERY_RECEIPT.json
           retention-days: 30
           if-no-files-found: error
