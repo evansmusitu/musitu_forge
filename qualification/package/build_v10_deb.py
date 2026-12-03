@@ -70,7 +70,25 @@ def audit_tree(root):
                     tail=b""
                     while chunk:=f.read(1024*1024):
                         buf=tail+chunk
-                        require(not key.search(buf),"PACKAGE_PRIVATE_PEM_DENIED")
+                        if key.search(buf):
+                            rel=p.relative_to(base).as_posix()
+                            # Only bounded location categories; do not print contents or
+                            # hashes of private keys, or arbitrary private file names.
+                            parts=Path(rel).parts
+                            category="unclassified"
+                            if base.name=="rootfs":
+                                if rel.startswith("etc/ssh/"):category="rootfs_ssh_host"
+                                elif rel.startswith("etc/ssl/private/"):category="rootfs_tls_private"
+                                elif "/test/" in "/"+rel or "/tests/" in "/"+rel:category="rootfs_test_fixture"
+                                elif "/site-packages/" in "/"+rel:category="rootfs_dependency"
+                                else:category="rootfs_other"
+                            elif base.name=="core":
+                                if rel.startswith("vendor/"):category="core_vendor"
+                                elif rel.startswith("state/"):category="core_state"
+                                elif "/test/" in "/"+rel or "/tests/" in "/"+rel:category="core_test_fixture"
+                                else:category="core_other"
+                            print("V10_PACKAGE_PEM_LOCATION="+json.dumps({"subtree":base.name,"category":category,"path_identity_sha256":hashlib.sha256(rel.encode()).hexdigest(),"suffix":p.suffix if p.suffix in (".pem",".key",".py",".txt",".json",".crt") else "other"},sort_keys=True),flush=True)
+                            raise ValueError("PACKAGE_PRIVATE_PEM_DENIED")
                         tail=buf[-65536:]
     return {"files":count,"contained_symlinks":links,"complete_private_pem_scan_passed":True,"general_secret_audit_certified":False}
 
@@ -92,7 +110,7 @@ def main():
     core=roots[0]
     canonical=exact.load_canonical_tree(a.work/"a2051/TOOLS/APPLY_V9_OVERLAY.py")
     require(canonical(core)==(exact.V9_TREE_SHA,exact.V9_TREE_ENTRIES),"PACKAGE_PARENT_TREE_DENIED")
-    stage=a.out/"stage";base=stage/"opt/musitu/forge-v10";base.mkdir(parents=True)
+    stage=a.out/"stage";base=stage/"opt/musitu/forge-v10";base.mkdir(parents=True,mode=0o700)
     copy(a.work/"rootfs",base/"rootfs")
     copy(core,base/"core")
     modules=base/"app/qualification/backend";modules.mkdir(parents=True)
@@ -109,6 +127,7 @@ def main():
     (control/"control").write_text(f"Package: {NAME}\nVersion: {VERSION}\nSection: utils\nPriority: optional\nArchitecture: amd64\nMaintainer: MUSITU Intelligence <support@mftintelligence.com>\nDepends: bubblewrap\nDescription: MUSITU FORGE V10 private owner runtime candidate\n Verified offline read-only runtime. No commercial release or admission authority.\n")
     package=a.out/"musitu-forge-v10-private_10.0.0~private1_amd64.deb"
     subprocess.run(["dpkg-deb","--root-owner-group","-Zxz","-z1","--build",str(stage),str(package)],check=True)
+    package.chmod(0o600)
     require(0<package.stat().st_size<=MAX_BYTES,"PACKAGE_SIZE_DENIED")
     require(subprocess.check_output(["dpkg-deb","-f",str(package),"Package"],text=True).strip()==NAME,"PACKAGE_METADATA_DENIED")
     require(subprocess.check_output(["dpkg-deb","-f",str(package),"Architecture"],text=True).strip()=="amd64","PACKAGE_ARCH_DENIED")
