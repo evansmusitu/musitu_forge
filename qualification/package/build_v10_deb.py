@@ -46,11 +46,44 @@ def load(path):
 def copy(source,target):
     require(source.exists() and not source.is_symlink(),"PACKAGE_COPY_SOURCE_DENIED")
     subprocess.run(["cp","-a","--reflink=auto","--",str(source),str(target)],check=True)
+# Public GnuTLS 3.8.3 self-test vectors from signed upstream tag
+# edf6282b8d4ca54350504686907792880ee12b60 -> commit
+# 2f04c14daa086889b4e85f7056c39d23766ddaa1, lib/crypto-selftests-pk.c
+# Source SHA256 0199a5b05732d825e235001455afa1d54178d8508da1fd2e0eb8a5ef271405b8.
+# Hashes are of complete PEM blocks with ASCII whitespace removed. No
+# unknown block, arbitrary path or binary file receives an exception.
+PUBLIC_GNUTLS_VECTORS={
+    "003cc63927b31514f9365c3d8d8b279d2fa287617eccdf5eb7f499521c95cc67",
+    "05d6b9b8355fb9d7e8d6f4f49fa5aab89b23b63e9442f15da8be7894fac07f4b",
+    "66aefba13ce815a6ff26663773b4fdce1faff87be51daa28930b31a63645de8c",
+    "7d1af1e9fa2e1dc983e22c66894ef86c21e3e2ce4f8f7660401da96ef3596fcf",
+    "c3459defde59823bfe13d6edb7f2d776775dc0489de98ca9c4322f948e278730",
+    "ea71262809fc57fca49da9608b04e834c1fefb1741262d382aa996b43da86853",
+}
+GNUTLS_FILES={"lib/x86_64-linux-gnu/libgnutls.so.30","usr/lib/x86_64-linux-gnu/libgnutls.so.30.37.1"}
+CERTDATA=Path("opt/hostedtoolcache/Python/3.12.13/x64/lib/python3.12/test/certdata")
+def remove_python_test_certdata(staged_root,verified_root):
+    source=verified_root/CERTDATA
+    target=staged_root/CERTDATA
+    require(source.is_dir() and target.is_dir() and not source.is_symlink() and not target.is_symlink(),"PYTHON_CERTDATA_SCOPE_DENIED")
+    def inventory(root):
+        rows=[]
+        for p in sorted(root.rglob("*")):
+            require(not p.is_symlink() and (p.is_file() or p.is_dir()),"PYTHON_CERTDATA_SPECIAL_FILE_DENIED")
+            if p.is_file():rows.append((p.relative_to(root).as_posix(),p.stat().st_size,exact.sha(p)))
+        return rows
+    before=inventory(source)
+    require(before and inventory(target)==before,"PYTHON_CERTDATA_COPY_DENIED")
+    shutil.rmtree(target)
+    require(not target.exists() and inventory(source)==before,"PYTHON_CERTDATA_PRUNE_DENIED")
+    return {"removed_test_files":len(before),"removed_inventory_sha256":hashlib.sha256(json.dumps(before,separators=(",",":")).encode()).hexdigest(),"historical_rootfs_unchanged":True}
+
 def audit_tree(root):
     """Reject special files, host-escaping links and privileged executables.
     Complete PEM blocks are not permitted; a pass is not a general secret audit.
     """
     count=links=0
+    public_matches={name:set() for name in GNUTLS_FILES}
     # A rootfs uses relative links. Preserve them only if resolution stays within
     # the particular installed subtree, not just within the package staging tree.
     key=re.compile(rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----\s+[A-Za-z0-9+/=\r\n]{64,}\s*-----END (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----")
@@ -70,8 +103,14 @@ def audit_tree(root):
                     tail=b""
                     while chunk:=f.read(1024*1024):
                         buf=tail+chunk
-                        if key.search(buf):
+                        for match in key.finditer(buf):
                             rel=p.relative_to(base).as_posix()
+                            # These exact vectors are published in upstream source.
+                            if base.name=="rootfs" and rel in GNUTLS_FILES:
+                                fingerprint=hashlib.sha256(re.sub(rb"\s+",b"",match.group())).hexdigest()
+                                if fingerprint in PUBLIC_GNUTLS_VECTORS:
+                                    public_matches[rel].add(fingerprint)
+                                    continue
                             # Only bounded location categories; do not print contents or
                             # hashes of private keys, or arbitrary private file names.
                             parts=Path(rel).parts
@@ -90,7 +129,8 @@ def audit_tree(root):
                             print("V10_PACKAGE_PEM_LOCATION="+json.dumps({"subtree":base.name,"category":category,"path_identity_sha256":hashlib.sha256(rel.encode()).hexdigest(),"suffix":p.suffix if p.suffix in (".pem",".key",".py",".txt",".json",".crt") else "other"},sort_keys=True),flush=True)
                             raise ValueError("PACKAGE_PRIVATE_PEM_DENIED")
                         tail=buf[-65536:]
-    return {"files":count,"contained_symlinks":links,"complete_private_pem_scan_passed":True,"general_secret_audit_certified":False}
+    require(all(public_matches.values()) and len({frozenset(x) for x in public_matches.values()})==1,"GNUTLS_PUBLIC_VECTOR_CLOSURE_DENIED")
+    return {"files":count,"contained_symlinks":links,"complete_private_pem_scan_passed":True,"public_gnutls_vector_count":len(next(iter(public_matches.values()))),"public_gnutls_copies_verified":len(public_matches),"general_secret_audit_certified":False}
 
 def main():
     p=argparse.ArgumentParser()
@@ -120,7 +160,8 @@ def main():
     for name in ("overlay","v10-registry","fresh-mastery","V10_REGISTRY_RECEIPT.json","V10_MASTERY_RECEIPT.json"):
         copy(a.evidence/name,bundle/name)
     require(canonical(base/"core")==canonical(core),"PACKAGE_COPY_TREE_DENIED")
-    audit=audit_tree(base)
+    prune=remove_python_test_certdata(base/"rootfs",a.work/"rootfs")
+    audit={**audit_tree(base),**prune}
     launcher=stage/"usr/bin/musitu-forge-v10";launcher.parent.mkdir(parents=True)
     launcher.write_text(LAUNCHER);launcher.chmod(0o755)
     control=stage/"DEBIAN";control.mkdir()
