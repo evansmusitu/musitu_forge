@@ -69,19 +69,13 @@ def verify_independent_readback(p,verifier,*,provider,read_log):
 
 def read_job_log(job):
     require(positive(job))
-    def cap():
-        resource.setrlimit(resource.RLIMIT_FSIZE,(MAX_LOG,MAX_LOG))
-    try:
-        with tempfile.TemporaryFile() as out:
-            result=subprocess.run(["gh","api",PREFIX+"actions/jobs/"+str(job)+"/logs"],stdout=out,
-                stderr=subprocess.DEVNULL,timeout=120,check=False,preexec_fn=cap)
-            require(result.returncode==0)
-            out.seek(0)
-            raw=out.read(MAX_LOG+1)
-            require(0<len(raw)<=MAX_LOG)
-            return raw.decode("utf-8-sig")
-    except Exception:
-        raise ValueError("READBACK_LOG_DENIED") from None
+    # The job log endpoint uses the same signed-redirect transport as receipt ZIPs.
+    # Fetch only an exact numeric job ID; never forward GH_TOKEN to storage.
+    with tempfile.TemporaryDirectory(prefix="forge-readback-log-") as temp:
+        path=Path(temp)/"job.log"
+        preflight.download_receipt(PREFIX+"actions/jobs/"+str(job)+"/logs",path,2*preflight.MAX_RECEIPT)
+        require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=2*preflight.MAX_RECEIPT)
+        return path.read_bytes().decode("utf-8-sig")
 
 def verify_delivery(p,verifier,*,provider,download,anonymous_denied):
     candidate_digest(p,verifier)
