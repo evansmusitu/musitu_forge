@@ -55,4 +55,18 @@ class PrivateStoreAdmission(unittest.TestCase):
   self.assertEqual(calls[1][2],P);self.assertEqual(calls[3][3],"d.e.f")
   for wrong in [dict(receipt,sourceCommit=V),dict(receipt,verifierCommit=P["sourceCommit"]),dict(receipt,assetId=99),dict(receipt,status="approved")]:
    with self.assertRaises(ValueError):client.verify_private_pending(wrong,P,V)
+
+ def test_nonowner_dispatch_denied_before_provider_or_oidc(self):
+  env={"GITHUB_REPOSITORY":client.REPO,"GITHUB_REPOSITORY_ID":str(client.REPO_ID),"GITHUB_REF":"refs/heads/main","GITHUB_REF_PROTECTED":"true",
+       "GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_SHA":V,"FORGE_STORE_EXPECTED_COMMIT":V,"FORGE_STORE_ADMISSION_ENABLED":"true",
+       "FORGE_STORE_BINARY_UPLOAD_ENABLED":"false","FORGE_STORE_REVIEW_REQUEST_ENABLED":"false","FORGE_STORE_BUILD_RUN_ID":str(P["deliveryRunId"]),
+       "FORGE_STORE_BUILD_WORKFLOW_ID":str(P["deliveryWorkflowId"]),"FORGE_STORE_ARTIFACT_NAME":"forge-private-main-package-receipt",
+       "FORGE_STORE_PACKAGE_FILE":client.delivery.NAME,"GITHUB_ACTOR":"evansmusitu","GITHUB_ACTOR_ID":"285482095","GITHUB_TRIGGERING_ACTOR":"evansmusitu"}
+  for change in [{"GITHUB_ACTOR":"other"},{"GITHUB_ACTOR_ID":"123"},{"GITHUB_TRIGGERING_ACTOR":"other"},{"GITHUB_ACTOR_ID":""}]:
+   with self.subTest(change=change),patch.dict(client.os.environ,dict(env,**change),clear=True),patch.object(client.sys,"argv",["private_store_admission.py","verify"]),patch.object(client,"current_main",side_effect=ValueError("provider_boundary")) as boundary:
+    with self.assertRaises(ValueError):client.main()
+    boundary.assert_not_called()
+  with patch.dict(client.os.environ,env,clear=True),patch.object(client.sys,"argv",["private_store_admission.py","verify"]),patch.object(client,"current_main",side_effect=ValueError("provider_boundary")) as boundary:
+   with self.assertRaisesRegex(ValueError,"provider_boundary"):client.main()
+   boundary.assert_called_once_with(V)
 if __name__=="__main__":unittest.main()
