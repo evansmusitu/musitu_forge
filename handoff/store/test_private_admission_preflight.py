@@ -176,4 +176,28 @@ class PrivatePreflight(unittest.TestCase):
             self.assertEqual(opener.calls,1)
             self.assertFalse(target.exists())
 
+
+    def test_store_candidate_pins_receipt_and_asset_ids_before_download(self):
+        import private_store_admission as client
+        digest=self.bundle()
+        artifact={"id":55,"name":"forge-private-main-package-receipt","expired":False,"size_in_bytes":self.archive.stat().st_size,"digest":digest,"workflow_run":{"id":RUN,"head_sha":COMMIT,"repository_id":REPO_ID,"head_repository_id":REPO_ID,"head_branch":"main"}}
+        p={"sourceCommit":COMMIT,"deliveryRunId":RUN,"deliveryWorkflowId":WORKFLOW,"receiptArtifactId":55,"receiptArchiveSha256":digest[7:],"readbackRunId":71,"readbackWorkflowId":72,"readbackAttempt":2,"readbackCommit":COMMIT,"releaseId":100,"assetId":101,"artifactSha256":self.sha,"artifactBytes":self.size}
+        prefix="repos/evansmusitu/musitu_forge/"
+        downloads=[]
+        def provider(path):
+            if path==prefix+"branches/main":return {"protected":True,"commit":{"sha":COMMIT}}
+            if path==prefix+"actions/runs/42":return self.run
+            if path.startswith(prefix+"actions/runs/42/artifacts?"):return {"total_count":1,"artifacts":[artifact]}
+            if path==prefix+"releases/100":return self.release
+            self.fail("Unexpected provider request")
+        def download(path,dest,limit):
+            downloads.append(path)
+            dest.write_bytes(self.archive.read_bytes() if path==prefix+"actions/artifacts/55/zip" else self.package.read_bytes())
+        kwargs=dict(provider=provider,download=download,anonymous_denied=lambda _:True)
+        self.assertEqual(client.verify_delivery(p,COMMIT,**kwargs),{"artifactSha256":self.sha,"artifactBytes":self.size})
+        for key,value in [("receiptArtifactId",56),("receiptArchiveSha256","9"*64),("releaseId",102),("assetId",103)]:
+            downloads.clear()
+            with self.assertRaises(ValueError):client.verify_delivery(dict(p,**{key:value}),COMMIT,**kwargs)
+            self.assertNotIn(prefix+"releases/assets/101",downloads)
+
 if __name__=="__main__":unittest.main(verbosity=2)

@@ -3,35 +3,69 @@ on:
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Qualified successful build run for the exact protected main commit
+        description: Exact previously qualified private delivery run
+        required: true
+        type: string
+      expected_commit:
+        description: Exact owner-authorized protected main admission verifier
         required: true
         type: string
 permissions: {}
 jobs:
-  pending-admission:
-    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
+  verify-private-delivery:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.actor == 'evansmusitu' && github.actor_id == '285482095' && github.triggering_actor == 'evansmusitu' && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
     environment: forge-store
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
+    permissions:
+      contents: write # GitHub draft GET requires push permission; no OIDC or provider writes.
+      actions: read
+    outputs:
+      evidence_digest: ${{ steps.verify.outputs.evidence_digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: verify
+        name: Verify historical private delivery, exact readback attempt and actual bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          FORGE_STORE_ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
+          FORGE_STORE_BINARY_UPLOAD_ENABLED: 'false'
+          FORGE_STORE_REVIEW_REQUEST_ENABLED: 'false'
+          FORGE_STORE_EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          FORGE_STORE_BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          FORGE_STORE_BUILD_WORKFLOW_ID: ${{ vars.FORGE_STORE_BUILD_WORKFLOW_ID }}
+          FORGE_STORE_ARTIFACT_NAME: ${{ vars.FORGE_STORE_ARTIFACT_NAME }}
+          FORGE_STORE_PACKAGE_FILE: ${{ vars.FORGE_STORE_PACKAGE_FILE }}
+        run: python3 handoff/store/private_store_admission.py verify
+  pending-admission:
+    needs: verify-private-delivery
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.actor == 'evansmusitu' && github.actor_id == '285482095' && github.triggering_actor == 'evansmusitu' && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
+    environment: forge-store
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       contents: read
-      actions: read
       id-token: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify qualified artifact and request private pending admission
+      - name: Exchange genuine assertion and independently read pending metadata
         env:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
+          FORGE_STORE_ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
           FORGE_STORE_BINARY_UPLOAD_ENABLED: 'false'
           FORGE_STORE_REVIEW_REQUEST_ENABLED: 'false'
-          FORGE_STORE_ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
+          FORGE_STORE_EXPECTED_COMMIT: ${{ inputs.expected_commit }}
           FORGE_STORE_BUILD_RUN_ID: ${{ inputs.build_run_id }}
           FORGE_STORE_BUILD_WORKFLOW_ID: ${{ vars.FORGE_STORE_BUILD_WORKFLOW_ID }}
           FORGE_STORE_ARTIFACT_NAME: ${{ vars.FORGE_STORE_ARTIFACT_NAME }}
           FORGE_STORE_PACKAGE_FILE: ${{ vars.FORGE_STORE_PACKAGE_FILE }}
           FORGE_STORE_API_ORIGIN: ${{ vars.FORGE_STORE_API_ORIGIN }}
           FORGE_STORE_OIDC_AUDIENCE: ${{ vars.FORGE_STORE_OIDC_AUDIENCE }}
-        run: python3 handoff/store/forge_store_admission.py
+          FORGE_STORE_VERIFIED_EVIDENCE_DIGEST: ${{ needs.verify-private-delivery.outputs.evidence_digest }}
+        run: python3 handoff/store/private_store_admission.py admit

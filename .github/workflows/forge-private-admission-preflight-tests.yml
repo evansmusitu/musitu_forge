@@ -1,9 +1,13 @@
 name: FORGE private admission preflight offline tests
 on:
   push:
-    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203]
+    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203, integration/forge-store-private-delivery-20261204]
     paths:
       - 'handoff/store/private_admission_preflight.py'
+      - 'handoff/store/private_store_admission.py'
+      - 'handoff/store/test_private_store_admission_admission.py'
+      - 'handoff/store/FORGE_PRIVATE_DELIVERY_CANDIDATE.json'
+      - '.github/workflows/forge-store-admission.yml'
       - 'handoff/store/test_private_admission_preflight.py'
       - '.github/workflows/forge-private-admission-preflight-tests.yml'
 permissions:
@@ -19,3 +23,67 @@ jobs:
       - name: Test private draft preflight and preserve existing trust checks
         run: |
           python3 -m unittest discover -s handoff/store -p 'test_*admission*.py' -v
+
+  actual-readback-evidence:
+    if: github.ref == 'refs/heads/integration/forge-store-private-delivery-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual successful readback attempt and log binding without package access or OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          PYTHONPATH=handoff/store python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import private_store_admission as client
+          p=json.loads(Path("handoff/store/FORGE_PRIVATE_DELIVERY_CANDIDATE.json").read_text())
+          branch=client.gh_json(client.PREFIX+"branches/main")
+          assert branch.get("protected") is True
+          assert client.verify_independent_readback(p,branch["commit"]["sha"],provider=client.gh_json,read_log=client.read_job_log)
+          print("FORGE_ACTUAL_READBACK_EVIDENCE_BOUND=PASS")
+          PY
+
+  owner-controlled-environment-inventory:
+    if: github.ref == 'refs/heads/integration/forge-store-private-delivery-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Read exact environment deployment policy and non-secret activation status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          def get(path):
+              p=subprocess.run(["gh","api",path],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=20,check=True)
+              return json.loads(p.stdout)
+          prefix="repos/evansmusitu/musitu_forge/"
+          env=get(prefix+"environments/forge-store")
+          assert env["name"]=="forge-store" and env["node_id"]=="EN_kwDOV_MPcs8AAAAGwa78ow"
+          branch=get(prefix+"branches/main")
+          assert branch["protected"] is True
+          policy=env.get("deployment_branch_policy")
+          rules=[x.get("type") for x in env.get("protection_rules",[])]
+          print(json.dumps({"environment_node_id":env["node_id"],"main_protected":branch["protected"],"deployment_branch_policy":policy,"protection_types":rules,"can_admins_bypass":env.get("can_admins_bypass"),"repository_admission_enabled":os.environ["ADMISSION_ENABLED"]=="true"}))
+          if policy and policy.get("custom_branch_policies"):
+              try:
+                  result=get(prefix+"environments/forge-store/deployment-branch-policies?per_page=100")
+                  print(json.dumps({"deployment_policy_total":result.get("total_count"),"deployment_patterns":[{"name":v.get("name"),"type":v.get("type")} for v in result.get("branch_policies",[])]}))
+                  print("FORGE_EXACT_BRANCH_ONLY="+str(result.get("total_count")==1 and result.get("branch_policies",[{}])[0].get("name")=="main" and result.get("branch_policies",[{}])[0].get("type")=="branch").lower())
+              except Exception:
+                  print("FORGE_EXACT_BRANCH_ONLY=unverified")
+          print("OWNER_CONTROLLED_ENVIRONMENT_INVENTORY=READ_ONLY")
+          PY
