@@ -132,6 +132,8 @@ def main():
     verifier=os.environ.get("GITHUB_SHA","")
     require(os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REPOSITORY_ID")==str(REPO_ID)
       and os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_REF_PROTECTED")=="true"
+      and os.environ.get("GITHUB_ACTOR")=="evansmusitu" and os.environ.get("GITHUB_ACTOR_ID")=="285482095"
+      and os.environ.get("GITHUB_TRIGGERING_ACTOR")=="evansmusitu"
       and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch" and os.environ.get("FORGE_STORE_ADMISSION_ENABLED")=="true"
       and os.environ.get("FORGE_STORE_BINARY_UPLOAD_ENABLED")=="false" and os.environ.get("FORGE_STORE_REVIEW_REQUEST_ENABLED")=="false"
       and os.environ.get("FORGE_STORE_EXPECTED_COMMIT")==verifier)

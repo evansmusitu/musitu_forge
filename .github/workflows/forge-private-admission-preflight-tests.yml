@@ -50,3 +50,40 @@ jobs:
           assert client.verify_independent_readback(p,branch["commit"]["sha"],provider=client.gh_json,read_log=client.read_job_log)
           print("FORGE_ACTUAL_READBACK_EVIDENCE_BOUND=PASS")
           PY
+
+  owner-controlled-environment-inventory:
+    if: github.ref == 'refs/heads/integration/forge-store-private-delivery-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Read exact environment deployment policy and non-secret activation status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          ADMISSION_ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          def get(path):
+              p=subprocess.run(["gh","api",path],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=20,check=True)
+              return json.loads(p.stdout)
+          prefix="repos/evansmusitu/musitu_forge/"
+          env=get(prefix+"environments/forge-store")
+          assert env["name"]=="forge-store" and env["node_id"]=="EN_kwDOV_MPcs8AAAAGwa78ow"
+          branch=get(prefix+"branches/main")
+          assert branch["protected"] is True
+          policy=env.get("deployment_branch_policy")
+          rules=[x.get("type") for x in env.get("protection_rules",[])]
+          print(json.dumps({"environment_node_id":env["node_id"],"main_protected":branch["protected"],"deployment_branch_policy":policy,"protection_types":rules,"can_admins_bypass":env.get("can_admins_bypass"),"repository_admission_enabled":os.environ["ADMISSION_ENABLED"]=="true"}))
+          if policy and policy.get("custom_branch_policies"):
+              try:
+                  result=get(prefix+"environments/forge-store/deployment-branch-policies?per_page=100")
+                  print(json.dumps({"deployment_policy_total":result.get("total_count"),"deployment_patterns":[{"name":v.get("name"),"type":v.get("type")} for v in result.get("branch_policies",[])]}))
+                  print("FORGE_EXACT_BRANCH_ONLY="+str(result.get("total_count")==1 and result.get("branch_policies",[{}])[0].get("name")=="main" and result.get("branch_policies",[{}])[0].get("type")=="branch").lower())
+              except Exception:
+                  print("FORGE_EXACT_BRANCH_ONLY=unverified")
+          print("OWNER_CONTROLLED_ENVIRONMENT_INVENTORY=READ_ONLY")
+          PY

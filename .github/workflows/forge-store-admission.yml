@@ -7,13 +7,13 @@ on:
         required: true
         type: string
       expected_commit:
-        description: Exact independently approved protected main admission verifier
+        description: Exact owner-authorized protected main admission verifier
         required: true
         type: string
 permissions: {}
 jobs:
   verify-private-delivery:
-    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.actor == 'evansmusitu' && github.actor_id == '285482095' && github.triggering_actor == 'evansmusitu' && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
     environment: forge-store
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -42,7 +42,7 @@ jobs:
         run: python3 handoff/store/private_store_admission.py verify
   pending-admission:
     needs: verify-private-delivery
-    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
+    if: github.repository == 'evansmusitu/musitu_forge' && github.ref == 'refs/heads/main' && github.ref_protected && github.actor == 'evansmusitu' && github.actor_id == '285482095' && github.triggering_actor == 'evansmusitu' && github.sha == inputs.expected_commit && vars.FORGE_STORE_ADMISSION_ENABLED == 'true'
     environment: forge-store
     runs-on: ubuntu-24.04
     timeout-minutes: 5
