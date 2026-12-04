@@ -1,7 +1,7 @@
 name: FORGE private admission preflight offline tests
 on:
   push:
-    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203]
+    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203, integration/forge-private-metadata-diagnostics-20261204]
     paths:
       - 'handoff/store/private_admission_preflight.py'
       - 'handoff/store/test_private_admission_preflight.py'
@@ -19,3 +19,21 @@ jobs:
       - name: Test private draft preflight and preserve existing trust checks
         run: |
           python3 -m unittest discover -s handoff/store -p 'test_*admission*.py' -v
+
+      - name: Observe unauthenticated provider status only
+        if: always() && github.ref == 'refs/heads/integration/forge-private-metadata-diagnostics-20261204'
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):return None
+          opener=urllib.request.build_opener(NoRedirect)
+          for label,path in (("draft","releases/467649713"),("asset","releases/assets/826905568")):
+              try:
+                  req=urllib.request.Request("https://api.github.com/repos/evansmusitu/musitu_forge/"+path,headers={"User-Agent":"MUSITU-private-readback","Accept":"application/vnd.github+json"})
+                  with opener.open(req,timeout=15) as res: print(label+"_anonymous_http="+str(res.status))
+              except urllib.error.HTTPError as err:
+                  print(label+"_anonymous_http="+str(err.code))
+                  err.close()
+              except Exception: print(label+"_anonymous_http=TRANSPORT_ERROR")
+          PY

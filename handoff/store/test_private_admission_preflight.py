@@ -176,4 +176,37 @@ class PrivatePreflight(unittest.TestCase):
             self.assertEqual(opener.calls,1)
             self.assertFalse(target.exists())
 
+
+    def test_private_metadata_distinguishes_asset_mismatch_and_anonymous_denial(self):
+        import copy
+        release=copy.deepcopy(self.release)
+        release["assets"][0]["digest"]="sha256:"+"0"*64
+        with self.assertRaisesRegex(ValueError,"PRIVATE_ASSET_METADATA"):
+            preflight.verify_private_metadata(self.build,self.delivery,release,RUN,COMMIT,lambda _:True)
+        with self.assertRaisesRegex(ValueError,"ANONYMOUS_DRAFT_NOT_DENIED"):
+            preflight.verify_private_metadata(self.build,self.delivery,self.release,RUN,COMMIT,lambda _:False)
+        with self.assertRaisesRegex(ValueError,"ANONYMOUS_ASSET_NOT_DENIED"):
+            preflight.verify_private_metadata(self.build,self.delivery,self.release,RUN,COMMIT,lambda endpoint:"/assets/" not in endpoint)
+
+    def test_anonymous_probe_requires_actual_404_and_never_sends_token(self):
+        import io,os,urllib.error
+        from unittest.mock import patch
+        endpoint="repos/evansmusitu/musitu_forge/releases/100"
+        seen=[]
+        class Opener:
+            def __init__(self,status):self.status=status
+            def open(self,req,timeout):
+                seen.append(req)
+                if self.status==200:return io.BytesIO()
+                raise urllib.error.HTTPError(req.full_url,self.status,"fixture",{},io.BytesIO())
+        with patch.dict(os.environ,{"GH_TOKEN":"secret-fixture"}):
+            for status in (404,403,429,200,302,500):
+                with patch("urllib.request.build_opener",return_value=Opener(status)):
+                    if status==404:self.assertTrue(preflight.probe_anonymous_denial(endpoint))
+                    else:
+                        with self.assertRaisesRegex(ValueError,"ANONYMOUS_HTTP_"+str(status)):
+                            preflight.probe_anonymous_denial(endpoint)
+        self.assertEqual(len(seen),6)
+        self.assertTrue(all(r.get_header("Authorization") is None for r in seen))
+
 if __name__=="__main__":unittest.main(verbosity=2)
