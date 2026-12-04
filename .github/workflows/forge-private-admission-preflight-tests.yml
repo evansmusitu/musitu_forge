@@ -4,6 +4,10 @@ on:
     branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203, integration/forge-store-private-delivery-20261204]
     paths:
       - 'handoff/store/private_admission_preflight.py'
+      - 'handoff/store/private_store_admission.py'
+      - 'handoff/store/test_private_store_admission_admission.py'
+      - 'handoff/store/FORGE_PRIVATE_DELIVERY_CANDIDATE.json'
+      - '.github/workflows/forge-store-admission.yml'
       - 'handoff/store/test_private_admission_preflight.py'
       - '.github/workflows/forge-private-admission-preflight-tests.yml'
 permissions:
@@ -19,3 +23,30 @@ jobs:
       - name: Test private draft preflight and preserve existing trust checks
         run: |
           python3 -m unittest discover -s handoff/store -p 'test_*admission*.py' -v
+
+  actual-readback-evidence:
+    if: github.ref == 'refs/heads/integration/forge-store-private-delivery-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual successful readback attempt and log binding without package access or OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          PYTHONPATH=handoff/store python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import private_store_admission as client
+          p=json.loads(Path("handoff/store/FORGE_PRIVATE_DELIVERY_CANDIDATE.json").read_text())
+          branch=client.gh_json(client.PREFIX+"branches/main")
+          assert branch.get("protected") is True
+          assert client.verify_independent_readback(p,branch["commit"]["sha"],provider=client.gh_json,read_log=client.read_job_log)
+          print("FORGE_ACTUAL_READBACK_EVIDENCE_BOUND=PASS")
+          PY
