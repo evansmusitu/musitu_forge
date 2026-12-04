@@ -1,0 +1,35 @@
+name: FORGE admission nonsecret config readback
+on:
+  push:
+    branches: [integration/forge-admission-config-readback-20261204]
+    paths: ['.github/workflows/forge-admission-config-readback-20261204.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.repository == 'evansmusitu/musitu_forge' && github.actor == 'evansmusitu' && github.actor_id == '285482095' && github.triggering_actor == 'evansmusitu' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read only the existing nonsecret repository configuration and environment policy
+        env:
+          BUILD_ID: ${{ vars.FORGE_STORE_BUILD_WORKFLOW_ID }}
+          ARTIFACT: ${{ vars.FORGE_STORE_ARTIFACT_NAME }}
+          PACKAGE: ${{ vars.FORGE_STORE_PACKAGE_FILE }}
+          API_ORIGIN: ${{ vars.FORGE_STORE_API_ORIGIN }}
+          AUDIENCE: ${{ vars.FORGE_STORE_OIDC_AUDIENCE }}
+          ENABLED: ${{ vars.FORGE_STORE_ADMISSION_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          exact={'BUILD_ID':'439302601','ARTIFACT':'forge-private-main-package-receipt','PACKAGE':'musitu-forge-v10-private_10.0.0~private1_amd64.deb','API_ORIGIN':'https://forge-admission.mftintelligence.com','AUDIENCE':'urn:musitu:store:forge:workload:v1','ENABLED':'false'}
+          print(json.dumps({'repository_variable_checks':{k:('MATCH' if os.environ.get(k)==v else 'MISSING' if not os.environ.get(k) else 'MISMATCH') for k,v in exact.items()},'admission_enabled':os.environ.get('ENABLED')=='true'}))
+          base='repos/evansmusitu/musitu_forge/'
+          def get(p):return json.loads(subprocess.run(['gh','api',base+p],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,check=True,timeout=20).stdout)
+          try:
+              e=get('environments/forge-store');b=get('environments/forge-store/deployment-branch-policies?per_page=100')
+              print(json.dumps({'environment_node_id':e.get('node_id'),'can_admins_bypass':e.get('can_admins_bypass'),'exact_main_policy':b.get('total_count')==1 and b.get('branch_policies',[{}])[0].get('name')=='main' and b.get('branch_policies',[{}])[0].get('type')=='branch','main_protected':get('branches/main').get('protected')}))
+          except Exception:print('ENVIRONMENT_METADATA_READBACK_UNAVAILABLE')
+          print('FORGE_NONSECRET_CONFIG_READBACK_COMPLETE')
+          PY
