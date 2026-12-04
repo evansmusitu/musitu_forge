@@ -1,7 +1,7 @@
 name: FORGE private admission preflight offline tests
 on:
   push:
-    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203]
+    branches: [integration/forge-private-admission-preflight-20261203, integration/forge-private-readback-diagnostics-20261203, integration/forge-receipt-transport-20261203, integration/forge-store-private-delivery-20261204]
     paths:
       - 'handoff/store/private_admission_preflight.py'
       - 'handoff/store/test_private_admission_preflight.py'

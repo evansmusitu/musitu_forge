@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "a2e95fd6e194c4d5b6400fc088f6ed3a93a48642",
+  "deliveryRunId": 47096429522,
+  "deliveryWorkflowId": 439302601,
+  "receiptArtifactId": 15713229532,
+  "receiptArchiveSha256": "20d4cdcfbeebb19aa19c8f54127896ac6d549d6d3ddae9657ba4a2297d195e30",
+  "readbackRunId": 47108129855,
+  "readbackWorkflowId": 439387719,
+  "readbackAttempt": 2,
+  "readbackCommit": "ccb561a63f677ee99b343db69a28d8cc88c5cf5b",
+  "releaseId": 467649713,
+  "assetId": 826905568,
+  "artifactSha256": "f99c6c7d6f4673ff746d216c3da4b7f8086858a7008b8f992002b51d5d232eec",
+  "artifactBytes": 600901908
+}
